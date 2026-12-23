@@ -1,0 +1,99 @@
+/* The film is always laid out at 1920 x 1080. */
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07080a; color: var(--text); }
+#stage > canvas, #shade, #copy, #chapters, #flash, #vignette { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#shade { background: #07080a; opacity: 0; }
+#flash { opacity: 0; }
+#vignette { background: radial-gradient(75% 75% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55)); }
+
+.say { position: absolute; left: 110px; right: 110px; visibility: hidden; margin: 0; font-size: 150px; line-height: 0.9; word-spacing: 0.06em; }
+.say.mid { top: 50%; transform: translateY(-50%); }
+.say.centre { text-align: center; }
+.say.low { bottom: 104px; }
+.say.top { top: 104px; }
+.say.s { font-size: 96px; }
+.say.l { font-size: 220px; }
+.say.xl { font-size: 430px; line-height: 0.82; }
+.ln { display: block; overflow: hidden; padding: 0.05em 0.06em 0.2em; margin: -0.05em -0.06em -0.2em; }
+.ln > span { display: inline-block; white-space: nowrap; }
+.say .serif { text-transform: none; color: var(--accent); font-size: 1.08em; }
+.red { color: var(--low); } .amber { color: var(--average); } .teal { color: var(--good); } .lime { color: var(--accent); }
+
+.hud { position: absolute; right: 110px; bottom: 96px; display: grid; grid-template-columns: auto auto; gap: 0 52px; align-items: end; opacity: 0; }
+.hud__week { margin: 0; font-size: 250px; line-height: 0.78; font-variant-numeric: tabular-nums; }
+.hud__week small { display: block; margin-bottom: 20px; font-size: 22px; color: var(--muted); }
+.hud dl { display: grid; grid-template-columns: auto auto; gap: 11px 34px; margin: 0; font-size: 24px; }
+.hud dt { color: var(--muted); } .hud dd { margin: 0; text-align: right; min-width: 4.5ch; }
+
+.beat { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; padding-left: 100px; visibility: hidden; }
+.beat b { font-size: 330px; line-height: 0.82; font-weight: 800; white-space: nowrap; transform-origin: 0 50%; }
+.beat i { margin-top: 46px; font: 500 62px/1 var(--font-mono); font-style: normal; }
+.beat.inv { background: var(--accent); color: var(--accent-ink); }
+
+.bars { position: absolute; left: 110px; right: 110px; bottom: 120px; display: grid; gap: 26px; visibility: hidden; }
+.bars li { display: grid; grid-template-columns: 520px 1fr 260px; align-items: center; gap: 36px; font-size: 44px; font-weight: 600; }
+.bars, .bars ul { list-style: none; padding: 0; margin: 0; }
+.bars span { display: block; height: 20px; border-radius: 20px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+.bars span u { display: block; height: 100%; border-radius: 20px; background: var(--c, var(--average)); transform-origin: 0 50%; }
+.bars em { font: 500 38px/1 var(--font-mono); font-style: normal; text-align: right; }
+
+.logo { position: absolute; inset: 0; display: grid; place-items: center; visibility: hidden; }
+.logo b { font-size: 300px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.logo .serif { font-size: 1.12em; text-transform: none; color: var(--accent); margin-left: 0.05em; }
+
+.card { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 110px; visibility: hidden; }
+.card h1 { margin: 0 0 34px; font-size: 230px; line-height: 0.9; }
+.card h1 .serif { text-transform: none; color: var(--accent); }
+.card h2 { margin: 0; font-size: 52px; font-weight: 600; line-height: 1.16; }
+.card ul { display: flex; gap: 60px; margin: 66px 0 0; padding: 0; list-style: none; font-size: 30px; line-height: 1.5; color: var(--text); }
+.card li small { display: block; font-size: 21px; color: var(--muted); }
+.card p { position: absolute; left: 110px; right: 110px; bottom: 74px; margin: 0; font-size: 25px; line-height: 1.5; color: var(--muted); }
+
+.tile { position: absolute; left: 0; top: 0; width: 134px; height: 90px; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 10px; background: #0d0f13; visibility: hidden; transform-origin: 0 0; }
+.tile b { position: absolute; left: 10px; top: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile polyline { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tile .off { stroke: rgba(255, 255, 255, 0.14); }
+.tile .on { stroke: var(--c); stroke-dasharray: 1; }
+.tile u { position: absolute; inset: 0; border-radius: 9px; background: var(--c); }
+.scan { position: absolute; left: 0; top: 420px; width: 4px; height: 580px; visibility: hidden; background: var(--accent); box-shadow: 0 0 60px 16px rgba(200, 255, 77, 0.45); }
+.path { position: absolute; top: 760px; width: 248px; height: 30px; display: flex; justify-content: space-between; align-items: center; visibility: hidden; }
+.path span { position: absolute; left: 0; right: 0; height: 4px; background: var(--accent); transform-origin: 0 50%; }
+.path i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); }
+
+.slice { position: absolute; inset: 0; }
+.race { position: absolute; left: 110px; right: 110px; top: 430px; }
+.race p { position: absolute; right: 0; top: -58px; margin: 0; font-size: 22px; color: var(--muted); }
+.lane { position: absolute; left: 0; right: 0; height: 42px; display: grid; grid-template-columns: 470px 1fr 130px; gap: 30px; align-items: center; font-size: 30px; font-weight: 600; }
+.lane i { height: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.lane u { display: block; height: 100%; border-radius: 16px; background: #a9afbb; transform-origin: 0 50%; }
+.lane em { font-size: 28px; font-style: normal; text-align: right; letter-spacing: 0; }
+.lane.won span, .lane.won em { color: color-mix(in srgb, var(--accent) calc(var(--won) * 100%), var(--text)); }
+.lane.won u { background: color-mix(in srgb, var(--accent) calc(var(--won) * 100%), #a9afbb); }
+.note { position: absolute; right: 60px; bottom: 60px; padding: 24px 30px; border-radius: 16px; background: rgba(7, 8, 10, 0.86); font-size: 21px; line-height: 1.65; color: var(--text); }
+.axes span { position: absolute; left: 110px; bottom: 60px; padding: 14px 20px; border-radius: 12px; background: rgba(7, 8, 10, 0.86); font-size: 21px; }
+.axes span + span { left: 40px; bottom: 130px; transform-origin: 0 100%; transform: rotate(-90deg) translateY(100%); }
+.score { position: absolute; left: 110px; top: 200px; }
+.score > b { display: block; font-size: 400px; line-height: 0.85; font-weight: 800; color: var(--accent); transform-origin: 0 50%; }
+.score p { margin: 56px 0 0; font-size: 50px; font-weight: 600; line-height: 1.2; }
+.score ul { display: flex; gap: 64px; margin: 60px 0 0; padding: 0; list-style: none; font-size: 21px; color: var(--muted); }
+.score li b { display: block; margin-bottom: 8px; font-size: 44px; color: var(--text); }
+.matrix { position: absolute; right: 110px; top: 190px; width: 620px; }
+.matrix div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.matrix i { display: grid; place-items: center; height: 128px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); font: 500 36px/1 var(--font-mono); font-style: normal; color: rgba(255, 255, 255, 0.3); }
+.matrix .hit { background: var(--accent); color: var(--accent-ink); }
+.matrix .near { background: rgba(255, 90, 79, 0.24); color: var(--text); }
+.matrix p { margin: 44px 0 0; font-size: 44px; font-weight: 600; line-height: 1.2; }
+.matrix p em { color: var(--accent); font-size: 1.2em; }
+.strip { position: absolute; left: 0; top: 0; width: 7680px; height: 1080px; display: flex; }
+.strip section { position: relative; width: 1920px; height: 1080px; padding: 120px 110px; background: #07080a; overflow: hidden; }
+.strip section.inv { background: var(--accent); color: var(--accent-ink); }
+.strip p { margin: 0; font-size: 38px; }
+.strip h3 { margin: 84px 0 0; font-size: 300px; line-height: 0.92; font-weight: 800; white-space: nowrap; }
+.strip h3 em { text-transform: none; color: var(--accent); }
+.strip .inv h3 em { color: var(--accent-ink); }
+.strip h4 { margin: 64px 0 0; font-size: 50px; font-weight: 600; }
+.strip section i { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--accent); transform-origin: 0 50%; }
+.strip .inv i { background: var(--accent-ink); }
+.kn { font-family: "Kannada Sangam MN", "Noto Sans Kannada", sans-serif; font-size: 0.74em; letter-spacing: 0; }
+.matrix h6 { margin: 0 0 18px; font-size: 21px; font-weight: 500; color: var(--muted); }

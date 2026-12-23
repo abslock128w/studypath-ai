@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StudyPath film (source)</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="field"></canvas>
+  <canvas id="thread"></canvas>
+  <div id="shade"></div>
+  <div id="vignette"></div>
+  <div id="copy"></div>
+  <div id="chapters"></div>
+  <div id="hud" class="hud">
+    <p class="hud__week display"><small class="mono">Week</small><span data-v="week">01</span></p>
+    <dl class="mono">
+      <dt>Attendance</dt><dd data-v="attendance"></dd>
+      <dt>Internals</dt><dd data-v="internal"></dd>
+      <dt>Study a day</dt><dd data-v="hours"></dd>
+      <dt>Backlogs</dt><dd data-v="backlogs"></dd>
+    </dl>
+  </div>
+  <div id="flash"></div>
+</div>
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script type="module" src="film.js"></script>
+</body>
+</html>

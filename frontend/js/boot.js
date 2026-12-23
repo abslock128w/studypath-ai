@@ -1,12 +1,10 @@
-/* Runs before first paint. Marks the page as JS-capable (so the preloader may
-   show) and guarantees the preloader can never trap the visitor if a later
-   script fails to load. */
+/* Runs before first paint. Marks the page as JS-capable, and if a later script
+   fails to load, still shows the plain page instead of a half-hidden one. */
 (function () {
   var root = document.documentElement;
-  root.classList.add('js');
+  root.classList.add('js', 'in-film');
   window.__bootTimer = setTimeout(function () {
-    var pre = document.getElementById('preloader');
-    if (pre) pre.classList.add('is-done');
     root.classList.add('is-ready');
+    root.classList.remove('in-film');
   }, 9000);
 })();

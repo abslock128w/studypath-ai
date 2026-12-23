@@ -22,7 +22,7 @@ PUBLIC = PROJECT_ROOT / "public"
 STATIC_FOLDERS = ("css", "js", "vendor", "assets")
 # The file types Flask would serve (backend/routes/pages.py), minus HTML.
 STATIC_SUFFIXES = {
-    ".js", ".mjs", ".css", ".json", ".map", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+    ".js", ".mjs", ".css", ".json", ".map", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4",
     ".ico", ".woff2", ".woff", ".ttf", ".bin", ".txt", ".csv", ".webmanifest",
 }
 

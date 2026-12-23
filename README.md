@@ -19,7 +19,7 @@ every student sees what they are weak at, which coming subjects are likely to be
 
 | Part | What it does |
 |---|---|
-| **Public site** (`/`) | A scroll-driven, animated experience. 10,000 simulated students are drawn as a live 3D particle cohort that rearranges itself as the story is told. The instrument section runs a real prediction and shows the outcome, class probabilities, the reasons, advisories and a learning plan. |
+| **Public site** (`/`) | Opens on a two-minute film about why the project exists, how the model was chosen and what it does for students, teachers and the college. Below it, a scroll-driven, animated experience. 10,000 simulated students are drawn as a live 3D particle cohort that rearranges itself as the story is told. The instrument section runs a real prediction and shows the outcome, class probabilities, the reasons, advisories and a learning plan. |
 | **What-if simulator** | Changes one habit at a time (attendance, study hours, backlogs) and shows how the prediction moves. |
 | **Model section** | Compares all 11 trained models, shows the confusion matrix, the accuracy ceiling and which inputs matter most. |
 | **Sign in and join** (`/login`, `/join`) | One sign-in for students, mentors and teachers. A student joins with the class code from their teacher and their USN, and chooses a password. Only USNs on that class's roster can join. |
@@ -244,6 +244,8 @@ frontend/         Static site served by Flask (no build step)
   js/classroom/   Classroom workspace
   js/gl/          WebGL2 particle cohort and signal orb (with canvas fallbacks)
   dev/            Stand-alone test pages for the two 3D scenes; served only when STUDYPATH_DEV_PAGES=1
+  dev/film*       Source of the opening film: film.js draws it, film-score.py composes the music, render-film.mjs
+                  renders the frames. tests/test_film_claims.py checks that what it shows is true
   vendor/         GSAP and Lenis, self-hosted (licences in vendor/THIRD_PARTY.txt)
 dataset/          Synthetic training data and a 10,000-row sample batch file
 reports/          Model card and figures

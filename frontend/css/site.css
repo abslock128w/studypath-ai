@@ -27,65 +27,6 @@ main,
   z-index: 2;
 }
 
-/* ---------- Preloader ---------- */
-
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: none;
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(18px, 3vw, 40px) var(--pad);
-  background: var(--bg);
-  color: var(--text);
-}
-
-.js .preloader {
-  display: grid;
-}
-
-.preloader.is-done {
-  display: none;
-}
-
-.preloader__top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-}
-
-.preloader__count {
-  align-self: end;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 62%;
-  font-size: clamp(7rem, 31vw, 30rem);
-  line-height: 0.78;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-  margin-left: -0.04em;
-}
-
-.preloader__bottom {
-  display: grid;
-  gap: 14px;
-  padding-top: clamp(14px, 2vw, 28px);
-  color: var(--muted);
-}
-
-.preloader__bar {
-  height: 1px;
-  background: var(--line);
-}
-
-.preloader__bar i {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
 /* ---------- Nav ---------- */
 
 .nav {
@@ -1814,10 +1755,10 @@ main,
 }
 
 .teachers__text {
-  grid-column: 1 / span 6;
-  font-size: var(--fs-lede);
-  line-height: 1.32;
-  color: var(--muted);
+  grid-column: 1 / span 9;
+  font-size: clamp(1.4rem, 1rem + 1.7vw, 2.9rem);
+  line-height: 1.2;
+  color: var(--text);
 }
 
 .teachers__body .btn {

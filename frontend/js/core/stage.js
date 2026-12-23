@@ -72,7 +72,7 @@ export async function initStage() {
   const stage = {
     field,
     meta: cohort.meta,
-    intro: reducedMotion ? 1 : 0, // 0 -> 1 fade when the preloader lifts
+    intro: reducedMotion ? 1 : 0, // 0 -> 1 fade when the hero arrives
     story: 0, // progress through the story section, 0..1
     formation: 0, // current formation index as a float
     listeners: new Set(),
@@ -81,6 +81,7 @@ export async function initStage() {
   };
 
   const story = $('#story');
+  const semester = $('#semester');
   const predict = $('#predict');
   const simulate = $('#simulate');
   const teachers = $('#teachers');
@@ -99,19 +100,20 @@ export async function initStage() {
     storyLength = Math.max(1, story.offsetHeight - vh);
     const s = (f) => storyTop + f * storyLength;
     const pTop = top(predict);
+    const semTop = top(semester); // the semester scene covers the field between the story and the instrument
     const simTop = top(simulate);
     const tTop = top(teachers);
     const end = document.documentElement.scrollHeight - vh;
 
     stage.tracks = {
-      progress: [[s(0.12), 0], [s(0.3), 1], [s(0.4), 1], [s(0.58), 2], [s(0.68), 2], [s(0.84), 3], [pTop - vh, 3], [pTop - vh * 0.25, 4]],
+      progress: [[s(0.12), 0], [s(0.3), 1], [s(0.4), 1], [s(0.58), 2], [s(0.68), 2], [s(0.84), 3], [semTop, 3], [semTop + 1, 4]],
       // Outcome colours arrive once the cube has formed: that is when the lean shows.
       colorMix: [[s(0.29), 0], [s(0.4), 1]],
-      intensity: [[0, 1], [pTop - vh, 1], [pTop - vh * 0.2, 0.55], [simTop - vh * 0.7, 0.55], [simTop - vh * 0.1, 0.2], [tTop - vh, 0.16], [tTop - vh * 0.2, 0.5], [end, 0.75]],
-      ox: [[0, ox], [pTop - vh, ox], [pTop - vh * 0.25, 0]],
-      oy: [[0, oy], [pTop - vh, oy], [pTop - vh * 0.25, 0]],
+      intensity: [[0, 1], [semTop - vh, 1], [semTop - vh * 0.1, 0.12], [pTop - vh, 0.4], [pTop - vh * 0.2, 0.55], [simTop - vh * 0.7, 0.55], [simTop - vh * 0.1, 0.2], [tTop - vh, 0.16], [tTop - vh * 0.2, 0.5], [end, 0.75]],
+      ox: [[0, ox], [semTop, ox], [semTop + 1, 0]],
+      oy: [[0, oy], [semTop, oy], [semTop + 1, 0]],
       // Dim every class except "Low" at the very end of the story.
-      lowOnly: [[s(0.9), 0], [s(0.93), 1], [pTop - vh * 0.9, 1], [pTop - vh * 0.7, 0]],
+      lowOnly: [[s(0.9), 0], [s(0.93), 1], [semTop - vh * 0.1, 1], [semTop, 0]],
       // "Your student" is only marked while the instrument is on screen.
       focus: [[pTop - vh * 0.6, 0], [pTop - vh * 0.5, 1], [simTop - vh * 0.5, 1], [simTop - vh * 0.4, 0]],
     };

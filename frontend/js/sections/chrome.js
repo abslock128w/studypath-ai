@@ -5,13 +5,14 @@ import { gsap, ScrollTrigger, reducedMotion, finePointer, clamp, $, $$ } from '.
 export function initNav(scroll) {
   const nav = $('#nav');
   const links = $$('[data-nav]');
+  const opener = $('#film');
   let lastY = window.scrollY;
 
   ScrollTrigger.create({
     start: 0,
     end: 'max',
     onUpdate: () => {
-      const y = window.scrollY;
+      const y = window.scrollY - opener.offsetHeight; // measured from the hero
       nav.classList.toggle('is-scrolled', y > 40);
       // Hide while reading down, bring back on the slightest scroll up.
       if (Math.abs(y - lastY) > 6) {

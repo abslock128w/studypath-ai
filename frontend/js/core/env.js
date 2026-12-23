@@ -46,7 +46,6 @@ export function el(tag, props = {}, children = []) {
 }
 
 export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const formatInt = (value) => new Intl.NumberFormat('en-IN').format(Math.round(value));
 
 /** "num__previous_marks" -> "Previous marks" */

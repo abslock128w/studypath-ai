@@ -14,23 +14,11 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/semester.css">
   <script src="js/boot.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#predict">Skip to the predictor</a>
-
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__top mono">
-      <span>StudyPath AI</span>
-      <span>Major project · 2026</span>
-    </div>
-    <div class="preloader__count" id="preloaderCount">000</div>
-    <div class="preloader__bottom">
-      <p class="mono" id="preloaderLabel">Waking the model</p>
-      <div class="preloader__bar"><i id="preloaderBar"></i></div>
-    </div>
-  </div>
 
   <!-- The cohort: one particle per student, fixed behind the whole page -->
   <canvas class="field" id="field" aria-hidden="true"></canvas>
@@ -49,9 +37,10 @@
     </a>
     <nav class="nav__links" aria-label="Sections">
       <a href="#story" data-nav="story"><span>01</span>Story</a>
-      <a href="#predict" data-nav="predict"><span>02</span>Predict</a>
-      <a href="#simulate" data-nav="simulate"><span>03</span>Simulate</a>
-      <a href="#model" data-nav="model"><span>04</span>Model</a>
+      <a href="#semester" data-nav="semester"><span>02</span>Semester</a>
+      <a href="#predict" data-nav="predict"><span>03</span>Predict</a>
+      <a href="#simulate" data-nav="simulate"><span>04</span>Simulate</a>
+      <a href="#model" data-nav="model"><span>05</span>Model</a>
     </nav>
     <div class="nav__right">
       <span class="status mono" id="apiStatus" data-state="checking"><i></i><b>Connecting</b></span>
@@ -67,6 +56,27 @@
   </aside>
 
   <main id="top">
+    <!-- THE FILM: the first thing anyone sees (source in dev/film.js) -->
+    <section class="opener" id="film" aria-label="The StudyPath AI film">
+      <div class="opener__frame">
+        <video id="filmVideo" muted playsinline preload="auto" aria-describedby="filmText">
+          <source src="assets/film/studypath-film-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/film/studypath-film.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="sr-only" id="filmText">A short film without speech. One student slips in week four of a semester. Nobody notices, and the result is Low. Then the same weeks again, with StudyPath AI: it reads eight signals, says where the student is heading and why, and gives four steps. The result is Good. A teacher with sixty students uploads the marks once, sees who needs help first and gives each of them a path.</p>
+      <div class="opener__bar">
+        <span class="nav__brand"><span class="nav__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nav__word">StudyPath<em>AI</em></span></span>
+        <div class="opener__actions">
+          <button type="button" class="btn btn--primary btn--sm" id="filmSound">Play with sound</button>
+          <a class="btn btn--ghost btn--sm" href="#hero">Skip film</a>
+        </div>
+      </div>
+      <button type="button" class="opener__play" id="filmPlay" hidden><i aria-hidden="true"></i><span class="sr-only">Play the film</span></button>
+      <p class="opener__cue mono" aria-hidden="true"><span>Scroll to explore</span><span>Turn your phone for a bigger picture</span></p>
+      <i class="opener__progress" id="filmProgress" aria-hidden="true"></i>
+    </section>
+
     <!-- 00 · HERO -->
     <section class="hero" id="hero" data-section="Intro">
       <div class="hero__meta mono">
@@ -90,7 +100,7 @@
             <span>Read a signal</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#story" data-magnetic>How it sees students</a>
+          <button type="button" class="btn btn--ghost btn--film" data-film data-magnetic data-cursor="Play"><i aria-hidden="true"></i><span>Watch the film</span></button>
         </div>
       </div>
 
@@ -149,10 +159,61 @@
       </div>
     </section>
 
-    <!-- 02 · PREDICT -->
+    <!-- 02 · SEMESTER (pinned: one student, two endings) -->
+    <section class="semester" id="semester" data-section="Semester">
+      <div class="semester__pin">
+        <canvas class="thread" id="thread" aria-hidden="true"></canvas>
+        <div class="semester__tags" aria-hidden="true"></div>
+        <div class="semester__acts">
+          <article class="act is-active">
+            <p class="act__no mono">Week one</p>
+            <h2 class="act__title display">Now follow<br>just <em class="serif">one.</em></h2>
+            <p class="act__text">Sixteen weeks in a semester. One student, doing fine. Nobody is worried, so nobody is looking.</p>
+          </article>
+          <article class="act">
+            <p class="act__no mono">Week four</p>
+            <h2 class="act__title display">Something<br><em class="serif">slips.</em></h2>
+            <p class="act__text">A few missed classes. One bad internal. Each looks small on its own, and each sits in a different register.</p>
+          </article>
+          <article class="act">
+            <p class="act__no mono">If nobody notices</p>
+            <h2 class="act__title display">Help comes<br>after the<br><em class="serif">result.</em></h2>
+            <p class="act__text">By week eight the model would already say Low. The college finds out in week sixteen, from the marks sheet.</p>
+          </article>
+          <article class="act">
+            <p class="act__no mono">Back to week four</p>
+            <h2 class="act__title display">This time,<br>someone<br><em class="serif">knows.</em></h2>
+            <p class="act__text">StudyPath reads all eight signals together and says what is wrong, while there are still twelve weeks left to fix it.</p>
+          </article>
+          <article class="act">
+            <p class="act__no mono">Weeks five to twelve</p>
+            <h2 class="act__title display">One step<br>at a <em class="serif">time.</em></h2>
+            <p class="act__text">Not “study harder”. A short list in the right order, ticked off with a mentor.</p>
+          </article>
+          <article class="act">
+            <p class="act__no mono">Week sixteen</p>
+            <h2 class="act__title display">Same start.<br>Different<br><em class="serif">ending.</em></h2>
+            <p class="act__text">The marks are the student’s own work. StudyPath only made sure the help came in week four.</p>
+          </article>
+        </div>
+        <div class="vitals" aria-hidden="true">
+          <p class="vitals__week display"><small class="mono">Week</small><span data-vital="week">01</span></p>
+          <dl class="mono">
+            <dt>Attendance</dt><dd data-vital="attendance">84%</dd>
+            <dt>Internals</dt><dd data-vital="internal">60%</dd>
+            <dt>Study a day</dt><dd data-vital="hours">2.5 h</dd>
+            <dt>Backlogs</dt><dd data-vital="backlogs">0</dd>
+            <div class="vitals__outcome"><b data-vital="outcome">Good</b><span data-vital="sure">89% sure</span></div>
+          </dl>
+        </div>
+        <p class="semester__note">An example student with made-up marks. Every outcome shown is the real model’s answer to those marks.</p>
+      </div>
+    </section>
+
+    <!-- 03 · PREDICT -->
     <section class="predict" id="predict" data-section="Predict">
       <header class="section-head">
-        <p class="section-head__no mono" data-reveal>02 · The instrument</p>
+        <p class="section-head__no mono" data-reveal>03 · The instrument</p>
         <h2 class="section-head__title display" data-split>Now read<br><em class="serif">one</em> student.</h2>
         <p class="section-head__text" data-reveal>Move the eight signals. The live model answers with an outcome, how sure it is, what pushed it there and what to do next.</p>
       </header>
@@ -286,11 +347,11 @@
       </div>
     </section>
 
-    <!-- 03 · SIMULATE -->
+    <!-- 04 · SIMULATE -->
     <section class="simulate" id="simulate" data-section="Simulate">
       <header class="section-head section-head--split">
         <div>
-          <p class="section-head__no mono" data-reveal>03 · What if</p>
+          <p class="section-head__no mono" data-reveal>04 · What if</p>
           <h2 class="section-head__title display" data-split>Rewrite the<br><em class="serif">outcome.</em></h2>
         </div>
         <div>
@@ -319,10 +380,10 @@
       </div>
     </section>
 
-    <!-- 04 · MODEL -->
+    <!-- 05 · MODEL -->
     <section class="model" id="model" data-section="Model">
       <header class="section-head">
-        <p class="section-head__no mono" data-reveal>04 · Under the hood</p>
+        <p class="section-head__no mono" data-reveal>05 · Under the hood</p>
         <h2 class="section-head__title display" data-split>Nothing hidden.<br>Not even the <em class="serif">mistakes.</em></h2>
         <p class="section-head__text" data-reveal>These numbers are read live from the training report, measured on students the model never saw. Where it gets things wrong is shown as plainly as where it gets them right.</p>
       </header>
@@ -362,11 +423,11 @@
       </p>
     </section>
 
-    <!-- 05 · PIPELINE (horizontal) -->
+    <!-- 06 · PIPELINE (horizontal) -->
     <section class="pipeline" id="pipeline" data-section="Method">
       <div class="pipeline__pin">
         <header class="pipeline__head">
-          <p class="section-head__no mono">05 · Method</p>
+          <p class="section-head__no mono">06 · Method</p>
           <h2 class="display">From a form<br>to a <em class="serif">plan.</em></h2>
         </header>
         <div class="pipeline__track" id="pipelineTrack">
@@ -380,7 +441,7 @@
       </div>
     </section>
 
-    <!-- 06 · TEACHERS -->
+    <!-- 07 · TEACHERS -->
     <section class="teachers" id="teachers" data-section="Teachers">
       <div class="marquee" aria-hidden="true">
         <div class="marquee__row display">
@@ -388,7 +449,7 @@
         </div>
       </div>
       <div class="teachers__body">
-        <p class="teachers__text" data-reveal>Upload a class list as CSV or Excel and get every student sorted by risk in seconds, with reasons and a plan for each one. Results download as a spreadsheet. The console is behind a teacher login because student data deserves a locked door.</p>
+        <p class="teachers__text" data-words>Upload a class list as CSV or Excel and get every student sorted by risk in seconds, with reasons and a plan for each one. Results download as a spreadsheet. The console is behind a teacher login because student data deserves a locked door.</p>
         <a class="btn btn--primary btn--xl" href="/console" data-magnetic data-cursor="Open">
           <span>Open the teacher console</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>

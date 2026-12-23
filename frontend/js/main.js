@@ -1,41 +1,33 @@
-// Entry point: load what the page needs, lift the preloader, start the show.
+// Entry point. The page opens on the film; everything below it is prepared while that plays.
 
-import { gsap, ScrollTrigger, wait, formatInt, $ } from './core/env.js';
+import { gsap, ScrollTrigger, formatInt, $ } from './core/env.js';
 import { api } from './core/api.js';
 import { initScroll } from './core/scroll.js';
-import { createPreloader } from './core/preloader.js';
 import { initCursor, initMagnetic } from './core/cursor.js';
 import { initReveals } from './core/reveal.js';
 import { initTilt } from './core/tilt.js';
 import { initStage } from './core/stage.js';
 import { initHero } from './sections/hero.js';
 import { initStory } from './sections/story.js';
+import { initSemester } from './sections/semester.js';
+import { initFilm } from './sections/film.js';
+import { initKinetic, initWords, initAssembly } from './sections/flourish.js';
 import { initPredict } from './sections/predict.js';
 import { initSimulate } from './sections/simulate.js';
 import { initModel } from './sections/model.js';
 import { initNav, initRail, initPipeline, initMarquee, initFooter, initGrain, setApiStatus } from './sections/chrome.js';
 
 async function boot() {
-  const preloader = createPreloader();
   const scroll = initScroll();
   scroll.stop();
   window.scrollTo(0, 0);
-  preloader.set(8, 'Loading typefaces');
+  document.documentElement.classList.add('in-film');
 
-  const fonts = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => preloader.set(34, 'Typefaces ready'));
-  const stagePromise = initStage().then((stage) => {
-    preloader.set(72, `Placing ${formatInt(stage.meta.count || 0)} students`);
-    return stage;
-  });
-  const modelPromise = api
-    .model()
-    .then((info) => {
-      preloader.set(88, 'Reading the training report');
-      return info;
-    })
-    .catch(() => null);
-
-  const [stage, info] = await Promise.all([stagePromise, modelPromise, fonts, wait(1300)]);
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const modelPromise = api.model().catch(() => null);
+  const stage = await initStage();
+  initFilm(stage, scroll); // first, so it is not held up by the model report
+  const [info] = await Promise.all([modelPromise, fonts]);
 
   // ?debug exposes the stage for performance checks from the console.
   if (new URLSearchParams(window.location.search).has('debug')) window.__studypath = { stage, scroll };
@@ -46,12 +38,17 @@ async function boot() {
   initMagnetic();
   const hero = initHero();
   initStory(stage);
+  initSemester(stage);
   const predictor = initPredict(stage);
   initSimulate(predictor);
   initModel(info);
   initPipeline();
   initReveals();
   initTilt('.why, .plan');
+  initWords();
+  initAssembly();
+  initKinetic('.hero__title');
+  initKinetic('.footer__word', { reach: 200, grow: 40 });
   initNav(scroll);
   initRail();
   initMarquee(scroll);
@@ -59,19 +56,18 @@ async function boot() {
   initGrain();
   ScrollTrigger.refresh();
 
-  await preloader.finish();
   clearTimeout(window.__bootTimer);
+  document.documentElement.classList.add('is-ready');
   scroll.start();
-  stage.reveal();
-  hero.intro();
+  // The headline makes its entrance when the film hands over.
+  ScrollTrigger.create({ trigger: '#hero', start: 'top 60%', once: true, onEnter: () => { stage.reveal(); hero.intro(); } });
 }
 
 boot().catch((error) => {
-  // Never leave the visitor behind a preloader: show the plain page instead.
+  // Whatever failed, show the plain page.
   console.error('[boot]', error);
   clearTimeout(window.__bootTimer);
-  const preloader = document.getElementById('preloader');
-  if (preloader) preloader.classList.add('is-done');
   document.documentElement.classList.add('is-ready');
+  document.documentElement.classList.remove('in-film');
   if (gsap) gsap.set('[data-reveal], .line__in, #nav', { clearProps: 'all' });
 });
