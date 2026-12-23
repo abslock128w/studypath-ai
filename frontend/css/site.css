@@ -1607,12 +1607,10 @@ main,
   padding-top: 0.5em;
 }
 
-.model__caveat {
-  grid-auto-flow: column;
-}
-
-.model__caveat::after {
-  content: none;
+.model__caveat span:not(.mono) {
+  grid-column: 4 / span 8;
+  max-width: 46ch;
+  text-wrap: pretty;
 }
 
 /* ---------- Pipeline (horizontal scroll) ---------- */
@@ -1915,11 +1913,11 @@ main,
   }
 
   .model__caveat {
-    grid-auto-flow: row;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .model__caveat .mono {
+  .model__caveat .mono,
+  .model__caveat span:not(.mono) {
     grid-column: auto;
   }
 }
