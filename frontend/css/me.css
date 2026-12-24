@@ -2562,20 +2562,6 @@ td.mk-table__total {
   overflow-wrap: anywhere;
 }
 
-.ac-form {
-  display: grid;
-  gap: 18px;
-}
-
-.ac-form__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 4px;
-}
-
-.ac-form__note,
 .ac-out__text {
   color: var(--muted);
   font-size: 0.9rem;

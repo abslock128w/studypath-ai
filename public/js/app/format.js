@@ -88,7 +88,7 @@ export function plural(count, one, many = `${one}s`) {
 
 // ---------- Labels from the contract ----------
 
-export const ROLE_LABEL = { student: 'Student', mentor: 'Mentor', teacher: 'Teacher', admin: 'Admin' };
+export const ROLE_LABEL = { student: 'Student', mentor: 'Mentor', teacher: 'Teacher', admin: 'HOD' };
 
 /** Subject areas (section 4 of the contract). */
 export const AREA_LABEL = {

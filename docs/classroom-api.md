@@ -35,7 +35,8 @@ kept in the database but not shown.
 
 | Role (users.role) | Can |
 |---|---|
-| `admin`, `teacher` | Everything a class teacher can, for classrooms they created. Create classrooms. Use the existing batch console (`/console`). |
+| `admin` | The head of department. Reads every class and student, adds and removes teachers and mentors, resets their passwords, and gives a class to another teacher (`/hod`). Changes no marks or journeys of classes they do not teach. Also everything a `teacher` can. |
+| `teacher` | Everything a class teacher can, for classrooms they created. Create classrooms. Use the existing batch console (`/console`). |
 | `mentor` | Read their mentees in classrooms where they are a mentor; create, edit and assign journeys and assignments for those mentees. Cannot create classrooms, import rosters or marks, or use the batch console. |
 | `student` | Read only their own profile, marks, journeys and assignments; mark their own steps and assignments done. |
 
@@ -89,6 +90,7 @@ Security notes (sign-in throttle):
 | `/join` | `frontend/join.html` | students joining a classroom |
 | `/me` | `frontend/me.html` | students |
 | `/classroom` | `frontend/classroom.html` | class teachers and mentors |
+| `/hod` | `frontend/hod.html` | the head of department (`admin`) |
 | `/console` | existing | teachers and admins (batch prediction) |
 
 Each page answers 404 until its file exists; headers and caching are the same as `/console`.
@@ -171,7 +173,7 @@ spaces)."
 ```jsonc
 // User (in /api/auth/session, login and join answers). display_name falls back to the username.
 { "username": "1AB22CS001", "role": "student", "display_name": "Asha Rao", "home": "/me" }
-// home: "/me" for students, "/classroom" for mentors, teachers and admins
+// home: "/me" for students, "/classroom" for mentors and teachers, "/hod" for the head of department (admin)
 
 // StudentSummary (roster rows; POST/PATCH student answers have the first seven keys)
 { "id": 12, "usn": "1AB22CS001", "name": "Asha Rao", "joined": true,
@@ -288,7 +290,8 @@ join clears the code. For a student without a pending code `invite` is ignored.
   `{branches: [{code, name, scheme, stream, semesters: [1,2,...]}]}`
 - `GET /api/catalogue/subjects?scheme=2022&branch=CSE&semester=3` -> **`scheme` and `branch` are required**
   (`400` without them), `semester` (1-8) optional ->
-  `{subjects: [{code, title, semester, credits, type, areas, elective, cie_max, see_max}]}`
+  `{subjects: [{code, title, semester, credits, type, areas, elective, cie_max, see_max, slot, choice}]}`
+  (`choice: true` = one of several alternatives; the alternatives of a semester share the same `slot`)
 - `GET /api/journey-templates` (staff) -> `{templates: [{area, label, title, description, steps: [{title, description, kind, resource_url, resource_label}]}]}`
   (one per area: from `data/journey_templates.json` where valid, otherwise a built-in 9-step template)
 
@@ -370,6 +373,25 @@ A missing or half-written catalogue file gives an empty catalogue (and a logged 
   `{semester, subjects: [{code, title, areas, cie_max, see_max}], rows: [{student_id, usn, name, marks: {"BCS301": {cie, see, total, result, provisional}}}]}`
   (`see_max` 0 = CIE-only subject; `provisional: true` = SEE not in yet, `see` null, `total` = CIE %)
 
+### Internal tests and predictions
+
+Scores of internal test 1 and 2 of the current semester. They never count as marks: they only move the predictions.
+
+- `GET /api/classrooms/:id/internals/template?test=1|2` (class teacher) -> CSV `usn,name,subject_code,subject_title,test,score,max`.
+- `POST /api/classrooms/:id/internals/import` (class teacher, multipart `file`) -> `{imported, updated, skipped, errors, error_count}`.
+- `GET /api/classrooms/:id/outlook` (staff; a mentor gets their mentees) -> `{semester, subjects: [{code, title, areas, students, high, medium, expected, internal_average, at_risk: [{id, usn, name, expected, from_past, risk, internals, area}]}]}`.
+
+The expected mark is 60% the student's average in the subject's areas (the two most recent semesters count double) and 40% their overall average. After internal 1 the scores make up 40% of it, after internal 2 60%. These weights are our own rule of thumb, not a trained model.
+
+### Department (`admin` only)
+
+- `GET /api/department` -> `{totals, semesters, classes, students}`.
+- `GET /api/department/classrooms/:id` -> `{classroom, students, outlook}`. `PATCH` `{class_teacher_id}` hands the class over.
+- `GET /api/department/staff` -> `{staff}`.
+- `POST /api/department/staff` `{username, name, role?, classroom_id?}` -> `{person, temporary_password}` 201. `role` is `teacher` (default) or `mentor`; `classroom_id` puts a new mentor into that class. The password is in this answer only.
+- `POST /api/department/staff/:id/reset-password` -> `{username, name, temporary_password}`; ends their sessions.
+- `DELETE /api/department/staff/:id`; `409 has_classes` while they still teach a class.
+
 ### Journeys
 
 - `GET /api/classrooms/:id/journeys` (staff) -> `{journeys: [{id, title, area, description, source, created_by, steps: n, assigned: n, completed: n, mine: bool}]}`
@@ -428,7 +450,7 @@ only their own mentees.
     the domain and this semester's subjects in the same domain; week 4 is mixed
   - `history`, `domains`, `semesters`, `average`, `subjects`, `scheme`, `checkin`, and `prediction` (the SVM's band
     and reasons; null until the student has marks and has answered the check-in)
-  Study links come from `data/study_bank.json`: official VTU model papers, VTU Circle and VTU Sync pages.
+  Study links come from `data/study_bank.json`. Every link opens one document: a dated VTU question paper, VTU's model paper, or one module's notes.
 - `PUT /api/me/checkin` `{attendance, study_hours, assignment_score, learning_style}` saves the four answers (same
   limits as `/predict`); `DELETE /api/me/checkin` removes them
 - `GET /api/me/journeys` -> `{journeys: [Journey]}` in assignment order. Before answering, any area with

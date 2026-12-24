@@ -38,7 +38,8 @@ def collect(connection, student, classroom):
     index = classrooms.subject_index(connection, classroom)
     marks = classrooms.marks_by_student(connection, [student["id"]], index, classroom["scheme"])[student["id"]]
     areas = insights.areas(marks)
-    forecast = insights.forecast(marks, classrooms.current_subjects(index, classroom), areas)
+    internals = classrooms.internals_by_student(connection, [student["id"]])[student["id"]]
+    forecast = insights.forecast(marks, classrooms.current_subjects(index, classroom), areas, internals)
     assignments = [
         {"title": item["title"], "done": item["done"],
          "due_date": date.fromisoformat(item["due_date"]) if item["due_date"] else None}

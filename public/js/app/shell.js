@@ -22,7 +22,7 @@ import { motionOK, EASE, swap, leave, endBoot } from './motion.js';
 import { mountBackdrop } from './backdrop.js';
 import { toast } from './overlays.js';
 
-export function mountShell({ user, nav = [], onNavigate, backdrop, root = document.body, home } = {}) {
+export function mountShell({ user, nav = [], onNavigate, backdrop, root = document.body, home, onAccount } = {}) {
   const name = (user && (user.display_name || user.username)) || 'Signed in';
   const role = (user && ROLE_LABEL[user.role]) || 'Signed in';
   const homeHref = home || (user && user.home) || '/';
@@ -43,6 +43,9 @@ export function mountShell({ user, nav = [], onNavigate, backdrop, root = docume
   ]));
   const navNode = el('nav', { class: 'shell__nav', 'aria-label': 'Sections' }, el('ul', {}, links.map((link) => el('li', {}, link))));
   const signOut = el('button', { type: 'button', class: 'shell__signout', 'aria-label': 'Sign out' }, [icon('logout'), el('span', { class: 'shell__signout-text', text: 'Sign out' })]);
+  // Staff pages have no Account section, so changing the password sits in the bar.
+  const key = onAccount ? el('button', { type: 'button', class: 'shell__key', 'aria-label': 'Change your password', title: 'Change your password' }, icon('key')) : null;
+  if (key) key.addEventListener('click', onAccount);
   const header = el('header', { class: 'shell__bar' }, [
     el('a', { class: 'shell__brand', href: homeHref, 'aria-label': 'StudyPath AI, home' }, [
       el('span', { class: 'mark', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i'), el('i')]),
@@ -52,6 +55,7 @@ export function mountShell({ user, nav = [], onNavigate, backdrop, root = docume
     el('div', { class: 'shell__me' }, [
       avatar(name, { size: 34 }),
       el('div', { class: 'shell__who' }, [el('span', { class: 'shell__name', text: name }), tag(role, { tone: 'accent' })]),
+      key,
       signOut,
     ]),
   ]);

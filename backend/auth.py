@@ -49,7 +49,7 @@ TEACHER_ROLES = ROLES
 STAFF_ROLES = ("teacher", "admin", "mentor")
 # Roles manage.py may create (students only ever join through a classroom).
 CREATABLE_ROLES = ("teacher", "admin", "mentor")
-HOME_PAGES = {"student": "/me", "mentor": "/classroom", "teacher": "/classroom", "admin": "/classroom"}
+HOME_PAGES = {"student": "/me", "mentor": "/classroom", "teacher": "/classroom", "admin": "/hod"}
 DISPLAY_NAME_MAX_LENGTH = 120
 USERNAME_MAX_LENGTH = 64
 PASSWORD_MAX_LENGTH = 1024

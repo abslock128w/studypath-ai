@@ -2,6 +2,7 @@
 // the subjects coming up, each with the reason in one sentence and how the estimate is made.
 // Data: GET /api/me (profile.areas, profile.forecast, profile.semesters, profile.overall).
 
+import { groupSubjects } from '../app/subjects.js';
 import { gsap, el } from '../core/env.js';
 import {
   tag, levelChip, riskChip, when, skeleton, emptyState, motionOK, onFirstView, areaLabel, formatPercent, plural, icon,
@@ -148,8 +149,8 @@ function forecastBlock(profile) {
     el('span', { class: 'fc-how__icon' }, icon('info')),
     el('p', {}, [
       el('b', { text: 'How this is worked out. ' }),
-      'For each subject, 60% comes from your averages in its areas (your two most recent semesters count double) and 40% from your overall average. The range is 8 points either side. ',
-      el('b', { text: 'It is an estimate from past marks, not a verdict.' }),
+      'For each subject, 60% comes from your averages in its areas (your two most recent semesters count double) and 40% from your overall average. Once internals are in, they count too: 40% after the first, 60% after the second. The range is 8 points either side. ',
+      el('b', { text: 'It is an estimate from your marks, not a verdict.' }),
       ' What you do this semester decides the real result.',
     ]),
   ]);
@@ -159,9 +160,11 @@ function forecastBlock(profile) {
       emptyState({ icon: 'calendar', title: 'No forecast yet', text: 'A forecast needs your past marks and the subjects of your current semester. It shows here once both are in.' }),
     ]);
   }
-  const important = forecast.filter((f) => f.risk === 'high' || f.risk === 'medium');
-  const firstCount = important.length ? important.length : Math.min(5, forecast.length);
-  const rows = forecast.map((f) => forecastRow(f));
+  const { fixed, choices } = groupSubjects(forecast);
+  const total = fixed.length + choices.length;
+  const important = fixed.filter((f) => f.risk === 'high' || f.risk === 'medium');
+  const firstCount = important.length ? important.length : Math.min(5, fixed.length);
+  const rows = fixed.map((f) => forecastRow(f));
   const list = el('ul', { class: 'ff-list' }, rows.slice(0, firstCount));
   const rest = rows.slice(firstCount);
   let more = null;
@@ -184,11 +187,11 @@ function forecastBlock(profile) {
       if (motionOK) gsap.fromTo(rest, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: EASE.out, stagger: 0.04, clearProps: 'transform,opacity' });
     });
   }
-  const high = forecast.filter((f) => f.risk === 'high').length;
-  const medium = forecast.filter((f) => f.risk === 'medium').length;
-  let summary = `None of your ${plural(forecast.length, 'upcoming subject')} looks risky from your marks so far.`;
+  const high = fixed.filter((f) => f.risk === 'high').length;
+  const medium = fixed.filter((f) => f.risk === 'medium').length;
+  let summary = `None of your ${plural(total, 'upcoming subject')} looks risky from your marks so far.`;
   if (high || medium) {
-    summary = `${forecast.length} subjects this semester: ${[high ? `${high} at high risk` : null, medium ? `${medium} at medium risk` : null].filter(Boolean).join(', ')}. The riskiest come first.`;
+    summary = `You take ${plural(total, 'subject')} this semester: ${[high ? `${high} at high risk` : null, medium ? `${medium} at medium risk` : null].filter(Boolean).join(', ')}. The riskiest come first.`;
   }
   return el('section', { class: 'fc-block', 'aria-labelledby': 'fc-forecast' }, [
     head,
@@ -196,6 +199,22 @@ function forecastBlock(profile) {
     how,
     list,
     more,
+    ...choices.map(choiceBlock),
+  ]);
+}
+
+/** One choice of the semester: its options, best expected mark first. */
+function choiceBlock({ name, options }) {
+  const sorted = [...options].sort((a, b) => b.expected - a.expected);
+  const best = sorted[0].expected > sorted[1].expected ? sorted[0] : null;
+  return el('div', { class: 'fo' }, [
+    el('h3', { class: 'fo__title', text: `${name}: you take one of these ${options.length}` }),
+    el('p', { class: 'fo__note', text: best ? `From your marks so far, ${best.title} suits you best. Your college decides which ones it offers.` : 'Your marks do not favour one over the others. Your college decides which ones it offers.' }),
+    el('ul', { class: 'fo__list' }, sorted.map((f) => el('li', { class: 'fo__item', data: { best: f === best ? 'yes' : 'no' } }, [
+      el('span', { class: 'mono fo__code', text: f.code }),
+      el('span', { class: 'fo__name', text: f.title }),
+      el('span', { class: 'fo__num', text: `About ${formatPercent(f.expected)}` }),
+    ]))),
   ]);
 }
 
@@ -214,7 +233,7 @@ function forecastRow(f) {
         f.elective ? el('span', { class: 'ff__elective', text: 'Elective' }) : null,
       ]),
       el('h3', { class: 'ff__title', text: f.title }),
-      el('p', { class: 'ff__why', text: f.because || '' }),
+      el('p', { class: 'ff__why', text: f.internals && f.internals.length ? `${f.because} Your past marks alone said ${formatPercent(f.from_past)}.` : f.because || '' }),
     ]),
     el('div', { class: 'ff__range', role: 'img', 'aria-label': `Expected ${formatPercent(expected)}, likely between ${formatPercent(low)} and ${formatPercent(high)}.` }, [
       el('span', { class: 'ff__track', 'aria-hidden': 'true' }, [

@@ -41,7 +41,7 @@ from sqlalchemy.schema import CreateIndex, CreateTable
 
 logger = logging.getLogger("studypath.database")
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 PERFORMANCE_CLASSES = ["Low", "Average", "Good", "Excellent"]
 USER_ROLES = ("teacher", "admin", "mentor", "student")
 RAW_INPUT_FIELDS = [
@@ -239,6 +239,22 @@ marks = Table(
     Column("updated_by", Integer, ForeignKey("users.id", ondelete="SET NULL")),
     Column("updated_at", DateTime, nullable=False),
     UniqueConstraint("student_id", "subject_code", name="uq_marks_student_subject"),
+)
+
+# Internal tests of the running semester. Kept apart from marks: one test is not a
+# CIE, so it must never count in an average or turn into a backlog. The maximum is
+# stored with each score because colleges set their own (20, 25, 40 or 50).
+internals = Table(
+    "internals", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("student_id", Integer, ForeignKey("students.id", ondelete="CASCADE"), nullable=False),
+    Column("subject_code", String(20), nullable=False),
+    Column("test", Integer, nullable=False),
+    Column("score", Float, nullable=False),
+    Column("max_score", Float, nullable=False),
+    Column("updated_by", Integer, ForeignKey("users.id", ondelete="SET NULL")),
+    Column("updated_at", DateTime, nullable=False),
+    UniqueConstraint("student_id", "subject_code", "test", name="uq_internals_student_subject_test"),
 )
 
 files = Table(

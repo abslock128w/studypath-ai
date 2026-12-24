@@ -20,7 +20,8 @@ export function safeHttpUrl(value) {
 /** "https://www.nptel.ac.in/courses" -> "nptel.ac.in" */
 export function hostOf(url) {
   try {
-    return new URL(url).hostname.replace(/^www\./, '');
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host === 'drive.google.com' ? 'Google Drive file' : host;
   } catch {
     return '';
   }

@@ -5,6 +5,8 @@
     .venv/bin/python backend/manage.py set-password alice
     echo 'a-long-password' | .venv/bin/python backend/manage.py set-password alice --password-stdin
     .venv/bin/python backend/manage.py seed-demo [--reset]
+    .venv/bin/python backend/manage.py refresh-journeys
+    .venv/bin/python backend/manage.py seed-fourth-semester --teacher alice [--mentor bala] [--reset]
 
 The database is DATABASE_URL when set (PostgreSQL), otherwise the SQLite file.
 
@@ -21,6 +23,8 @@ import sys
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+from sqlalchemy import select  # noqa: E402
 
 from backend import auth  # noqa: E402  (also puts src/ on sys.path)
 import database  # noqa: E402
@@ -98,6 +102,59 @@ def command_seed_demo(config, args):
     demo.seed_demo(config, database_of(config), reset=args.reset)
 
 
+def command_seed_fourth_semester(config, args):
+    from backend import demo
+
+    demo.seed_fourth_semester(config, database_of(config), args.teacher, reset=args.reset, mentors=args.mentor)
+
+
+OLD_GENERAL_LINKS = ("https://vtu.ac.in/", "https://nptel.ac.in/courses")
+
+
+def refresh_journeys(connection, templates):
+    """Give built-in journeys that already exist the current steps of their template.
+
+    Steps are matched by position and keep their ids, so progress is kept. A
+    journey a teacher has changed (another number of steps) is left alone, as
+    are all journeys written by staff, except copies of the seed-demo one that
+    still point at a site's front page. Sample check-in links are removed too.
+    """
+    from backend import demo
+
+    changed = 0
+    steps_table = database.journey_steps
+    general = set(connection.execute(select(steps_table.c.journey_id).where(
+        steps_table.c.resource_url.in_(OLD_GENERAL_LINKS))).scalars())
+    connection.execute(database.assignments.update().where(
+        database.assignments.c.link == "https://example.org/check-in").values(link=None))
+    for journey in connection.execute(select(database.journeys)).mappings().all():
+        if journey["source"] == "auto" and journey["area"] in templates:
+            wanted = templates[journey["area"]]["steps"]
+        elif journey["id"] in general and journey["title"] == "Mathematics, one step at a time":
+            wanted = demo.DEMO_JOURNEY
+        else:
+            continue
+        steps = connection.execute(select(database.journey_steps.c.id).where(
+            database.journey_steps.c.journey_id == journey["id"]).order_by(database.journey_steps.c.position)).scalars().all()
+        if len(steps) != len(wanted):
+            continue
+        for step_id, step in zip(steps, wanted):
+            connection.execute(database.journey_steps.update().where(database.journey_steps.c.id == step_id).values(
+                title=step["title"], description=step["description"], kind=step["kind"],
+                resource_url=step.get("resource_url") or "", resource_label=step.get("resource_label") or ""))
+        changed += 1
+    return changed
+
+
+def command_refresh_journeys(config, _args):
+    from backend.catalogue import Catalogue
+
+    engine = database.engine_for(database_of(config))
+    catalogue = Catalogue(config["CATALOGUE_DIR"], config["JOURNEY_TEMPLATES_PATH"])
+    with database.write(engine) as connection:
+        print(f"Updated {refresh_journeys(connection, catalogue.templates())} journeys.")
+
+
 def credentials_username(path):
     """The (lower-case) username named in initial_credentials.txt, or None.
 
@@ -134,6 +191,16 @@ def build_parser():
     demo = commands.add_parser("seed-demo", help="Create the demo classroom (CSE 6A).")
     demo.add_argument("--reset", action="store_true", help="Remove the previous demo data first.")
     demo.set_defaults(handler=command_seed_demo)
+
+    refresh = commands.add_parser("refresh-journeys", help="Update built-in journeys to the current templates.")
+    refresh.set_defaults(handler=command_refresh_journeys)
+
+    fourth = commands.add_parser("seed-fourth-semester",
+                                 help="Create CSE 4A: marks for semesters 1-3 and the first internal of semester 4.")
+    fourth.add_argument("--teacher", required=True, help="The teacher account that gets the class.")
+    fourth.add_argument("--mentor", action="append", default=[], help="An existing mentor for the class (repeatable).")
+    fourth.add_argument("--reset", action="store_true", help="Remove the earlier copy first.")
+    fourth.set_defaults(handler=command_seed_fourth_semester)
     return parser
 
 

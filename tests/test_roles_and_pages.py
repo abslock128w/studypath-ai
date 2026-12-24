@@ -12,6 +12,7 @@ pytestmark = pytest.mark.usefixtures("fast_hashing")
 
 @pytest.mark.parametrize("path,filename", [
     ("/login", "login.html"), ("/join", "join.html"), ("/me", "me.html"), ("/classroom", "classroom.html"),
+    ("/hod", "hod.html"),
 ])
 def test_classroom_pages_404_until_their_file_exists(make_app, frontend_dir, path, filename):
     client = make_app().test_client()
@@ -35,7 +36,7 @@ def test_batch_console_api_stays_teacher_only(app):
 def test_session_user_shape_per_role(app):
     make_user(app, "boss", "admin", name="Head of Department")
     user = signed_in(app, "boss", STAFF_PASSWORD).get("/api/auth/session").get_json()["user"]
-    assert user == {"username": "boss", "role": "admin", "display_name": "Head of Department", "home": "/classroom"}
+    assert user == {"username": "boss", "role": "admin", "display_name": "Head of Department", "home": "/hod"}
 
 
 def test_cors_preflight_allows_the_new_methods(make_app):

@@ -2256,3 +2256,216 @@ tr:hover .tbl__chev,
     transition: none;
   }
 }
+
+/* ---------- Change password (app/password.js) ---------- */
+
+.ac-form {
+  display: grid;
+  gap: 18px;
+}
+
+.ac-form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.ac-form__note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.shell__key {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--muted);
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.shell__key:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Subjects: what everyone takes, choices, two branches side by side ---------- */
+
+.cr-cat__group th {
+  padding-top: 22px;
+  text-align: left;
+  white-space: normal;
+}
+
+.cr-cat__group b {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cr-cat__group span {
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.vs,
+.vs__out {
+  display: grid;
+  gap: 20px;
+}
+
+.vs__bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+
+.vs__sum {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.vs__sum b {
+  color: var(--text);
+}
+
+.vs-sem {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.vs-sem__title {
+  font-size: 1.15rem;
+}
+
+.vs-sem__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px 32px;
+}
+
+.vs-sem__col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.vs-sem__name {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.vs-list {
+  display: grid;
+}
+
+.vs-item {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.vs-item:first-child {
+  border-top: 0;
+}
+
+.vs-item__code {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.vs-sem__shared summary,
+.vs-more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.vs-sem__shared summary::before,
+.vs-more > summary::before {
+  content: "+";
+  width: 1.4em;
+  color: var(--accent);
+}
+
+.vs-sem__shared[open] summary::before,
+.vs-more[open] > summary::before {
+  content: "\2212";
+}
+
+.vs-sem__shared summary:hover,
+.vs-more > summary:hover {
+  color: var(--text);
+}
+
+.vs-more {
+  margin-top: 16px;
+}
+
+.fo {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.fo__title {
+  font-size: 1.1rem;
+}
+
+.fo__note {
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+.fo__item {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fo__code {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.fo__num {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fo__item[data-best="yes"] .fo__name {
+  font-weight: 600;
+}
+
+.fo__item[data-best="yes"] .fo__num {
+  color: var(--good);
+}
+
+@media (max-width: 520px) {
+  .vs-item,
+  .fo__item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .vs-item__code,
+  .fo__code {
+    grid-column: 1 / -1;
+  }
+}

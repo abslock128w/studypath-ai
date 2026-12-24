@@ -12,6 +12,7 @@ import {
   formAlert, setFieldErrors, describeError, formatPercent, swap, RISKS,
 } from '../app/ui.js';
 import { motionOK, EASE, onFirstView } from '../app/motion.js';
+import { outlookBlock } from './outlook.js';
 import { icon, btn, bar, sectionHead, block, copyText, announce, areaName, byNeed, count, selectControl } from './util.js';
 
 const RISK_ROWS = [
@@ -39,6 +40,7 @@ export function mountOverview(host, ctx) {
   });
 
   const body = el('div', { class: 'cr-overview' });
+  let outlook = outlookBlock(ctx);
   host.append(head);
   if (ctx.isClassTeacher) host.append(joinCard(ctx));
   host.append(body);
@@ -51,7 +53,7 @@ export function mountOverview(host, ctx) {
       await swap(body, errorState(error, () => render({ animate: true })));
       return;
     }
-    const node = overviewBody(ctx, students);
+    const node = overviewBody(ctx, students, outlook);
     if (animate || body.childElementCount) await swap(body, node);
     else body.replaceChildren(node);
   }
@@ -65,6 +67,7 @@ export function mountOverview(host, ctx) {
     } catch (error) {
       console.warn('[overview] summary refresh failed:', error);
     }
+    outlook = outlookBlock(ctx);
     render({ animate: true });
   };
   off.push(ctx.on('students:changed', refresh));
@@ -189,7 +192,7 @@ function joinCard(ctx) {
 
 // ---------- Body: stats, risk, weak areas, attention ----------
 
-function overviewBody(ctx, students) {
+function overviewBody(ctx, students, outlook) {
   const room = ctx.classroom;
   const summary = ctx.summary || {};
   const joined = students.filter((s) => s.joined).length;
@@ -219,7 +222,7 @@ function overviewBody(ctx, students) {
   ]);
 
   const grid = el('div', { class: 'cr-overview__grid' }, [riskBlock(ctx, summary, students.length), weakBlock(ctx, summary, students.length)]);
-  return el('div', { class: 'cr-overview__inner', 'data-stagger': '' }, [tiles, grid, attentionBlock(ctx, students)]);
+  return el('div', { class: 'cr-overview__inner', 'data-stagger': '' }, [tiles, grid, outlook, attentionBlock(ctx, students)]);
 }
 
 function riskBlock(ctx, summary, population) {

@@ -486,6 +486,61 @@ class Catalogue:
         return True
 
 
+# Options of one choice share the number in their code: BCS515A and BAD515B are
+# both "515", BPHYS102 and BCHES102 are both "102". Older schemes use two
+# digits (18CS641 and 18CS642 are both "64").
+_SLOT_NEW = re.compile(r"^1?[A-Z]+([0-9]{3})[A-Z]*$")
+_SLOT_OLD = re.compile(r"^[0-9]{2}[A-Z]+([0-9]{2,3})([A-ZX]?)$")
+
+
+def slot_of(code, kind=""):
+    """The place in the semester a subject fills; subjects with the same slot are alternatives."""
+    found = _SLOT_NEW.match(code)
+    if found:
+        number = found.group(1)
+    else:
+        found = _SLOT_OLD.match(code)
+        number = found.group(1)[:2] if found else code
+    # NSS, PE and Yoga reuse the number of a real subject in some schemes.
+    return f"A{number}" if kind == "audit" else number
+
+
+def add_slots(subjects):
+    """Mark each subject with its slot, and with choice=True when a student takes only one of several."""
+    counts = {}
+    for subject in subjects:
+        subject["slot"] = slot_of(subject["code"], subject["type"])
+        key = (subject["semester"], subject["slot"])
+        counts[key] = counts.get(key, 0) + 1
+    for subject in subjects:
+        subject["choice"] = counts[(subject["semester"], subject["slot"])] > 1
+    return subjects
+
+
+# VTU prints some codes differently in the scheme and in the syllabus, and its
+# circulars corrected others. Left: what a marks sheet may say. Right: our code.
+CODE_ALIASES = {
+    "BAI402": ("BAD402",), "BCS301": ("BDS301",), "BAD601": ("BDS601",),
+    "BCSL404": ("BICL404",), "BIS613B": ("BIS613D",), "BPESK658": ("BPEK658",),
+}
+
+
+def find_subject(index, code):
+    """The subject a typed code means in this branch, or None.
+
+    The scheme writes BCSL358C where the syllabus writes BCS358C, so a lab's
+    "L" may be missing or extra.
+    """
+    if code in index:
+        return index[code]
+    found = re.match(r"^(1?[A-Z]+?)(L?)([0-9]{3}[A-Z]?)$", code)
+    others = [found.group(1) + ("" if found.group(2) else "L") + found.group(3)] if found else []
+    for other in others + list(CODE_ALIASES.get(code, ())):
+        if other in index:
+            return index[other]
+    return None
+
+
 def subject_out(row):
     """A subjects-table row (or classroom subject dict) in the API shape."""
     return {
@@ -508,4 +563,4 @@ def subjects_for(connection, scheme, branch, semester=None):
     if semester is not None:
         query = query.where(table.c.semester == semester)
     rows = connection.execute(query.order_by(table.c.semester, table.c.code)).mappings().all()
-    return [subject_out(row) for row in rows]
+    return add_slots([subject_out(row) for row in rows])

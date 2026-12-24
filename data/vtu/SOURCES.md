@@ -1,9 +1,37 @@
 # VTU B.E./B.Tech subject catalogue: sources, rules and gaps
 
-Built 2026-12-08 from documents downloaded from vtu.ac.in. Schemes covered (`scheme` column): **2022** (primary),
+Built 2026-12-08 and corrected 2026-12-24 from documents downloaded from vtu.ac.in. Schemes covered (`scheme` column): **2022** (primary),
 **2025** (newest), **2021**, **2018**. The 2017, 2015 and 2014/2010 schemes were not processed (see Gaps). Every row in `subjects.csv` was read from an official VTU
 scheme-of-teaching-and-examination PDF (confidence `official`); no secondary (college-mirror) source was used.
 Nothing was filled from memory: a branch/semester that could not be read from an official PDF is listed under Gaps.
+
+## Corrections of 2026-12-24
+
+Every 2022 and 2025 branch list was compared again with VTU's scheme PDFs, syllabus PDFs and circulars. What changed:
+
+* **Which code wins.** The code printed in the scheme, unless a later VTU circular changes it. Where the scheme gives one
+  code to two different subjects, the syllabus code is used (AIML/CSAI/CSAIML `BAI402` -> `BAD402`, CSICB `BCSL404` ->
+  `BICL404`, CSDG `BIS613B` -> `BIS613D`). Marks uploads accept the old codes too.
+* **Added by circulars:** `BAI515E` Exploratory Data Analysis for AIDS, AIML and DS, not CSDS (2200 of 12.08.2025);
+  `BIS657E` Software Testing Automation (5650, 6106); `BVL306E`, `BECL358E` (2330); CSICB `BCS613B` for `BCS613A` (5924);
+  ME without `BME657C` (6140 of 20.02.2026).
+* **Semester 8 codes** are now `811x` / `812x` / `883` in every 2022 branch (4596 of 04.12.2025 and the 2026 template).
+  CSCY, CYS, EIE, BME, AGE and CV name their options (`BCY801B` ...); those keep the code printed beside the name.
+* **Titles** printed over each other were read from the page image: `BME456D`, `21EC583`, `21EC584` (ETE), `18RA823`, `18RA824`.
+* **Rows that were missing** because the PDF was hard to read: ME `BME358B`, RA `BRA456C`, BME `BBM306D`, VLSI `BEC301` and
+  `BEC613B`, EIE `BEI657A-D`, RAI `BRI306A-C`, and in 2025 the 406/407 lab options, `1BEC409`, `1BMATEC301` and others.
+* **Alternatives.** Subjects of one semester with the same number are alternatives (`BCS515A` / `BAD515B` -> 515;
+  `BPHYS102` / `BCHES102` -> 102). The API returns that as `slot` and `choice`, and the site shows "everyone takes" and
+  "choose one" separately.
+* **Check.** Taking one option per choice must add up to VTU's credits. All 2022 branches give 20 / 20 / 20-21 / 19-20 / 22 /
+  18 / 24 / 16, which is 160 for a full degree. `tests/test_subject_lists.py` repeats this on every run.
+
+AIDS and CSDS (2022) differ in: semester 4 (`BAD402` Artificial Intelligence / `BCS402` Microcontrollers), semester 5
+elective C (`BAD515C` Cloud Computing / `BCD515C` NoSQL Databases) and `BAI515E`, semester 6 (`BCS602` Machine Learning /
+`BDS602` AI & ML, and electives), and semester 7 (`BAI701`, `BAD703` / `BDS701`, `BCS703`).
+
+Still open: VTU's online list of semester 7 electives (online.vtu.ac.in) returned 404, so changes made only there are not
+included; 2025 `1BET501` (ETE) has no published name yet.
 
 ## Which scheme applies (as of December 2026)
 
@@ -116,10 +144,8 @@ https://vtu.ac.in/wp-content/uploads/2019/12/becbcs2018-19.pdf (scanned; read vi
   overlapping codes, the branch-prefixed one was used (e.g. ME `BMEL305` vs `BME305` -> `BMEL305`; AIDS `BAD402`, AIML/CSAI/
   CSAIML `BAI402`; Biology in AIDS/AIML/CCE/COMPE -> `BBOC407` "Biology for Computer Engineers"). Where two overlapping
   *titles* could not be separated, the row was left out (listed in gaps).
-* Sem 8 in the ME, AU, MRE, MT, RA, IPE, ST, MSM, TX PDFs shows both `xx801x/802x/803` and overlaid `xx811x/852x/883`
-  codes; the 2026 scheme template (https://vtu.ac.in/wp-content/uploads/2026/11/00.-SchemeA-B-2022-3-8-sem-V6-Final11.03.2026.pdf)
-  uses `Bxx811x/Bxx812x/Bxx883x`. We recorded the `80x` codes (as in all other branch PDFs) and only the three sem-8
-  placeholder rows for these branches; the codes on a 2026 marks card may be the 81x/88x ones.
+* Sem 8 in several PDFs shows both `xx801x/802x/803` and overlaid `xx811x/812x/883` codes. The newer ones are recorded for
+  every branch (see Corrections).
 * Some sem-8 rows are printed with template codes `Bxx801x`/`Bxx804` (MIN, ECE revised sheets) and the marine/silk sem-8
   rows with `BEE...` codes; recorded exactly as printed.
 * The ECE revised 6th-sem sheet prints `BXX685`/`BXXL606`; the codes from the ECE 5-8 scheme (`BEC685`) were used where the
@@ -137,9 +163,6 @@ https://vtu.ac.in/wp-content/uploads/2019/12/becbcs2018-19.pdf (scanned; read vi
 * Industrial IoT (IIOT) and Electronics & Communication (Advanced Communication Technology) (ECACT): only the 3rd-4th sem scheme
   is published; sem 5-8 missing. Electronics & Computer Engineering (ECM): no sem 8 table published. Smart Agritech (SAT):
   the 7-8 scheme link (78smartagrisch.pdf) returns 404, so sem 7-8 missing.
-* Rows dropped because two overlapping title layers in the PDF could not be separated: ME `BME358B` (Introduction/Fundamentals
-  of Virtual Reality), ME `BME456D`, BME `BBM306D`, RA `BRA456C` (SCADA / Signal conditioning), VLSI `BEC613B`; VLSI sem 3
-  `BEC301` (the mathematics course: its title cell is blank in the PDF).
 * Sem-8 online PEC/OEC: VTU publishes the course list per semester ("BOS will publish courses based on the availability"),
   so only the placeholder row is recorded for most branches.
 
@@ -155,8 +178,7 @@ https://vtu.ac.in/wp-content/uploads/2019/12/becbcs2018-19.pdf (scanned; read vi
   corresponds to their admitted program stream"; we mapped CV/MIN -> 1BCIV105 + 1BMEML107, ME-stream -> 1BEME105 + 1BEMEL107
   (AE/ASE -> 1BEAE105, CHE -> 1BECHE105, ST/TX -> 1BETX105), EEE -> 1BBEE105, other EEE-stream -> 1BECE105, CSE-stream ->
   1BEIT105 + 1BPOPL107, BT -> 1BEBT105. Titles/codes are official; the per-programme mapping is our reading of the titles.
-* Rows not parsed: EIE sem 3 mathematics (`1BMATEC301`), community project and NSS/PE/Yoga rows (broken table); BME sem 4
-  Biology (garbled overlay); sem-8 internship options (`1BET803A-F` etc.); sem-8 online PEC/OEC kept as placeholders.
+* Rows not parsed: sem-8 internship options (`1BET803A-F` etc.); sem-8 online PEC/OEC kept as placeholders.
 * The Scheme-B (two-semester internship) pages of the 2025 PDFs were skipped; only Scheme A is recorded.
 
 ### 2021 scheme
@@ -167,7 +189,7 @@ https://vtu.ac.in/wp-content/uploads/2019/12/becbcs2018-19.pdf (scanned; read vi
 * Sem 7 of AE, ASE, AU, AGE, CHE, ECE, ETE, ST, TX (and partly IPE/IEM/RA/RAI/MIN) is incomplete: those PDFs print two
   overlapping revisions of the sem-7 codes (e.g. `21AE72X` over `21AE73X`, `21AEP75` over `21AE76`), so the elective lists
   and project rows could not be read reliably and were left out.
-* ECE/ETE sem 5-6: `21EC52`, `21EC54`, `21EC583`, `21EC584`, `21EC62` dropped (overlapping title layers); AU `21AU71` dropped.
+* ECE/ETE sem 5-6: `21EC52`, `21EC54`, `21EC583`, `21EC584` (ECE only), `21EC62` dropped (overlapping title layers); AU `21AU71` dropped.
 * Biotechnology sem 5-7 tables not extracted (only partly); Mechatronics sem 3-6: the PDF table has no Credits/Total column
   printed, so only the Kannada/Constitution rows are recorded for sem 3-4 and nothing for sem 5-6.
 * ASE sem 6 has only 1 row parsed (table not extracted).
@@ -176,7 +198,6 @@ https://vtu.ac.in/wp-content/uploads/2019/12/becbcs2018-19.pdf (scanned; read vi
 * ECE (`ec.pdf`) and ETE (`et.pdf`) are scanned images; not transcribed (only the common first year is recorded).
 * Computer Engineering and Computer & Communication Engineering: VTU publishes 3rd-4th sem only. Data Science and CSE (Data
   Science): no sem 7 rows were extracted.
-* Robotics & Automation (robo2018): one course with two overlapping titles (Mechatronics / Communication Systems) dropped.
 * B.Tech programmes in VTU's own campus listed under the 2018 scheme: Robotics & Automation and CSBS recorded; "Mechanical &
   Smart Manufacturing" (2020syll/mec.pdf) not processed.
 

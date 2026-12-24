@@ -240,7 +240,7 @@ export function mountMentors(host, ctx) {
           el('div', {}, [el('dt', { class: 'mono', text: 'One-time password' }), el('dd', {}, value)]),
         ]),
         copy,
-        el('div', { class: 'cr-callout cr-callout--warn' }, [icon('alert'), el('p', { text: 'This password is shown only now. Pass it on in person or by private message, and ask them to change it after signing in. If it is lost, ask your admin for a new one.' })]),
+        el('div', { class: 'cr-callout cr-callout--warn' }, [icon('alert'), el('p', { text: 'This password is shown only now. Pass it on in person or by private message, and ask them to change it after signing in. If it is lost, the head of department can make a new one.' })]),
       ],
       actions: [{ label: 'I have passed it on', kind: 'primary' }],
     });

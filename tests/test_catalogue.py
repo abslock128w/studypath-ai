@@ -118,7 +118,8 @@ def test_subjects_endpoint_requires_scheme_and_branch(app):
     sem3 = api.get("/api/catalogue/subjects?scheme=2022&branch=CSE&semester=3").get_json()["subjects"]
     assert [item["code"] for item in sem3] == ["BCS301", "BCS302", "BCS303", "BCS304"]
     assert sem3[1]["areas"] == ["systems", "electronics"]
-    assert set(sem3[0]) == {"code", "title", "semester", "credits", "type", "areas", "elective", "cie_max", "see_max"}
+    assert set(sem3[0]) == {"code", "title", "semester", "credits", "type", "areas", "elective", "cie_max", "see_max",
+                            "slot", "choice"}
     sem8 = api.get("/api/catalogue/subjects?scheme=2022&branch=CSE&semester=8").get_json()["subjects"]
     assert [item["code"] for item in sem8] == ["BCS801"]
 

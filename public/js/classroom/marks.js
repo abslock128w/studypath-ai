@@ -12,6 +12,7 @@ import {
 } from '../app/ui.js';
 import { icon, btn, sectionHead, block, downloadFrom, announce, areaName, count, whenAttached } from './util.js';
 import { importReport } from './roster.js';
+import { groupSubjects, branchCompare, isOpenList } from '../app/subjects.js';
 
 const ERROR_KIND = {
   unknown_student: 'USN not on the roster',
@@ -20,7 +21,7 @@ const ERROR_KIND = {
   see_not_expected: 'SEE for a CIE-only subject',
 };
 
-const TYPE_LABEL = { theory: 'Theory', lab: 'Lab', integrated: 'Integrated', project: 'Project', practical: 'Practical' };
+const TYPE_LABEL = { theory: 'Theory', lab: 'Lab', integrated: 'Integrated', project: 'Project', practical: 'Practical', audit: 'No credit', internship: 'Internship' };
 
 export function mountMarks(host, ctx, params = {}) {
   const room = ctx.classroom;
@@ -144,12 +145,19 @@ export function mountMarks(host, ctx, params = {}) {
   const gridBlock = block({ kicker: 'Grid', title: 'Marks by student', text: '', body: gridBox, id: 'grid-title' });
   const catBlock = block({ kicker: 'Catalogue', title: 'Subjects this semester', text: `What the VTU ${room.scheme} catalogue lists for ${room.branch}. Only these codes are accepted.`, body: catBox, id: 'cat-title' });
 
+  const compare = el('details', { class: 'vs-more' }, el('summary', { text: `Compare ${room.branch} with another branch` }));
+  compare.addEventListener('toggle', () => {
+    if (compare.open && compare.children.length === 1) compare.append(branchCompare({ scheme: room.scheme, a: room.branch, b: room.branch === 'CSDS' ? 'AIDS' : 'CSDS' }));
+  });
+  catBlock.append(compare);
+
   host.append(
     head,
     pickerRow,
     teacher
       ? block({ kicker: 'Upload', title: 'Upload marks in three steps', body: el('div', {}, [flow, reportBox]), id: 'upload-title' })
       : el('div', { class: 'cr-callout' }, [icon('lock'), el('p', { text: 'Only the class teacher uploads marks. You can see your mentees\' marks below, and they update as soon as new marks are uploaded.' })]),
+    ...(teacher ? [internalsBlock(ctx)] : []),
     gridBlock,
     catBlock,
   );
@@ -219,6 +227,59 @@ export function mountMarks(host, ctx, params = {}) {
       off.forEach((fn) => fn());
     },
   };
+}
+
+// ---------- Internal tests of the current semester ----------
+
+/** Template and upload for internal 1 or 2. They feed the predictions and never count as marks. */
+function internalsBlock(ctx) {
+  const room = ctx.classroom;
+  const alert = formAlert();
+  const report = el('div', { class: 'cr-marks__report', 'aria-live': 'polite' });
+  const upload = btn('Upload scores', { icon: 'upload', kind: 'primary', attrs: { disabled: '' } });
+  const drop = dropZone({
+    accept: ['.csv'], maxBytes: 4 * 1024 * 1024, title: 'Drop the filled CSV here, or click to choose',
+    onFile: () => { upload.disabled = false; alert.clear(); },
+  });
+  drop.input.setAttribute('aria-label', 'Internal test scores CSV file');
+  const templates = [1, 2].map((test) => btn(`Internal ${test} template`, {
+    icon: 'download',
+    onClick: async () => {
+      try {
+        announce(`Template downloaded as ${await downloadFrom(`/api/classrooms/${room.id}/internals/template?test=${test}`, `internal-${test}.csv`)}.`);
+      } catch (error) {
+        toast(`The template did not download. ${describeError(error)}`, { kind: 'error' });
+      }
+    },
+  }));
+  upload.addEventListener('click', async () => {
+    if (!drop.file) return;
+    alert.clear();
+    upload.disabled = true;
+    upload.classList.add('is-working');
+    const form = new FormData();
+    form.append('file', drop.file);
+    try {
+      const data = await call(`/api/classrooms/${room.id}/internals/import`, { method: 'POST', form });
+      drop.reset();
+      report.replaceChildren(marksReport(data, room));
+      const text = `Internal scores uploaded: ${data.imported} new, ${data.updated} updated, ${data.error_count} with problems. The predictions now use them.`;
+      announce(text);
+      toast(text, { kind: data.error_count ? 'info' : 'ok' });
+      ctx.refreshStudents().catch(() => null);
+    } catch (error) {
+      alert.show(`The file was not imported. ${describeError(error)}`);
+    } finally {
+      upload.classList.remove('is-working');
+      upload.disabled = !drop.file;
+    }
+  });
+  return block({
+    kicker: `Semester ${room.semester}, now`, title: 'Internal test scores',
+    text: 'Download a template, fill in the score column, and upload it. Scores sharpen the predictions; they never count as final marks.',
+    actions: templates,
+    body: el('div', { class: 'cr-internals' }, [alert.node, drop.node, el('div', { class: 'cr-import__row cr-import__row--end' }, upload), report]),
+  });
 }
 
 // ---------- Report after an upload ----------
@@ -330,22 +391,29 @@ function marksGrid(data, ctx) {
 }
 
 function catalogueTable(subjects) {
+  const { fixed, choices } = groupSubjects(subjects);
+  const heads = ['Code', 'Subject', 'Credits', 'Type', 'CIE max', 'SEE max', 'Areas'];
+  const row = (s) => el('tr', {}, [
+    el('td', { class: 'is-mono', text: isOpenList(s) ? 'Open list' : s.code }),
+    el('td', {}, [
+      el('span', { text: s.title }),
+      !s.see_max ? el('span', { class: 'cr-elective' }, tag('CIE only', { tone: 'good' })) : null,
+    ]),
+    el('td', { class: 'is-end', text: String(s.credits ?? '–') }),
+    el('td', { text: TYPE_LABEL[s.type] || s.type || '–' }),
+    el('td', { class: 'is-end', text: String(s.cie_max ?? '–') }),
+    el('td', { class: 'is-end', text: s.see_max ? String(s.see_max) : '–' }),
+    el('td', { text: (s.areas || []).map((a) => areaName(a)).join(', ') || '–' }),
+  ]);
+  const group = (title, note, list) => el('tbody', {}, [
+    el('tr', { class: 'cr-cat__group' }, el('th', { scope: 'rowgroup', colspan: String(heads.length) }, [el('b', { text: title }), el('span', { text: note })])),
+    ...list.map(row),
+  ]);
   return el('div', { class: 'tbl__scroll cr-scroll', tabindex: '0', role: 'region', 'aria-label': 'Catalogue subjects' }, el('table', { class: 'tbl__table' }, [
-    el('caption', { class: 'sr-only', text: 'Catalogue subjects of this semester' }),
-    el('thead', {}, el('tr', {}, ['Code', 'Subject', 'Credits', 'Type', 'CIE max', 'SEE max', 'Areas'].map((h, i) => el('th', { scope: 'col', class: [2, 4, 5].includes(i) ? 'is-end' : '', text: h })))),
-    el('tbody', {}, subjects.map((s) => el('tr', {}, [
-      el('td', { class: 'is-mono', text: s.code }),
-      el('td', {}, [
-        el('span', { text: s.title }),
-        s.elective ? el('span', { class: 'cr-elective' }, tag('Elective')) : null,
-        !s.see_max ? el('span', { class: 'cr-elective' }, tag('CIE only', { tone: 'good' })) : null,
-      ]),
-      el('td', { class: 'is-end', text: String(s.credits ?? '–') }),
-      el('td', { text: TYPE_LABEL[s.type] || s.type || '–' }),
-      el('td', { class: 'is-end', text: String(s.cie_max ?? '–') }),
-      el('td', { class: 'is-end', text: s.see_max ? String(s.see_max) : '–' }),
-      el('td', { text: (s.areas || []).map((a) => areaName(a)).join(', ') || '–' }),
-    ]))),
+    el('caption', { class: 'sr-only', text: 'Catalogue subjects of this semester: the ones everyone takes, then each choice with its options' }),
+    el('thead', {}, el('tr', {}, heads.map((h, i) => el('th', { scope: 'col', class: [2, 4, 5].includes(i) ? 'is-end' : '', text: h })))),
+    fixed.length ? group('Everyone takes', count(fixed.length, 'subject'), fixed) : null,
+    ...choices.map((c) => group(c.name, `Each student takes one of these ${c.options.length}`, c.options)),
   ]));
 }
 

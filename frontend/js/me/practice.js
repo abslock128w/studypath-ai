@@ -17,6 +17,13 @@ export function renderPractice(plan) {
   ]);
 }
 
+/** "M2: relational algebra", linked to the notes of exactly that module when there are any. */
+function topic(t, title) {
+  const text = t.name ? `M${t.module}: ${t.name}` : `Module ${t.module}`;
+  if (!t.notes) return text;
+  return el('a', { href: t.notes, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${title}, module ${t.module} notes${t.name ? `: ${t.name}` : ''} (opens in a new tab)`, text });
+}
+
 function domain(item) {
   const codes = [...new Set([...item.past, ...item.now].map((s) => s.code))];
   const hue = (code) => HUES[codes.indexOf(code) % HUES.length];
@@ -44,12 +51,11 @@ function domain(item) {
       el('h4', { class: 'display' }, [`Week ${week.week}`, week.mixed ? el('em', { class: 'serif', text: ' mixed' }) : null]),
       el('div', { class: 'pr-dots', 'aria-hidden': 'true' }, dots),
       el('ul', { class: 'pr-sets' }, week.sets.map((set) => {
-        const named = set.topics.filter((t) => t.name);
         return el('li', { data: { hue: hue(set.code) } }, [
           el('p', {}, [el('b', { text: String(set.count) }), ` ${set.title}`]),
-          el('p', { class: 'pr-topics', text: week.mixed ? 'All modules so far, shuffled.' : named.length
-            ? named.map((t) => `M${t.module}: ${t.name}`).join('. ') + '.'
-            : `Module ${set.topics.map((t) => t.module).join(', ')}.` }),
+          week.mixed
+            ? el('p', { class: 'pr-topics', text: 'All modules so far, shuffled. Use a full exam paper.' })
+            : el('ul', { class: 'pr-topics' }, set.topics.map((t) => el('li', {}, topic(t, set.title)))),
         ]);
       })),
     ]);

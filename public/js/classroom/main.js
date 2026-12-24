@@ -9,6 +9,7 @@
 import { el, gsap } from '../core/env.js';
 import { call, requireRole } from '../core/session.js';
 import { mountShell, bootPage, emptyState, errorState, modal, toast } from '../app/ui.js';
+import { openPasswordDialog } from '../app/password.js';
 import { motionOK } from '../app/motion.js';
 import { createContext } from './context.js';
 import { icon } from './util.js';
@@ -182,13 +183,13 @@ bootPage(async () => {
   try {
     classrooms = (await call('/api/classrooms')).classrooms || [];
   } catch (error) {
-    const shell = mountShell({ user, nav: [] });
+    const shell = mountShell({ user, onAccount: openPasswordDialog, nav: [] });
     shell.show(el('div', { class: 'cr-solo' }, errorState(error, () => window.location.reload())));
     return;
   }
 
   if (!classrooms.length) {
-    const shell = mountShell({ user, nav: [], backdrop: { formation: 'nebula', intensity: 0.3 } });
+    const shell = mountShell({ user, onAccount: openPasswordDialog, nav: [], backdrop: { formation: 'nebula', intensity: 0.3 } });
     headerExtras(shell, { user, classrooms, current: null, canCreate });
     if (canCreate) {
       shell.show(renderCreate({
@@ -227,7 +228,7 @@ bootPage(async () => {
       window.location.reload();
       return;
     }
-    const shell = mountShell({ user, nav: [] });
+    const shell = mountShell({ user, onAccount: openPasswordDialog, nav: [] });
     shell.show(el('div', { class: 'cr-solo' }, errorState(error, () => window.location.reload())));
     return;
   }
@@ -291,6 +292,7 @@ bootPage(async () => {
 
   shell = mountShell({
     user,
+    onAccount: openPasswordDialog,
     nav,
     backdrop: { formation: 'nebula', intensity: 0.2 },
     onNavigate: (id) => mountSection(id),

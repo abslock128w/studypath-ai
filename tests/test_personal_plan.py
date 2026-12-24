@@ -161,14 +161,41 @@ def test_classes_needed_is_the_smallest_number_that_reaches_85(attendance, class
 
 # ---------------------------------------------------------------- the study links
 
-def test_study_bank_matches_the_catalogue_and_links_only_to_known_sites():
+def test_study_bank_matches_the_catalogue_and_links_straight_to_papers_and_notes():
     bank = practice.bank()
     assert set(bank["subjects"]) <= {row["code"] for row in catalogue()}
     for code, entry in bank["subjects"].items():
-        assert set(entry) <= {"paper", "circle", "modules"}
-        if "paper" in entry:
-            assert entry["paper"].startswith("https://vtu.ac.in/pdf/QP/")
-        if "circle" in entry:
-            assert entry["circle"].startswith("https://vtucircle.com/")
-        assert len(entry.get("modules", range(5))) == 5, code
-    assert all(url.startswith("https://vtusync.in/") for url in bank["sync"].values())
+        assert set(entry) <= {"past", "model", "notes", "lab", "modules"}
+        for paper in entry.get("past", []):
+            assert re.fullmatch(r"https://drive\.google\.com/file/d/[\w-]+/view", paper["url"]), code
+            assert re.search(r"20\d\d", paper["when"]), code
+        if "model" in entry:
+            assert re.fullmatch(r"https://vtu\.ac\.in/pdf/QP/[\w-]+\.pdf", entry["model"]), code
+        for number, url in enumerate(entry.get("notes", []), 1):
+            assert url is None or re.search(rf"^https://vtucircle\.com/[\w-]*module-?{number}", url), (code, url)
+        assert len(entry.get("modules", range(5))) == len(entry.get("notes", range(5))) == 5, code
+
+
+def test_the_plan_links_each_module_to_its_own_notes():
+    [first, second] = practice.topics("BMATS101", (1, 2))
+    assert "module-1" in first["notes"] and "module-2" in second["notes"] and second["name"]
+    assert practice.topics("UNKNOWN", (3,)) == [{"module": 3, "name": None, "notes": None}]
+    kinds = [link["kind"] for link in practice.links("BCS403")]
+    assert kinds == ["past", "past", "model"] and practice.links("UNKNOWN") == []
+
+
+# Homepages, course homes and lists: a student would have to search from there.
+GENERAL = re.compile(r"^https?://[^/]+/?$|nptel\.ac\.in/courses|/pages/(assignments|exams|quizzes|problem-sets)/?$|"
+                     r"ocw\.mit\.edu/courses/[^/]+/?$|tutorial|-semester-|/courses/?$|CalcII?\.aspx$|youtube\.com/(?!watch)", re.I)
+
+
+def test_no_journey_step_links_to_a_general_page():
+    templates = json.loads((Path(__file__).resolve().parents[1] / "data" / "journey_templates.json").read_text(encoding="utf-8"))["templates"]
+    from backend.demo import DEMO_JOURNEY
+    for area, steps in [(t["area"], t["steps"]) for t in templates] + [("demo", DEMO_JOURNEY)]:
+        for step in steps:
+            if step["kind"] == "meet":
+                continue
+            url = step["resource_url"].replace("tutorial.math.lamar.edu", "lamar.edu")
+            assert not GENERAL.search(url), (area, step["title"], url)
+            assert step["resource_label"], (area, step["title"])

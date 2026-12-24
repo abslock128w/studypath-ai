@@ -6,6 +6,7 @@
 // Endpoints: GET /api/catalogue/schemes, GET /api/catalogue/branches?scheme=,
 // GET /api/catalogue/subjects?scheme=&branch=&semester=, POST /api/classrooms.
 
+import { groupSubjects, takenCount } from '../app/subjects.js';
 import { el } from '../core/env.js';
 import { call } from '../core/session.js';
 import {
@@ -146,18 +147,17 @@ export function renderCreate({ onCreated, compact = false } = {}) {
       cache.subjects.set(key, load);
       load.then((subjects) => {
         if (state.semester !== sem) return;
-        const core = subjects.filter((s) => !s.elective).length;
-        const electives = subjects.length - core;
+        const { total, fixed, choices } = takenCount(subjects);
         info.replaceChildren(...[
           el('p', { class: 'cr-create__count' }, [
-            el('b', { class: 'display', text: String(subjects.length) }),
-            el('span', { text: subjects.length === 1 ? 'subject' : 'subjects' }),
+            el('b', { class: 'display', text: String(total) }),
+            el('span', { text: total === 1 ? 'subject' : 'subjects' }),
           ]),
           el('p', { class: 'cr-note', text: subjects.length
-            ? `The VTU ${state.scheme} catalogue lists ${subjects.length} for ${b.code}, semester ${sem}${electives ? `: ${core} core and ${electives} electives` : ''}.`
+            ? `What one ${b.code} student takes in semester ${sem} of the VTU ${state.scheme} scheme${choices ? `: ${fixed} everyone takes, ${choices} chosen from a list` : ''}.`
             : `The catalogue has no subjects for ${b.code}, semester ${sem}. Check the scheme and branch.` }),
-          subjects.length ? el('ul', { class: 'cr-create__list' }, subjects.slice(0, 6).map((s) => el('li', {}, [el('span', { class: 'mono', text: s.code }), el('span', { text: s.title })]))) : null,
-          subjects.length > 6 ? el('p', { class: 'cr-note', text: `and ${subjects.length - 6} more` }) : null,
+          subjects.length ? el('ul', { class: 'cr-create__list' }, groupSubjects(subjects).fixed.slice(0, 8).map((s) => el('li', {}, [el('span', { class: 'mono', text: s.code }), el('span', { text: s.title })]))) : null,
+          total > Math.min(8, fixed) ? el('p', { class: 'cr-note', text: `and ${total - Math.min(8, fixed)} more` }) : null,
         ].filter(Boolean));
       }).catch((error) => {
         cache.subjects.delete(key);

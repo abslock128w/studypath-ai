@@ -21,6 +21,7 @@ A current-semester subject (for the forecast):
 """
 
 from decimal import ROUND_HALF_UP, Decimal
+import re
 
 AREA_LABELS = {
     "mathematics": "Mathematics",
@@ -64,6 +65,9 @@ FALLING_TREND = -5
 FORECAST_AREA_WEIGHT = 0.6
 FORECAST_OVERALL_WEIGHT = 0.4
 FORECAST_SPREAD = 8
+# How much of the forecast comes from this semester's internal tests, by how many
+# are in. Our own rule of thumb: one test covers under half of the syllabus.
+FORECAST_INTERNALS_WEIGHT = {1: 0.4, 2: 0.6}
 RECENT_SEMESTERS = 2  # the latest two semesters with marks count double
 
 _LEVEL_ORDER = {"weak": 0, "watch": 1, "steady": 2, "strong": 3}
@@ -325,7 +329,25 @@ def _because(subject_areas, area_averages, overall_average):
     return f"It leans on {joined}."
 
 
-def forecast(marks, current_subjects, area_rows=None):
+def _elective_group(code):
+    """The number the options of one elective share: BCS405A and BCS405C are both "405"."""
+    found = re.search(r"[0-9]{3}", code)
+    return found.group() if found else code
+
+
+def _is_option(subject):
+    """True when not every student takes it: an elective, or one of several alternatives."""
+    return bool(subject.get("elective") or subject.get("choice"))
+
+
+def _internals_text(tests):
+    scores = " and ".join(f"{test['score']:g} of {test['max']:g}" for test in tests)
+    if len(tests) == 1:
+        return f" Internal {tests[0]['test']} was {scores}."
+    return f" The internals were {scores}."
+
+
+def forecast(marks, current_subjects, area_rows=None, internals=None):
     """Expected result for each current-semester subject without a mark.
 
     expected = 0.6 x (mean over the subject's areas of the student's
@@ -333,7 +355,14 @@ def forecast(marks, current_subjects, area_rows=None):
     its areas has marks, expected = overall average. low/high = expected
     -/+ 8 (kept within 0-100). Worst first. An estimate, not a prediction
     of the exam.
+
+    internals: {code: [{"test": 1, "score": 9, "max": 25}, ...]}, this
+    semester's tests. They move the estimate: expected = (1 - w) x the figure
+    above + w x the mean test percentage, w = 0.4 with one test, 0.6 with
+    two. A test also shows which option of an elective the student took, so
+    the other options are left out.
     """
+    internals = internals or {}
     if not marks:
         return []
     area_rows = area_rows if area_rows is not None else areas(marks)
@@ -341,10 +370,14 @@ def forecast(marks, current_subjects, area_rows=None):
     area_averages = {item["area"]: item["average"] for item in area_rows}
     recent = _recent_semesters(marks)
     marked_codes = {mark["code"] for mark in marks}
+    chosen = {_elective_group(subject["code"]): subject["code"] for subject in current_subjects
+              if _is_option(subject) and internals.get(subject["code"])}
 
     result = []
     for subject in current_subjects:
-        if subject["code"] in marked_codes:
+        if subject["code"] in marked_codes or subject.get("type") == "audit":
+            continue  # NSS, PE, yoga: attended, not studied for
+        if _is_option(subject) and chosen.get(_elective_group(subject["code"]), subject["code"]) != subject["code"]:
             continue
         subject_areas = list(subject.get("areas") or [])
         weighted = [weighted_area_average(marks, area, recent) for area in subject_areas]
@@ -353,18 +386,27 @@ def forecast(marks, current_subjects, area_rows=None):
             raw = FORECAST_AREA_WEIGHT * mean(weighted) + FORECAST_OVERALL_WEIGHT * overall_average
         else:
             raw = overall_average
+        from_past = round0(raw)
+        tests = sorted(internals.get(subject["code"]) or [], key=lambda test: test["test"])
+        if tests:
+            weight = FORECAST_INTERNALS_WEIGHT[min(len(tests), 2)]
+            raw = (1 - weight) * raw + weight * mean(100.0 * test["score"] / test["max"] for test in tests)
         expected = round0(raw)
         result.append({
             "code": subject["code"],
             "title": subject.get("title") or subject["code"],
             "semester": subject.get("semester"),
             "areas": subject_areas,
-            "elective": bool(subject.get("elective")),
+            "elective": _is_option(subject),
+            # Subjects with the same slot are alternatives: a student takes one of them.
+            "slot": _elective_group(subject["code"]) if subject.get("choice") else None,
             "expected": expected,
             "low": max(0, expected - FORECAST_SPREAD),
             "high": min(100, expected + FORECAST_SPREAD),
             "risk": forecast_risk(expected),
-            "because": _because(subject_areas, area_averages, overall_average),
+            "from_past": from_past,
+            "internals": [{"test": test["test"], "score": test["score"], "max": test["max"]} for test in tests],
+            "because": _because(subject_areas, area_averages, overall_average) + (_internals_text(tests) if tests else ""),
         })
     result.sort(key=lambda item: (item["expected"], item["code"]))
     return result
@@ -423,7 +465,7 @@ def headline(marks, area_rows):
 # Entry points
 # --------------------------------------------------------------------------
 
-def build_profile(marks, current_subjects):
+def build_profile(marks, current_subjects, internals=None):
     """headline, overall, semesters, areas, backlogs and forecast in one go."""
     area_rows = areas(marks)
     return {
@@ -432,7 +474,7 @@ def build_profile(marks, current_subjects):
         "semesters": semesters(marks),
         "areas": area_rows,
         "backlogs": backlogs(marks),
-        "forecast": forecast(marks, current_subjects, area_rows),
+        "forecast": forecast(marks, current_subjects, area_rows, internals),
     }
 
 
@@ -447,3 +489,55 @@ def summarise(marks):
         "weak_areas": weak_areas(area_rows),
         "areas": area_rows,
     }
+
+
+def outlook(students, current_subjects):
+    """This semester's subjects for a whole class: who is likely to struggle, and why.
+
+    students: [{"id", "usn", "name", "marks", "internals"}]. Uses forecast() for
+    every student, so a teacher and a student always read the same number. An
+    elective counts only for students whose internals show they take it;
+    subjects without a semester-end exam are left out. Subjects with the most
+    students at risk come first; students are listed worst first.
+    """
+    subjects = {subject["code"]: subject for subject in current_subjects if subject.get("see_max", 1)}
+    rows = {code: [] for code in subjects}
+    for student in students:
+        area_rows = areas(student["marks"])
+        by_area = {}
+        for mark in student["marks"]:
+            for area in mark.get("areas") or []:
+                by_area.setdefault(area, {}).setdefault(int(mark["semester"]), []).append(mark["total"])
+        averages = {item["area"]: item["average"] for item in area_rows}
+        for item in forecast(student["marks"], subjects.values(), area_rows, student["internals"]):
+            if item["elective"] and not item["internals"]:
+                continue
+            known = [area for area in item["areas"] if area in averages]
+            weakest = min(known, key=lambda area: averages[area]) if known else None
+            rows[item["code"]].append({
+                "id": student["id"], "usn": student["usn"], "name": student["name"],
+                "expected": item["expected"], "from_past": item["from_past"], "risk": item["risk"],
+                "internals": item["internals"],
+                "area": weakest and {
+                    "area": weakest, "label": area_label(weakest), "average": averages[weakest],
+                    "history": [{"semester": semester, "average": round1(mean(totals))}
+                                for semester, totals in sorted(by_area[weakest].items())],
+                },
+            })
+    result = []
+    for code, entries in rows.items():
+        if not entries:
+            continue
+        tests = [100.0 * test["score"] / test["max"] for entry in entries for test in entry["internals"]]
+        result.append({
+            "code": code, "title": subjects[code].get("title") or code, "areas": list(subjects[code].get("areas") or []),
+            "students": len(entries),
+            "high": sum(1 for entry in entries if entry["risk"] == "high"),
+            "medium": sum(1 for entry in entries if entry["risk"] == "medium"),
+            "expected": round1(mean(entry["expected"] for entry in entries)),
+            "internal_average": round1(mean(tests)) if tests else None,
+            "at_risk": sorted((entry for entry in entries if entry["risk"] != "low"),
+                              key=lambda entry: (entry["expected"], entry["usn"])),
+        })
+    result.sort(key=lambda item: (-item["high"], -item["medium"], item["expected"], item["code"]))
+    return result

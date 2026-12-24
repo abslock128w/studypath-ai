@@ -455,3 +455,49 @@ def marks_grid(classroom_id):
         if semester is None:
             semester = max(1, classroom["semester"] - 1)
         return jsonify(service.marks_grid(connection, classroom, user, role, semester))
+
+
+# --------------------------------------------------------------------------
+# This semester: internal tests and who is likely to struggle
+# --------------------------------------------------------------------------
+
+@bp.get("/api/classrooms/<int:classroom_id>/outlook")
+@read_limit
+def outlook(classroom_id):
+    user = access.require_staff()
+    with database.read(db()) as connection:
+        classroom, role = access.classroom_for_staff(connection, user, classroom_id)
+        return jsonify(service.classroom_outlook(connection, classroom, user, role))
+
+
+@bp.get("/api/classrooms/<int:classroom_id>/internals/template")
+@read_limit
+def internals_template(classroom_id):
+    user = access.require_staff()
+    test = request.args.get("test", "1").strip()
+    if test not in {str(number) for number in service.INTERNAL_TESTS}:
+        raise ApiError(400, "validation_error", "test must be 1 or 2.", fields={"test": "Must be 1 or 2."})
+    with database.read(db()) as connection:
+        classroom = access.classroom_for_class_teacher(connection, user, classroom_id)
+        rows = list(service.internals_template_rows(connection, classroom, int(test)))
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow(["usn", "name", "subject_code", "subject_title", "test", "score", "max"])
+    writer.writerows(rows)
+    filename = f"internal-{test}-{classroom['branch']}-sem{classroom['semester']}.csv".lower()
+    return Response(output.getvalue().encode("utf-8"), mimetype="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
+@bp.post("/api/classrooms/<int:classroom_id>/internals/import")
+@import_limit
+def import_internals(classroom_id):
+    user = access.require_staff()
+    config = current_app.config
+    with database.read(db()) as connection:
+        access.classroom_for_class_teacher(connection, user, classroom_id)
+    rows = read_csv_table(request.files.get("file"), ("usn", "subject_code", "test", "score"),
+                          config["MARKS_MAX_ROWS"], config["BATCH_MAX_COLUMNS"])
+    with database.write(db()) as connection:
+        classroom = access.classroom_for_class_teacher(connection, user, classroom_id)
+        return jsonify(service.import_internals(connection, classroom, rows, user))

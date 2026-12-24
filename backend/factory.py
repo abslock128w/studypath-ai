@@ -21,7 +21,7 @@ from backend.errors import register_error_handlers
 from backend.extensions import limiter
 from backend.model_service import ModelService
 from backend.routes import auth as auth_routes
-from backend.routes import classrooms, journeys, pages, public, student, teacher
+from backend.routes import classrooms, department, journeys, pages, public, student, teacher
 from backend.security import register_security
 
 
@@ -102,5 +102,6 @@ def create_app(config_overrides=None):
     app.register_blueprint(classrooms.bp)
     app.register_blueprint(journeys.bp)
     app.register_blueprint(student.bp)
+    app.register_blueprint(department.bp)
     app.register_blueprint(pages.bp)
     return app

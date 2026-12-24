@@ -184,7 +184,7 @@ def backlogs(marks, rule, semester=None):
             "see": mark["see"], "see_max": mark["see_max"], "need": need,
             # The exam paper is out of 100 and scaled down (22OB 4.3, 3).
             "paper": math.ceil(100.0 * need / mark["see_max"] - 1e-9) if need is not None else None,
-            "lab": _is_lab(mark), "links": practice.links(mark["code"], mark["semester"]),
+            "lab": _is_lab(mark), "links": practice.links(mark["code"]),
         })
     order = {"internal": 0, "exam": 1, "repeat": 2}
     rows.sort(key=lambda row: (order[row["route"]], row["gap"], -row["semester"], row["code"]))

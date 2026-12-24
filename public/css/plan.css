@@ -852,6 +852,31 @@ body.in-flight .app-backdrop {
   line-height: 1.5;
 }
 
+ul.pr-topics {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+ul.pr-topics > li {
+  padding: 0;
+  border: 0;
+}
+
+.pr-topics a {
+  display: inline-block;
+  padding: 2px 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--hue);
+  text-underline-offset: 4px;
+}
+
+.pr-topics a:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- The rules ---------- */
 
 .pl-rules__list {

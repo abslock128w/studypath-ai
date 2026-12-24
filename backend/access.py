@@ -57,6 +57,14 @@ def require_teacher():
     return user
 
 
+def require_admin():
+    """The head of department: sees every class and manages the staff accounts."""
+    user = require_user()
+    if user["role"] != "admin":
+        raise forbidden("This is for the head of department.")
+    return user
+
+
 def require_student():
     user = require_user()
     if user["role"] != "student":

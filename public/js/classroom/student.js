@@ -7,6 +7,7 @@
 // PATCH /api/students/:sid, POST /api/students/:sid/reset-access, DELETE /api/students/:sid,
 // GET /api/classrooms/:id/mentors (for the edit form).
 
+import { groupSubjects } from '../app/subjects.js';
 import { el } from '../core/env.js';
 import { call } from '../core/session.js';
 import {
@@ -324,8 +325,9 @@ function forecastSection(forecast, semester) {
   if (!forecast.length) {
     return part(`Semester ${semester} forecast`, 'An estimate from past marks', el('p', { class: 'cr-note', text: 'No forecast: there are no past marks to estimate from, or every subject of this semester already has a mark.' }));
   }
+  const { fixed, choices } = groupSubjects(forecast);
   return part(`Semester ${semester} forecast`, 'An estimate from past marks', [
-    el('ul', { class: 'cr-fc' }, forecast.map((f) => {
+    el('ul', { class: 'cr-fc' }, fixed.map((f) => {
       const range = el('span', { class: 'cr-fc__range', 'aria-hidden': 'true' }, [
         el('span', { class: 'cr-fc__band', vars: { '--lo': `${f.low}%`, '--hi': `${f.high}%` } }),
         el('span', { class: 'cr-fc__mark', vars: { '--at': `${f.expected}%` } }),
@@ -343,10 +345,14 @@ function forecastSection(forecast, semester) {
           el('span', { class: 'mono cr-fc__band-text', text: `likely ${f.low} to ${f.high}%` }),
         ]),
         range,
-        el('p', { class: 'cr-fc__why', text: f.because }),
+        el('p', { class: 'cr-fc__why', text: f.internals && f.internals.length ? `${f.because} Past marks alone said ${f.from_past}%.` : f.because }),
       ]);
     })),
-    el('p', { class: 'cr-note', text: 'Each estimate mixes the student\'s average in the subject\'s areas (recent semesters count double) with their overall average. It is a guide, not a result.' }),
+    ...choices.map((c) => el('p', { class: 'cr-note' }, [
+      el('b', { text: `${c.name}, one of ${c.options.length}: ` }),
+      [...c.options].sort((a, b) => b.expected - a.expected).map((f) => `${f.title} (about ${f.expected}%)`).join(', '),
+    ])),
+    el('p', { class: 'cr-note', text: 'Each estimate mixes the student\'s average in the subject\'s areas (recent semesters count double) with their overall average. Internals count for 40% of it after the first test and 60% after the second. It is a guide, not a result.' }),
   ]);
 }
 

@@ -14,7 +14,7 @@ from sqlalchemy.exc import IntegrityError
 import database
 import insights
 from backend import access, auth
-from backend.catalogue import grade, is_provisional, subjects_for
+from backend.catalogue import find_subject, grade, is_provisional, subjects_for
 from backend.errors import ApiError
 from backend.security import safe_display_text
 
@@ -214,6 +214,7 @@ def _delete_classroom_rows(connection, classroom_id):
     connection.execute(T.assignments.delete().where(T.assignments.c.classroom_id == classroom_id))
     connection.execute(T.files.delete().where(T.files.c.classroom_id == classroom_id))
     connection.execute(T.marks.delete().where(T.marks.c.student_id.in_(student_ids)))
+    connection.execute(T.internals.delete().where(T.internals.c.student_id.in_(student_ids)))
     connection.execute(T.student_checkins.delete().where(T.student_checkins.c.student_id.in_(student_ids)))
     connection.execute(T.students.delete().where(T.students.c.classroom_id == classroom_id))
     connection.execute(T.classroom_mentors.delete().where(T.classroom_mentors.c.classroom_id == classroom_id))
@@ -273,6 +274,21 @@ def marks_by_student(connection, student_ids, index, scheme):
             "result": outcome,
             "provisional": provisional,
         })
+    return result
+
+
+def internals_by_student(connection, student_ids):
+    """{student_id: {code: [{test, score, max}]}}: the internal tests of the running semester."""
+    result = {student_id: {} for student_id in student_ids}
+    if not student_ids:
+        return result
+    rows = connection.execute(
+        select(T.internals).where(T.internals.c.student_id.in_(list(student_ids)))
+        .order_by(T.internals.c.subject_code, T.internals.c.test)
+    ).mappings()
+    for row in rows:
+        result[row["student_id"]].setdefault(row["subject_code"], []).append(
+            {"test": row["test"], "score": _number(row["score"]), "max": _number(row["max_score"])})
     return result
 
 
@@ -414,12 +430,30 @@ def classroom_summary(connection, classroom, user, role):
     }
 
 
+def outlook_of(connection, classroom, rows, index, all_marks):
+    """insights.outlook for these student rows, whose marks are already loaded."""
+    internals = internals_by_student(connection, [row["id"] for row in rows])
+    return insights.outlook(
+        [{"id": row["id"], "usn": row["usn"], "name": row["name"], "marks": all_marks[row["id"]],
+          "internals": internals[row["id"]]} for row in rows],
+        current_subjects(index, classroom))
+
+
+def classroom_outlook(connection, classroom, user, role):
+    """Who is likely to struggle in which subject this semester; a mentor sees only their mentees."""
+    rows = [dict(row) for row in connection.execute(students_query(classroom, user, role)).mappings()]
+    index = subject_index(connection, classroom)
+    all_marks = marks_by_student(connection, [row["id"] for row in rows], index, classroom["scheme"])
+    return {"semester": classroom["semester"], "subjects": outlook_of(connection, classroom, rows, index, all_marks)}
+
+
 def profile(connection, student, classroom):
     """The Profile shape for one student."""
     index = subject_index(connection, classroom)
     marks_list = marks_by_student(connection, [student["id"]], index, classroom["scheme"])[student["id"]]
     mentor_names = _user_names(connection, [student["mentor_id"]])
-    body = insights.build_profile(marks_list, current_subjects(index, classroom))
+    internals = internals_by_student(connection, [student["id"]])[student["id"]]
+    body = insights.build_profile(marks_list, current_subjects(index, classroom), internals)
     return {
         "student": {
             "id": student["id"],
@@ -540,7 +574,7 @@ def delete_student(connection, student):
     """Remove a student, everything recorded for them, and their login."""
     student_id = student["id"]
     for table in (T.step_progress, T.journey_assignments, T.assignment_status, T.assignment_targets, T.marks,
-                  T.student_checkins):
+                  T.internals, T.student_checkins):
         connection.execute(table.delete().where(table.c.student_id == student_id))
     connection.execute(T.students.delete().where(T.students.c.id == student_id))
     database.delete_users(connection, [student["user_id"]])
@@ -746,13 +780,14 @@ def import_marks(connection, classroom, rows, user):
         if student_id is None:
             errors.append({**echo, "code": "unknown_student", "error": "This USN is not on the roster."})
             continue
-        subject = index.get(code)
+        subject = find_subject(index, code)
         if subject is None:
             if code and echo["subject_code"] not in unknown:
                 unknown.append(echo["subject_code"])
             errors.append({**echo, "code": "unknown_subject", "error":
                            f"Not a subject of the {classroom['branch']} {classroom['scheme']} scheme catalogue."})
             continue
+        code = subject["code"]
         try:
             cie = _mark_value(row.get("cie"), subject["cie_max"], "CIE")
             see_text = (row.get("see") or "").strip()
@@ -799,6 +834,91 @@ def import_marks(connection, classroom, rows, user):
         "error_count": len(errors),
         "unknown_subjects": unknown[:200],
     }
+
+
+INTERNAL_TESTS = (1, 2)
+INTERNAL_MAX_DEFAULT = 25  # the usual maximum; the CSV's max column overrides it
+INTERNAL_MAX_LIMIT = 100
+
+
+def _internal_subjects(index, classroom):
+    """This semester's subjects that end in an exam: the ones with internal tests."""
+    return {subject["code"]: subject for subject in current_subjects(index, classroom) if subject["see_max"]}
+
+
+def internals_template_rows(connection, classroom, test):
+    """Every student x every subject of the running semester, scores already saved filled in."""
+    subjects = _internal_subjects(subject_index(connection, classroom), classroom)
+    rows = [dict(row) for row in connection.execute(students_query(classroom, None, "class_teacher")).mappings()]
+    saved = internals_by_student(connection, [row["id"] for row in rows])
+    for row in rows:
+        for code, subject in subjects.items():
+            done = next((item for item in saved[row["id"]].get(code, []) if item["test"] == test), None)
+            yield [row["usn"], safe_display_text(row["name"], "", 120), code, safe_display_text(subject["title"], "", 200),
+                   test, done["score"] if done else "", done["max"] if done else INTERNAL_MAX_DEFAULT]
+
+
+def import_internals(connection, classroom, rows, user):
+    """Upsert internal test scores from CSV rows (usn, subject_code, test, score[, max]).
+
+    Only subjects of the running semester are accepted. Rows with an empty
+    score are skipped; bad rows are reported and the rest are saved.
+    """
+    index = subject_index(connection, classroom)
+    subjects = _internal_subjects(index, classroom)
+    roster_ids = dict(connection.execute(
+        select(T.students.c.usn, T.students.c.id).where(T.students.c.classroom_id == classroom["id"])).all())
+    errors, pending, skipped = [], {}, 0
+    now = database.utcnow()
+    for row in rows:
+        score_text = (row.get("score") or "").strip()
+        if not score_text:
+            skipped += 1
+            continue
+        usn_text = (row.get("usn") or "").strip()
+        code = re.sub(r"\s", "", row.get("subject_code") or "").upper()
+        echo = {"row": row["_row"], "usn": safe_display_text(usn_text, "-", 40),
+                "subject_code": safe_display_text(code, "-", 40)}
+        student_id = roster_ids.get(re.sub(r"\s", "", usn_text).upper())
+        if student_id is None:
+            errors.append({**echo, "code": "unknown_student", "error": "This USN is not on the roster."})
+            continue
+        subject = find_subject(subjects, code)
+        if subject is None:
+            errors.append({**echo, "code": "unknown_subject",
+                           "error": f"Not a semester {classroom['semester']} subject of this class with an exam."})
+            continue
+        code = subject["code"]
+        try:
+            test_text = (row.get("test") or "").strip()
+            if test_text not in {str(number) for number in INTERNAL_TESTS}:
+                raise ValueError("The test must be 1 or 2.")
+            maximum = _mark_value((row.get("max") or "").strip() or INTERNAL_MAX_DEFAULT, INTERNAL_MAX_LIMIT, "The maximum")
+            if maximum < 1:
+                raise ValueError("The maximum must be at least 1.")
+            score = _mark_value(score_text, maximum, "The score")
+        except ValueError as error:
+            errors.append({**echo, "code": "invalid_mark", "error": str(error)})
+            continue
+        pending[(student_id, code, int(test_text))] = {
+            "student_id": student_id, "subject_code": code, "test": int(test_text), "score": score,
+            "max_score": maximum, "updated_by": user["id"], "updated_at": now,
+        }
+    saved = set()
+    if pending:
+        saved = {tuple(row) for row in connection.execute(
+            select(T.internals.c.student_id, T.internals.c.subject_code, T.internals.c.test)
+            .where(T.internals.c.student_id.in_(list(roster_ids.values()))))}
+        statement = database.upsert(connection, T.internals)
+        statement = statement.on_conflict_do_update(
+            index_elements=["student_id", "subject_code", "test"],
+            set_={name: statement.excluded[name] for name in ("score", "max_score", "updated_by", "updated_at")})
+        values = list(pending.values())
+        for start in range(0, len(values), 2000):
+            connection.execute(statement, values[start:start + 2000])
+    updated = sum(1 for key in pending if key in saved)
+    return {"imported": len(pending) - updated, "updated": updated, "skipped": skipped,
+            "errors": errors[:MAX_REPORTED_ERRORS], "error_count": len(errors)}
 
 
 def marks_grid(connection, classroom, user, role, semester):

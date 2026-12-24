@@ -48,23 +48,23 @@ def bank():
         return json.load(handle)
 
 
-def links(code, semester=None):
-    """Confirmed study links for a subject; an empty list when there are none."""
+def links(code, past=2):
+    """Direct links for a subject, the newest exam papers first; empty when none is confirmed."""
     entry = bank()["subjects"].get(code, {})
-    found = []
-    if "paper" in entry:
-        found.append({"kind": "paper", "label": "VTU model paper", "url": entry["paper"]})
-    if "circle" in entry:
-        found.append({"kind": "circle", "label": "VTU Circle", "url": entry["circle"]})
-    sync = bank()["sync"].get(str(semester))
-    if sync and entry:
-        found.append({"kind": "sync", "label": "VTU Sync", "url": sync})
+    found = [{"kind": "past", "label": f"{paper['when']} paper", "url": paper["url"]}
+             for paper in entry.get("past", [])[:past]]
+    if "model" in entry:
+        found.append({"kind": "model", "label": "VTU model paper", "url": entry["model"]})
+    if "lab" in entry:
+        found.append({"kind": "lab", "label": "Lab programs", "url": entry["lab"]})
     return found
 
 
 def topics(code, modules):
-    names = bank()["subjects"].get(code, {}).get("modules")
-    return [{"module": number, "name": names[number - 1] if names else None} for number in modules]
+    """The modules to work on, each with its topic and the page with its notes (None if unknown)."""
+    entry = bank()["subjects"].get(code, {})
+    names, notes = entry.get("modules") or [None] * 5, entry.get("notes") or [None] * 5
+    return [{"module": number, "name": names[number - 1], "notes": notes[number - 1]} for number in modules]
 
 
 def _not_cleared(mark):
@@ -132,8 +132,8 @@ def domains(marks, forecast, area_rows, live, study_hours=None):
             "area": area, "label": row["label"], "average": row["average"], "unit": unit, "daily": count, "minutes": minutes,
             "uncleared": len(uncleared),
             "past": [{"code": m["code"], "title": m["title"], "semester": m["semester"], "total": m["total"],
-                      "cleared": not _not_cleared(m), "links": links(m["code"], m["semester"])} for m in past],
-            "now": [{"code": s["code"], "title": s["title"], "expected": s["expected"], "links": links(s["code"], s.get("semester"))}
+                      "cleared": not _not_cleared(m), "links": links(m["code"])} for m in past],
+            "now": [{"code": s["code"], "title": s["title"], "expected": s["expected"], "links": links(s["code"])}
                     for s in now],
             "weeks": _weeks(past, now, count),
         })

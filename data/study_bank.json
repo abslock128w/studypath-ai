@@ -1,50 +1,1411 @@
 {
- "about": "Study links and module topics for the 2022 scheme, CSE stream. `paper` is VTU's own model question paper. `modules` are the topics that paper tests, module 1 to 5, in our own words. `circle` and `sync` are third-party study sites. A subject that is not listed has no confirmed link: the site then says so and nothing is made up.",
+ "about": "Direct study links for the 2022 scheme. `past` are VTU's own exam papers with their exam date, newest first (files listed by VTU Sync's PYQFinder). `model` is VTU's model question paper. `notes` are module 1 to 5 notes pages on VTU Circle, null where a module has none. `lab` is a page with the lab's programs. `modules` are the topics of module 1 to 5, in our own words. Every link opens the paper or the notes themselves, never a list to search. A subject that is not listed has no confirmed link: the site then says nothing rather than make one up.",
  "checked": "2026-12-24",
- "sync": {
-  "4": "https://vtusync.in/4th-semester-2022-scheme-cse/",
-  "5": "https://vtusync.in/5th-semester-2022-scheme-cse/"
- },
  "subjects": {
+  "BAD402": {
+   "notes": [
+    "https://vtucircle.com/bad402-module-1-pdf/",
+    "https://vtucircle.com/bad402-module-2-pdf/",
+    "https://vtucircle.com/bad402-module-3-pdf/",
+    "https://vtucircle.com/bad402-module-4-pdf/",
+    "https://vtucircle.com/bad402-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BAD402.pdf"
+  },
+  "BAD515B": {
+   "notes": [
+    "https://vtucircle.com/bad515b-module-1-textbook/",
+    "https://vtucircle.com/bad515b-module-2-textbook/",
+    "https://vtucircle.com/bad515b-module-3-textbook/",
+    "https://vtucircle.com/bad515b-module-4-textbook/",
+    "https://vtucircle.com/bad515b-module-5-textbook/"
+   ]
+  },
+  "BAD515C": {
+   "notes": [
+    "https://vtucircle.com/bad515c-module-1-textbook/",
+    "https://vtucircle.com/bad515c-module-2-textbook/",
+    "https://vtucircle.com/bad515c-module-3-textbook/",
+    "https://vtucircle.com/bad515c-module-4-textbook/",
+    "https://vtucircle.com/bad515c-module-5-textbook/"
+   ]
+  },
   "BAD601": {
-   "paper": "https://vtu.ac.in/pdf/QP/BAD601.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BAD601.pdf",
+   "notes": [
+    "https://vtucircle.com/bad601-module-1-pdf/",
+    "https://vtucircle.com/bad601-module-2-pdf/",
+    "https://vtucircle.com/bad601-module-3-pdf/",
+    "https://vtucircle.com/bad601-module-4-pdf/",
+    "https://vtucircle.com/bad601-module-5-pdf/"
+   ]
+  },
+  "BAD613B": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17i3sBzXWDdfXaUymv6tm8OvNkEZRMTrK/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bad613b-module-1-pdf/",
+    "https://vtucircle.com/bad613b-module-2-pdf/",
+    "https://vtucircle.com/bad613b-module-3-pdf/",
+    "https://vtucircle.com/bad613b-module-4-pdf/",
+    "https://vtucircle.com/bad613b-module-5-pdf/"
+   ]
+  },
+  "BAD702": {
+   "notes": [
+    "https://vtucircle.com/bad702-module-1-pdf/",
+    "https://vtucircle.com/bad702-module-2-pdf/",
+    "https://vtucircle.com/bad702-module-3-pdf/",
+    "https://vtucircle.com/bad702-module-4-pdf/",
+    "https://vtucircle.com/bad702-module-5-pdf/"
+   ]
+  },
+  "BAD703": {
+   "notes": [
+    "https://vtucircle.com/bad703-module-1-textbook/",
+    "https://vtucircle.com/bad703-module-2-textbook/",
+    "https://vtucircle.com/bad703-module-3-textbook/",
+    "https://vtucircle.com/bad703-module-4-textbook/",
+    "https://vtucircle.com/bad703-module-5-textbook/"
+   ]
+  },
+  "BAD714B": {
+   "notes": [
+    "https://vtucircle.com/bad714b-module-1-textbook/",
+    "https://vtucircle.com/bad714b-module-2-textbook/",
+    "https://vtucircle.com/bad714b-module-3-textbook/",
+    "https://vtucircle.com/bad714b-module-4-textbook/",
+    "https://vtucircle.com/bad714b-module-5-textbook/"
+   ]
+  },
+  "BAD714C": {
+   "notes": [
+    "https://vtucircle.com/bad714c-module-1-textbook/",
+    "https://vtucircle.com/bad714c-module-2-textbook/",
+    "https://vtucircle.com/bad714c-module-3-textbook/",
+    "https://vtucircle.com/bad714c-module-4-textbook/",
+    "https://vtucircle.com/bad714c-module-5-textbook/"
+   ]
   },
   "BAD714D": {
-   "circle": "https://vtucircle.com/social-network-analysis-bad714d/"
+   "notes": [
+    "https://vtucircle.com/bad714d-module-1-pdf/",
+    "https://vtucircle.com/bad714d-module-2-pdf/",
+    "https://vtucircle.com/bad714d-module-3-pdf/",
+    "https://vtucircle.com/bad714d-module-4-pdf/",
+    "https://vtucircle.com/bad714d-module-5-pdf/"
+   ]
   },
   "BADL657B": {
-   "circle": "https://vtucircle.com/ui-ux-badl657b/"
+   "lab": "https://vtucircle.com/ui-ux-badl657b/"
+  },
+  "BAE301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cUYLFZiTYnC8rZuvmqbFk3rsPNzbtbVz/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1pY8JgGDR-f5cWGiMd1GVf_tKQTKw3ReZ/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1o6ue_ALQRsL_shCqxeR66pX5rOMYD2vy/view"
+    }
+   ]
+  },
+  "BAE302": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1BC6ceYattA00e5i6pooC-D4b_L-wRi1y/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1SIwAZyOf3gMN-5bHksnntvS20B2v0tsV/view"
+    }
+   ]
+  },
+  "BAE303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KLxb2IfbFGm7DcP0Y31s4FyyrIO4Sdsd/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/15gI4Q0MO7X3LaTwfod6NXdNgtun54v3u/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1E9HMIihbK1E-8KDR4YQzbcNh9soCcWA_/view"
+    }
+   ]
+  },
+  "BAE304": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1qiH0huIFwIOh1mVaBYo0dVGx6BCys4rD/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1TnPOemueGDathQ0mr9LJlvkI_2-g42oX/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1mOFFQk0zw1WJJqmce5eoE2s2N_T1AA7V/view"
+    }
+   ]
+  },
+  "BAE306C": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1mfx7rxO5li11TMUEwl1gjQ9jfe3f68sx/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1SY7PXaK_OCBqGuEOP4869MUKHt_0jXxt/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/17tnPTcjtmIyLosHKCOC-iMEE5b5z8tUO/view"
+    }
+   ]
+  },
+  "BAE358A": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1nw8oEcunTgDHJC2AkV4licjr3_Lm_6wi/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1r7JlZta4vOHDcx_gjOkBKKwteKmF2GUo/view"
+    }
+   ]
+  },
+  "BAE401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1DDFP1TBBM1ny5rvxdjDQBpCx3baqvrVB/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1uoDSnCcGykeT2Ne01f0mD8FBLPWjGYTR/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1J5d1Ncq809WWNkDzwHMLXSgJ9u7b33IJ/view"
+    }
+   ]
+  },
+  "BAE402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1qIJLnythOmHdd-vNkGGg9IBB205coAni/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/14JBuohEnghW6rPzKzkIxEpkwXPDtIE3h/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1o1ZH66ZatzxgjynGr3nhaJxN_9IZda0g/view"
+    }
+   ]
+  },
+  "BAE403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Nd31g9Csqt4QwzAuO9TKAtSMPFDK5TRH/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ynr_yZ94aDpWlguSFhATHH3Uy89Anunm/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1E3_H2xVqx3IL7qk7lSpR7q4xmaopmsB1/view"
+    }
+   ]
+  },
+  "BAE405A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1QPs4_e622rYSvGFXN2nwuVOqvFmwNyOJ/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1KzB3Hf-zSCQQSFp17sYj0pWPuH3AFGAh/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1amSiCej5ZKBgsncg5OzVNNpaBJPeZsuk/view"
+    }
+   ]
+  },
+  "BAE456B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1NXXCBWQIsHwoQ-bdzEwS739OREwMpj-8/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1W47b-Rc9I9Fg4q4NVRzVRjy-aTcA8UdR/view"
+    }
+   ]
+  },
+  "BAE501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1jipX4TlyJNiOvBOzOP0PwtwRNl9F8nWE/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1RX5U16Ea75Y0uafeMZE-4SYKvtjbhDPL/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1oYGmtIogsgpnWXCADI2qJ_jpxndT3V1N/view"
+    }
+   ]
+  },
+  "BAE502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1MreHJFbWh-gO5aW-hByUDyi3jA9EBqX6/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1oKqnE8IlENi7F0cW74-ayo2mWkX_9pUE/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1TMAIwvDlJHAyfeWEc5H00nGqF56KtvLv/view"
+    }
+   ]
+  },
+  "BAE503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1E6cp7wYZf3vO-ELZ_xEcLZ4gfpPKc3Fg/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1VdCpXEL_ffHjYnMAw8eanrSfc1vEVQ1Q/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1DHTXJ2kweoxxHGJQZmW-hAYzexXWhEsg/view"
+    }
+   ]
+  },
+  "BAE515A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1ncwy9Ms0Hc3dBzKrGzZfXtc3178AJHJy/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1erbm63KpE8Rl9sN9jKCy7VHzjlJi8XMK/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1vxz0NTCaiRzg2N6ugbrmilRCqfsY6oCu/view"
+    }
+   ]
+  },
+  "BAE515B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1xClFSk1bmPPHgCVRCSasYmnrodV5g6mr/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1MWCBuvHgtwfAF1t3DaJakIxELG1AAOXa/view"
+    }
+   ]
+  },
+  "BAE601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1P38ByTe2bWbhFY_t8eUr6Evy1GbAxO7j/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1AChWvssj2Yxv7-LJxsY0BawAW18Ghx5R/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1y2IDWCGwCgAWozpbBqei51ktyzIa-Oqx/view"
+    }
+   ]
+  },
+  "BAE602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1zOpY_asDuIMZUS-Z-MTqny28mzm0PDAP/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vIPsz2Z8oqmewUw9eOjJYmdZ3s1RpmaX/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1raXFbD6El-cqb3GiSQjYdEmiQJHnVXnl/view"
+    }
+   ]
+  },
+  "BAE613C": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1sHvJL7qamkngbEt5yCOMJFQDpk29Hwgw/view"
+    }
+   ]
+  },
+  "BAE613D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cTvZfJOztC12jmF2M9hV6sxQ3lHhlym5/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1yQvtNcDcJBvAnIeLcrvLfo7FGIhV_f2K/view"
+    }
+   ]
+  },
+  "BAE657D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1WTUyhpQEqNR0WmxrFuHsKE7bcT44TZzn/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1TsbzEukBvjnatMrRLE5JyHlCSXlL_QQb/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1BFRASu1FfgroGAEISg24aOA1Ap2Eq18Z/view"
+    }
+   ]
+  },
+  "BAE701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1R-P4w24mPf7rgpyRNjyoA-r94FnH3W0d/view"
+    }
+   ]
+  },
+  "BAE702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1-EBT2Mby-JcZSNXvuAEou37VkybPUk7_/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1RAo3kpR3_JJR7MiGN7GVqVqaoBo5poUU/view"
+    }
+   ]
+  },
+  "BAE703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/114t-f1p46N-hBhLsH87bj_j_w_Yt70p3/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1xXgzygFA4UPsTu_trJUmrHtjqUZbPReE/view"
+    }
+   ]
+  },
+  "BAE714A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1F3hXrNskjaXZUg9T4-34nNK6KD6e7kca/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1tTmwHLsewdsVJ5Brrbdz0IPgBownzadW/view"
+    }
+   ]
+  },
+  "BAG501": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vagQoZC7FJcXFpMJHHJ__AeM4JFQpzYh/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17e_hz4Kr46UYfAlWg-lFpNLsC3SN1SBX/view"
+    }
+   ]
+  },
+  "BAI358B": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/10jLKBy5t0I-fguFBTS2LHFbR_5NxFC0x/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/11kleI6miqrjBfu1l2-hiNHuKJtXuZrdS/view"
+    }
+   ]
   },
   "BAI405D": {
-   "paper": "https://vtu.ac.in/pdf/QP/BAI405D.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BAI405D.pdf",
+   "notes": [
+    "https://vtucircle.com/bai405d-module-1-textbook/",
+    "https://vtucircle.com/bai405d-module-2-textbook/",
+    "https://vtucircle.com/bai405d-module-3-textbook/",
+    "https://vtucircle.com/bai405d-module-4-textbook/",
+    "https://vtucircle.com/bai405d-module-5-textbook/"
+   ]
   },
   "BAI515A": {
-   "circle": "https://vtucircle.com/computer-graphics-bai515a/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/11xhvzEk8ul8mqbb2V0FH0mTnlUEyN3fT/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1NhgKor7TP6xvv4LUwEHnlnEcgmbxhKEA/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1RMC6vlTcgQ3KowMhYllbO2K86TW-FbcW/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs515a-module-1-textbook",
+    "https://vtucircle.com/bcs515a-module-2-textbook",
+    "https://vtucircle.com/bcs515a-module-3-textbook",
+    "https://vtucircle.com/bcs515a-module-4-textbook",
+    "https://vtucircle.com/bcs515a-module-5-textbook"
+   ]
+  },
+  "BAI515B": {
+   "notes": [
+    "https://vtucircle.com/bai515b-module-1-textbook/",
+    "https://vtucircle.com/bai515b-module-2-textbook/",
+    "https://vtucircle.com/bai515b-module-3-textbook/",
+    "https://vtucircle.com/bai515b-module-4-textbook/",
+    "https://vtucircle.com/bai515b-module-5-textbook/"
+   ]
+  },
+  "BAI515E": {
+   "notes": [
+    "https://vtucircle.com/bai515e-module-1-textbook/",
+    "https://vtucircle.com/bai515e-module-2-textbook/",
+    "https://vtucircle.com/bai515e-module-3-textbook/",
+    "https://vtucircle.com/bai515e-module-4-textbook/",
+    "https://vtucircle.com/bai515e-module-5-textbook/"
+   ]
+  },
+  "BAI601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1XL3KBSGX0VJdDpoOsM61zgX4EUPUAERx/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1bkfvKomrqwcl7frjLFGFj7eNIEIpX0ri/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bai601-module-1-pdf/",
+    "https://vtucircle.com/bai601-module-2-pdf/",
+    "https://vtucircle.com/bai601-module-3-pdf/",
+    "https://vtucircle.com/bai601-module-4-pdf/",
+    "https://vtucircle.com/bai601-module-5-pdf/"
+   ]
+  },
+  "BAI602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/11LV_8uASCsTfbpHcJpDJHsrR6MoITbam/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1lwJs2BXZR_8LZA1_wIAv-Zza8UgrW48V/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1yr8zQxeeKazSJU2g7Sct7dGNtj9jWy95/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bai602-module-1-textbook/",
+    "https://vtucircle.com/bai602-module-2-textbook/",
+    "https://vtucircle.com/bai602-module-3-textbook/",
+    "https://vtucircle.com/bai602-module-4-textbook/",
+    "https://vtucircle.com/bai602-module-5-textbook/"
+   ]
+  },
+  "BAI613A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1mWTYDV_B5r4KnN7mvikp7vPrN3bZbYtc/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bai613a-module-1-textbook/",
+    "https://vtucircle.com/bai613a-module-2-textbook/",
+    "https://vtucircle.com/bai613a-module-3-textbook/",
+    "https://vtucircle.com/bai613a-module-4-textbook/",
+    "https://vtucircle.com/bai613a-module-5-textbook/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BAI613A.pdf"
+  },
+  "BAI613D": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Dt6lscaGRYt-KEhoDgKiZtwbe3gakJ8l/view"
+    }
+   ]
+  },
+  "BAI701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1780a8XwV8tmSrg4hHDNKxgLtnXDDQG0r/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Vu23HauEFEnVxd5_FLaWrS-MPxqvS3cP/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bai701-module-1-textbook/",
+    "https://vtucircle.com/bai701-module-2-textbook/",
+    "https://vtucircle.com/bai701-module-3-textbook/",
+    "https://vtucircle.com/bai701-module-4-textbook/",
+    "https://vtucircle.com/bai701-module-5-textbook/"
+   ]
+  },
+  "BAI702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1g3Vy9EmhQbfFVmJ7pWNROlkdxIOCayIa/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1ZcuVaWZ9KxUe05rbt5BcHj5FUXw9i6C3/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bai702-module-1-textbook/",
+    "https://vtucircle.com/bai702-module-2-textbook/",
+    "https://vtucircle.com/bai702-module-3-textbook/",
+    "https://vtucircle.com/bai702-module-4-textbook/",
+    "https://vtucircle.com/bai702-module-5-textbook/"
+   ]
+  },
+  "BAIL504": {
+   "lab": "https://vtucircle.com/data-visualization-lab-bail504/"
+  },
+  "BAIL606": {
+   "lab": "https://vtucircle.com/machine-learning-lab-bail606/"
   },
   "BAIL657C": {
-   "circle": "https://vtucircle.com/generative-ai-bail657c/"
+   "lab": "https://vtucircle.com/generative-ai-bail657c/"
+  },
+  "BAS303": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/15gI4Q0MO7X3LaTwfod6NXdNgtun54v3u/view"
+    }
+   ]
+  },
+  "BAS402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1qIJLnythOmHdd-vNkGGg9IBB205coAni/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/14JBuohEnghW6rPzKzkIxEpkwXPDtIE3h/view"
+    }
+   ]
+  },
+  "BAS456B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1NXXCBWQIsHwoQ-bdzEwS739OREwMpj-8/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1W47b-Rc9I9Fg4q4NVRzVRjy-aTcA8UdR/view"
+    }
+   ]
+  },
+  "BAS501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1jipX4TlyJNiOvBOzOP0PwtwRNl9F8nWE/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1RX5U16Ea75Y0uafeMZE-4SYKvtjbhDPL/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1oYGmtIogsgpnWXCADI2qJ_jpxndT3V1N/view"
+    }
+   ]
+  },
+  "BAS515A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1ncwy9Ms0Hc3dBzKrGzZfXtc3178AJHJy/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1erbm63KpE8Rl9sN9jKCy7VHzjlJi8XMK/view"
+    }
+   ]
+  },
+  "BAS702": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1RAo3kpR3_JJR7MiGN7GVqVqaoBo5poUU/view"
+    }
+   ]
+  },
+  "BAS703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/114t-f1p46N-hBhLsH87bj_j_w_Yt70p3/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1xXgzygFA4UPsTu_trJUmrHtjqUZbPReE/view"
+    }
+   ]
+  },
+  "BAU301": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1ZbrOsd5CZlw5N91oQsCRwfrEiDkPMuiX/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1JKIEDijCiBHFsGdao2yeKx3WMKJCyPzb/view"
+    }
+   ]
+  },
+  "BAU302": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1C1IxuqzAO9IzTSUsKExfqGIrxgmnaXSH/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1IrEAWW5P_DRimGiXwY6eIMx--xl3bNNr/view"
+    }
+   ]
+  },
+  "BAU303": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Jzee_FWz7j8I9GE9jSEN0DK5DG6HTf8Y/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1jggtY-oZZxGkLyXyQOvhku0IV0VqvxIv/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/19kHAm8L1yXgv8g-fmmzc7l2O1-qMyp-w/view"
+    }
+   ]
+  },
+  "BAU304": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1UVc9qDsktZ_fTpJWfoBNkugxVr4LYsZ6/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1UXvaBeWRszLoCPmBBOuSE9u_u477k9cD/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1byECCAaNLXDkXN2Ok78hGTgc27mglZt3/view"
+    }
+   ]
+  },
+  "BAU306B": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1uQY4FxusA4LMob6AvGziGpMn-Ikx7o8G/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1JEYTXUKKF1ePhqLnWI_90UivLSg8cvlM/view"
+    }
+   ]
+  },
+  "BAU401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/16H2-X4aRL6OPVMCgYDFadpXu2MyGqKOF/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Uh-94AM-d_87NW69_AEri03YgHvNECDA/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1XO9QHzBWD-TaWkpaplnYJtsDEq_-PM35/view"
+    }
+   ]
+  },
+  "BAU402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KkumCzfXfEAXxTFAGugi9OMugah3Unmv/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1w5P55Pf_bszPurkcgPF9GKTcK5BzJ0yN/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1sVRni0m8LllpkmE8dxEoemQVx8hIfNgo/view"
+    }
+   ]
+  },
+  "BAU403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1V6nMCZ5m221GFQIOKUge_ZdAk-FAJrqs/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1nS_SSECEH8Et9z8CT-eHHNJ289yfO6ob/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1H-ICWRWTSTEMxdteEfEt2P_BjqzWYvBh/view"
+    }
+   ]
+  },
+  "BAU405D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1xY8cU3dIxEQnXvHXPMLRHDrBzezd2bWD/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1-Cphy5RYhOJh6cANrNl5bvBDF5_uoj3L/view"
+    }
+   ]
+  },
+  "BAU501": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1WZvOkjtM_qghZnM-DonjOcYBgexodorP/view"
+    }
+   ]
+  },
+  "BAU502": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1kMSQpFZ2N5KwsbVo2apBNYN43thPBaLS/view"
+    }
+   ]
+  },
+  "BAU503": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1dZrF3sTH2oylLiMtnlgemKrObAbqyebs/view"
+    }
+   ]
+  },
+  "BAU515B": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/18LMJwC6GqWm4ZThTqrf-9Kd9I0Q3-OQW/view"
+    }
+   ]
+  },
+  "BBM301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1bMefLSRmffdN7OAvspNa3PLzJH4PH_hu/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1E7LnIscjP5VvkhlkE1oRUsbO3RagVo5T/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ei21M1k74FFZ3_QUsKpugEzqLJ9IqqRK/view"
+    }
+   ]
   },
   "BBOC407": {
-   "circle": "https://vtucircle.com/biology-for-engineers-bboc407/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PeidnoFHAYOQGLEP15Byso5DOuFYKFxm/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/13yYWEHtRuEnB6zfTlDdKXBdHdDbwM_HX/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1JCeXf68QsCs1yLzrQ_Tc7aeEctMcHC6S/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bboc407-module-1-pdf/",
+    "https://vtucircle.com/bboc407-module-2-pdf/",
+    "https://vtucircle.com/bboc407-module-3-pdf/",
+    "https://vtucircle.com/bboc407-module-4-pdf/",
+    "https://vtucircle.com/bboc407-module-5-pdf/"
+   ]
+  },
+  "BBOK407": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/19RIOnZF6saQg9QRW38ZAvtdqcqtR20-J/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/14flnmBMZdZc3hAZuLON_uhTpwKKQgSFn/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1ESqI4VNPnNGANMgeoFWQp_iCVCYd8wZ1/view"
+    }
+   ]
+  },
+  "BBT301": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1OtnYM6zH-D1Brv7oepL7T_tA5M6Pk96W/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1UMUYzFNgrU7QdN9aVLZq9vXt5IX3MAW0/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1Syr-rypwNMoeWmDPg1Uj70dO60jo5Olz/view"
+    }
+   ]
+  },
+  "BBT302": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1BfG4BM3tTCgaoWseR57Q4JZXuNH9ul2X/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1eP1JE9YkOCISP8A4WGMXeG04RvI0TRAI/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1hMFtzvEoa63uimFF6IZ_w6CtMDctDG8a/view"
+    }
+   ]
+  },
+  "BBT303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cPsHPOvPduHBAEGeilg2MIw_IoVFzetz/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1W9ONWk2P9taEvp4SAghESSatKnx3b7Mg/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/165_auyEAQtQ9GDfH0yRwFoag_gMYF405/view"
+    }
+   ]
+  },
+  "BBT304": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/11JHMh4C4B8PnteJCzbEtUTUAWWDL5p_c/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1x_WOOpVFEpKgZ4c7daggianNcaLqxI7V/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/11HxQt5p1nuIsIwL9NZCkjqZsFYpPXQCG/view"
+    }
+   ]
+  },
+  "BBT306B": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/13MMo8x_auQEpNpvCEdyrPXQEkjJrW3Oc/view"
+    }
+   ]
+  },
+  "BBT306D": {
+   "past": [
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1Pq2I-x0g4teWqx4n_3qhQpF-k4qR5KWH/view"
+    }
+   ]
+  },
+  "BBT358A": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ugqVYkOflkasylraBcEzwMQnrttIuXlc/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1rCypT0dBp24lgK6OAExcUvK28AokcMH8/view"
+    }
+   ]
+  },
+  "BBT401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1qXrHaiMyrIeJCtUXfF_-Jk9kSHPlpeS8/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1P1_tpE0_F0Tqf80C1KXKBy09gigTp9Sl/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1WI8mNyn31MePMQ_oCYpE_N9f_CnYfaj7/view"
+    }
+   ]
+  },
+  "BBT402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1vIZN9WxZzfv6pxUCx-_Fkc0At2_KJzuj/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ZxaISjp38sed9hq9O1O8yMFDyBMALnmD/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1oiwXDSisVLTCGYtWZGjz4Tr5CTFjsydV/view"
+    }
+   ]
+  },
+  "BBT403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1MfP0h1U7SuSrslTJCNzCkilsXaRsZD61/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1-5dNAHvsfe3PxXYAqXUcLEj8fWro3qxn/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1I3GCsMf7AmLWqBRo0fehelkUUuTDneTG/view"
+    }
+   ]
+  },
+  "BBT405C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1RZVdYtW-5neTwv7H7Lv15zquumoliott/view"
+    }
+   ]
+  },
+  "BBT405D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1S6jfXh-OuTLF441p9ZQ1jX9sNB8xDPxX/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1hR5aGmq5Kuk1DwSbY54qr2nEeNDDaBMY/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1KveSc5t-60guN1zwla9Gy3lEVB188yok/view"
+    }
+   ]
+  },
+  "BBT456A": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1hYWYrE7ubAeY8vJeH1HGA0j4nNpGjzRm/view"
+    }
+   ]
+  },
+  "BBT501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1tBodmq6x7Ac8bPCYmzuyYBDwvW5IwAUp/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1gxw1g2uGqgBG4GJ8cvO-Nwo1cKI5YIm1/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1TqX5mMHqqHj682TMwdIQIOr1NWRJsaM8/view"
+    }
+   ]
+  },
+  "BBT502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cJpQqece9GtF4ekYs5EoyWz2Wlk3oozv/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1csltmzXR9Bf6eYTerI0fLwXCX8FmGZip/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1JEEAeEboU7cDoaJ4QuVlmCFlIx85JzND/view"
+    }
+   ]
+  },
+  "BBT503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1fcl5UXxraNwDGuIfEXW7XXq8sZTbGl2B/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1TeBG09CNX_i5TdQJiXnenZSUlqkGLCjW/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1v7RgW3ivu0l6QOLqyh9etzYX-WNK6BWk/view"
+    }
+   ]
+  },
+  "BBT515A": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1iEJzwidXLcbrJey3w-V3BTlBJyzhQrdR/view"
+    }
+   ]
+  },
+  "BBT515B": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/17Y6WQuvbTSq7b6duAAGI3KGBD_b8zTSg/view"
+    }
+   ]
+  },
+  "BBT515D": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1R-edcsnZazff_L3C96EWHqlwi0XT_RVT/view"
+    }
+   ]
+  },
+  "BBT601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1lZLODTJFo-stV4oHnPcLm07m4AuAxEpu/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1rFTlAAxo_rjEd8HDPKyB4oWVUzPyXVxg/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1vF_bY6QUPI5TohfnVCQZXakaRQcDwObi/view"
+    }
+   ]
+  },
+  "BBT602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1MG1jsXH1FcfiJQLY6NYekZ4FUOvU-TdB/view"
+    }
+   ]
+  },
+  "BBT613C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/13mocSnxIgnCHKz1l4cO3ZWr6f4h8eBNg/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1LLiD9gAV1mEQ04VC_rFb9YVwCGeE4yC7/view"
+    }
+   ]
+  },
+  "BBT702": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1w9uLs4UvHUCDPFMVAVLp79TGpcLJgwF9/view"
+    }
+   ]
+  },
+  "BBT714D": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1K0HNCNgqmvaiNwaA--y2TG9KfNTMoOYW/view"
+    }
+   ]
+  },
+  "BCB501": {
+   "model": "https://vtu.ac.in/pdf/QP/BCB501.pdf"
   },
   "BCEDK103": {
-   "circle": "https://vtucircle.com/computer-aided-engineering-drawing-bcedk103-203/"
+   "notes": [
+    "https://vtucircle.com/bcedk103-203-module-1-pdf",
+    "https://vtucircle.com/bcedk103-203-module-2-pdf",
+    "https://vtucircle.com/bcedk103-203-module-3-pdf",
+    null,
+    null
+   ]
   },
   "BCEDK203": {
-   "circle": "https://vtucircle.com/computer-aided-engineering-drawing-bcedk103-203/"
+   "notes": [
+    "https://vtucircle.com/bcedk103-203-module-1-pdf",
+    "https://vtucircle.com/bcedk103-203-module-2-pdf",
+    "https://vtucircle.com/bcedk103-203-module-3-pdf",
+    null,
+    null
+   ]
+  },
+  "BCG402": {
+   "model": "https://vtu.ac.in/pdf/QP/BCG402.pdf"
+  },
+  "BCG602": {
+   "model": "https://vtu.ac.in/pdf/QP/BCG602.pdf"
   },
   "BCGL657A": {
-   "circle": "https://vtucircle.com/mobile-application-development-with-flutter-bcgl657a/"
+   "lab": "https://vtucircle.com/mobile-application-development-with-flutter-bcgl657a/"
+  },
+  "BCHEE102": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aPDMHoosgF8Y5gg0dbHCiZybpWsWLIan/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1oKAbeA7IJ-16pmhS4VAPa2IxpozQ_li0/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/130_u5hFy4HC-aDgt3iw7fr5lpXFu4NiT/view"
+    }
+   ]
+  },
+  "BCHEE202": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aPDMHoosgF8Y5gg0dbHCiZybpWsWLIan/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1oKAbeA7IJ-16pmhS4VAPa2IxpozQ_li0/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/130_u5hFy4HC-aDgt3iw7fr5lpXFu4NiT/view"
+    }
+   ]
+  },
+  "BCHEM102": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1bFt6-zeVULvIL2JWlmgsHysV7BKmOOL7/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1RbnYM_MRtySqRxcSSuz_IdBYpHHcPOfC/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1W_P257x5UZz-NoahFlbw6KTfKpZhqqWF/view"
+    }
+   ]
+  },
+  "BCHEM202": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1bFt6-zeVULvIL2JWlmgsHysV7BKmOOL7/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1RbnYM_MRtySqRxcSSuz_IdBYpHHcPOfC/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1W_P257x5UZz-NoahFlbw6KTfKpZhqqWF/view"
+    }
+   ]
   },
   "BCHES102": {
-   "circle": "https://vtucircle.com/chemistry-for-cse-stream-bches102-202/"
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Oj2Nwd4tSWS6hvyqAvd4bLSedG3k5TfQ/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1FGkKpmWyXArRXTOXjx4_L-AQess639aB/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1mnnvLF2hIsjDz3VNe_R-eyMbKqfFG03Q/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bches102-202-module-1-pdf",
+    "https://vtucircle.com/bches102-202-module-2-pdf",
+    "https://vtucircle.com/bches102-202-module-3-pdf",
+    "https://vtucircle.com/bches102-202-module-4-pdf",
+    "https://vtucircle.com/bches102-202-module-5-pdf"
+   ]
   },
   "BCHES202": {
-   "circle": "https://vtucircle.com/chemistry-for-cse-stream-bches102-202/"
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Oj2Nwd4tSWS6hvyqAvd4bLSedG3k5TfQ/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1FGkKpmWyXArRXTOXjx4_L-AQess639aB/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1mnnvLF2hIsjDz3VNe_R-eyMbKqfFG03Q/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bches102-202-module-1-pdf",
+    "https://vtucircle.com/bches102-202-module-2-pdf",
+    "https://vtucircle.com/bches102-202-module-3-pdf",
+    "https://vtucircle.com/bches102-202-module-4-pdf",
+    "https://vtucircle.com/bches102-202-module-5-pdf"
+   ]
+  },
+  "BCO601": {
+   "notes": [
+    "https://vtucircle.com/bco601-module-1-textbook/",
+    "https://vtucircle.com/bco601-module-2-textbook/",
+    "https://vtucircle.com/bco601-module-3-textbook/",
+    "https://vtucircle.com/bco601-module-4-textbook/",
+    "https://vtucircle.com/bco601-module-5-textbook/"
+   ]
   },
   "BCS301": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS301.pdf",
-   "circle": "https://vtucircle.com/mathematics-for-computer-science-bcs301/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS301.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1iRQPeT_AXhVaYeFmucGqrbypNRX7h4sZ/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1GhCmRGYM4NQJg72eCw3GIVPnUwXqfQS8/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1xU0UHgxLumGXp2f15OSsLeoFJOdFezlE/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs301-module-1-pdf",
+    "https://vtucircle.com/bcs301-module-2-pdf",
+    "https://vtucircle.com/bcs301-module-3-pdf",
+    "https://vtucircle.com/bcs301-module-4-pdf",
+    "https://vtucircle.com/bcs301-module-5-pdf"
+   ],
    "modules": [
     "probability functions, binomial and Poisson",
     "joint distributions, covariance and Markov chains",
@@ -54,12 +1415,52 @@
    ]
   },
   "BCS302": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS302.pdf",
-   "circle": "https://vtucircle.com/digital-design-and-computer-organization-bcs302/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS302.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1LLzreZdIsOFq-HpvzqqeQh4JjMn-A-jT/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1aXvrSyhrNsxy6PyMGYWIN1mnos2-RZBt/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1x-4bPI-97c0L1Ad1tzpDP28uLKSa3vV0/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs302-module-1-written",
+    "https://vtucircle.com/bcs302-module-2-written",
+    "https://vtucircle.com/bcs302-module-3-written",
+    "https://vtucircle.com/bcs302-module-4-written",
+    "https://vtucircle.com/bcs302-module-5-pdf"
+   ]
   },
   "BCS303": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS303.pdf",
-   "circle": "https://vtucircle.com/operating-systems-bcs303/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS303.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1VG7xow_EMcoMsA1TW2Yhonvx94GFUrBn/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1JKysWfSfRRxgrDUMMrCk9lY5GFefHyl6/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1lmqHWMIesqLr5o7dqfC2n6zL8kHgIztn/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs303-module-1-pdf",
+    "https://vtucircle.com/bcs303-module-2-pdf",
+    "https://vtucircle.com/bcs303-module-3-pdf",
+    "https://vtucircle.com/bcs303-module-4-pdf",
+    "https://vtucircle.com/bcs303-module-5-pdf"
+   ],
    "modules": [
     "OS structure, system calls and virtual machines",
     "process states, threads and CPU scheduling",
@@ -69,8 +1470,28 @@
    ]
   },
   "BCS304": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS304.pdf",
-   "circle": "https://vtucircle.com/data-structures-and-applications-bcs304/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS304.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1ADF1NbzFChE972fR0kZBo78zzsUjDeVE/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1SdkOJ2E8-t0piIHcuMK6k02dK8PQ3xlX/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1obyz2x6KN0Ur-8rFJUPrz3EUMh2au6t8/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs304-module-1-pdf/",
+    "https://vtucircle.com/bcs304-module-2-pdf",
+    "https://vtucircle.com/bcs304-module-3-pdf",
+    "https://vtucircle.com/bcs304-module-4-pdf",
+    "https://vtucircle.com/bcs304-module-5-pdf"
+   ],
    "modules": [
     "stacks, strings, KMP and postfix evaluation",
     "queues, circular queues and polynomial lists",
@@ -80,21 +1501,81 @@
    ]
   },
   "BCS306A": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS306A.pdf",
-   "circle": "https://vtucircle.com/object-oriented-programming-with-java-bcs306a/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS306A.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1rQiaSLqSdWJyepSgdtx5LmC_178tuZBm/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1DFpH0aCGSKI7eI4PgUEHc4YXY5WrdQGc/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1M6C_B6c4aoG9YZZ4HpfOaoKJrZYjWbqK/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs306a-module-1-pdf/",
+    "https://vtucircle.com/bcs306a-module-2-pdf",
+    "https://vtucircle.com/bcs306a-module-3-pdf/",
+    "https://vtucircle.com/bcs306a-module-4-pdf/",
+    "https://vtucircle.com/bcs306a-module-5-pdf"
+   ]
   },
   "BCS306B": {
-   "circle": "https://vtucircle.com/opps-with-c-bcs306b/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1fLg_oTWamB8lTGP6E9juINuHm6wunI47/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1jc-hIZYh7EZaPxyby9C59TKvYRCWGp9A/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1AhJ4Y84HbH-WCTIRJDYEq_Dl84oADP0-/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs306b-module-1-pdf/",
+    "https://vtucircle.com/bcs306b-module-2-pdf/",
+    "https://vtucircle.com/bcs306b-module-3-pdf/",
+    "https://vtucircle.com/bcs306b-module-4-pdf/",
+    "https://vtucircle.com/bcs306b-module-5-pdf/"
+   ]
   },
   "BCS358A": {
-   "circle": "https://vtucircle.com/data-analytics-with-excel-bcs358a/"
+   "lab": "https://vtucircle.com/data-analytics-with-excel-bcs358a/"
   },
   "BCS358C": {
-   "circle": "https://vtucircle.com/project-management-with-git-bcs358c/"
+   "lab": "https://vtucircle.com/project-management-with-git-bcs358c/"
   },
   "BCS401": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS401.pdf",
-   "circle": "https://vtucircle.com/analysis-and-design-of-algorithms-bcs401/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS401.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1eIg3ga8Ul8Z74JHUDWMwMktdzNwNFu4D/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1wItG47iazsvgTIykzc4ymb1vFjdIlW_-/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1gLxz9FXx9IyLjSE3OWMOXtV2at68r8sq/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs401-module-1-written/",
+    "https://vtucircle.com/bcs401-module-2-written/",
+    "https://vtucircle.com/bcs401-module-3-written/",
+    "https://vtucircle.com/bcs401-module-4-written/",
+    "https://vtucircle.com/bcs401-module-5-written/"
+   ],
    "modules": [
     "asymptotic notation and efficiency of algorithms",
     "merge, quick and insertion sort, Strassen",
@@ -104,12 +1585,52 @@
    ]
   },
   "BCS402": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS402.pdf",
-   "circle": "https://vtucircle.com/microcontrollers-bcs402/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS402.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1dbq5m9-aObn44pAePP5cz_-Jby802hLX/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1aO_6KBa1F0jljmcDLb1INU7bwh_yo732/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/18lrac4FD6l-Rg2-YtkUIi604nIcH9P0H/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs402-module-1-pdf/",
+    "https://vtucircle.com/bcs402-module-2-pdf/",
+    "https://vtucircle.com/bcs402-module-3-pdf/",
+    "https://vtucircle.com/bcs402-module-4-pdf/",
+    "https://vtucircle.com/bcs402-module-5-textbook/"
+   ]
   },
   "BCS403": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS403.pdf",
-   "circle": "https://vtucircle.com/database-management-system-bcs403/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS403.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1CLaxyfw-US0wF509R23gTAUmTQzAF40_/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/18Ei6reE5c2BumMlPSUFozca8Gf7TUheD/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1J_MF_cryTn1VAA2zAY1fGQ-JINyWznsV/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs403-module-1-pdf/",
+    "https://vtucircle.com/bcs403-module-2-pdf/",
+    "https://vtucircle.com/bcs403-module-3-pdf/",
+    "https://vtucircle.com/bcs403-module-4-pdf/",
+    "https://vtucircle.com/bcs403-module-5-pdf/"
+   ],
    "modules": [
     "database architecture and data models",
     "relational algebra, integrity and ER mapping",
@@ -119,8 +1640,28 @@
    ]
   },
   "BCS405A": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS405A.pdf",
-   "circle": "https://vtucircle.com/discrete-mathematical-structures-bcs405a/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS405A.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1g9V6JhVnkMopZVZ_5KNXBCGds1WEH9ZL/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1cgq4kDpJfDe05SOtRElyL5tnq5vNvaNA/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1k6sgft7hfAwDPLTv7285YPP4MjbCBCtt/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs405a-module-1-written/",
+    "https://vtucircle.com/bcs405a-module-2-written/",
+    "https://vtucircle.com/bcs405a-module-3-written/",
+    "https://vtucircle.com/bcs405a-module-4-written/",
+    "https://vtucircle.com/bcs405a-module-5-written/"
+   ],
    "modules": [
     "propositional logic, tautologies and quantifiers",
     "induction, counting and binomial coefficients",
@@ -130,23 +1671,107 @@
    ]
   },
   "BCS405B": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS405B.pdf",
-   "circle": "https://vtucircle.com/graph-theory-bcs405b/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS405B.pdf",
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1lvT6RdndDCFxf9pz9txpQjwyVMApLhKN/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1BfMRPnuybBWEGsqbKjeUKxM8ro6hG9mZ/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs405b-module-1-written/",
+    "https://vtucircle.com/bcs405b-module-2-written/",
+    "https://vtucircle.com/bcs405b-module-3-written/",
+    "https://vtucircle.com/bcs405b-module-4-written/",
+    "https://vtucircle.com/bcs405b-module-5-written/"
+   ]
   },
   "BCS405C": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS405C.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BCS405C.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KZece4I1ibTYygeaRr2goCrwUkqyMsxM/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1wh1hMAyPx-h4exDpPu5wHmYcpvAaiOYI/view"
+    }
+   ]
   },
   "BCS405D": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS405D.pdf",
-   "circle": "https://vtucircle.com/linear-algebra-bcs405d/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS405D.pdf",
+   "notes": [
+    "https://vtucircle.com/bcs405d-module-1-pdf/",
+    "https://vtucircle.com/bcs405d-module-2-pdf/",
+    "https://vtucircle.com/bcs405d-module-3-pdf/",
+    "https://vtucircle.com/bcs405d-module-4-pdf/",
+    "https://vtucircle.com/bcs405d-module-5-pdf/"
+   ]
+  },
+  "BCS456C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1GPAyhYsG4Kt8I7PyfOQ0BEpKiX01gSIR/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1jPh6wwWPJOagAEM_i4-JsWOYhrKoXgRi/view"
+    }
+   ]
   },
   "BCS501": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS501.pdf",
-   "circle": "https://vtucircle.com/software-engineering-and-project-management-bcs501/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS501.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1UjFWfa4U2gV7SxL1vlIIxZeZCqWpPoYV/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1w9fAMwXQ4UW9c4VJKEl2fsucs4aD8UHn/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1mtrnU-MDn0kmmpAcL0PaOJ3kxSsivyL3/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs501-module-1-pdf",
+    "https://vtucircle.com/bcs501-module-2-pdf",
+    "https://vtucircle.com/bcs501-module-3-pdf",
+    "https://vtucircle.com/bcs501-module-4-pdf",
+    "https://vtucircle.com/bcs501-module-5-pdf"
+   ]
   },
   "BCS502": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS502.pdf",
-   "circle": "https://vtucircle.com/computer-networks-bcs502/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS502.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1FmUZAvJwKLVxCiH_q6kAPt0MY7WbyiS5/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1NP7czdGg0LbKH5vGEbHTCbpIsUvOUd_0/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1VUZJeMjzCAnGYBmLx9HjPIv7d78X0bcO/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs502-module-1-pdf",
+    "https://vtucircle.com/bcs502-module-2-pdf",
+    "https://vtucircle.com/bcs502-module-3-pdf",
+    "https://vtucircle.com/bcs502-module-4-pdf",
+    "https://vtucircle.com/bcs502-module-5-pdf"
+   ],
    "modules": [
     "topologies, TCP/IP and OSI models",
     "CRC, framing, ALOHA and CSMA/CD",
@@ -156,8 +1781,28 @@
    ]
   },
   "BCS503": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS503.pdf",
-   "circle": "https://vtucircle.com/theory-of-computation-bcs503/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS503.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1advLnozsZ6hb669CgBbDCzA7lMyVrnM4/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1V46sF_cQxHETs1ZKuor3UvpiZy43W9lf/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1HNaPdw6j7AqfMS2_EqDYqPq2Pte30f6P/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs503-module-1-written",
+    "https://vtucircle.com/bcs503-module-2-written",
+    "https://vtucircle.com/bcs503-module-3-written",
+    "https://vtucircle.com/bcs503-module-4-written",
+    "https://vtucircle.com/bcs503-module-5-written"
+   ],
    "modules": [
     "DFA design and NFA to DFA",
     "regular expressions, minimisation and pumping lemma",
@@ -167,27 +1812,142 @@
    ]
   },
   "BCS508": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS508.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BCS508.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/160dzhq1prjaDrUnl6hUQ7gt1tSA_J-4C/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1u7wQ5x3wZFRhgZE-CTXl2N9mFqUfKJE5/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1whR0OWSxsQ-B5akP72iymsxW-7bIjhDH/view"
+    }
+   ]
+  },
+  "BCS515A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1QA-p2cYhII69cj8Tx7z_l5p2dsU41DAs/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs515a-module-1-textbook/",
+    "https://vtucircle.com/bcs515a-module-2-textbook/",
+    "https://vtucircle.com/bcs515a-module-3-textbook/",
+    "https://vtucircle.com/bcs515a-module-4-textbook/",
+    "https://vtucircle.com/bcs515a-module-5-textbook/"
+   ]
   },
   "BCS515B": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS515B.pdf",
-   "circle": "https://vtucircle.com/artificial-intelligence-bcs515b/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS515B.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1NC7vsXOhQc5W7DU94PUWI2i02tQgUImg/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1RkOc75uQrJuQ-wlA8fujQdJLEOQrrm3v/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1LuNpd96vtO_54rayJUHvpm9rQIPRy9RM/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs515b-module-1-pdf",
+    "https://vtucircle.com/bcs515b-module-2-pdf",
+    "https://vtucircle.com/bcs515b-module-3-pdf",
+    "https://vtucircle.com/bcs515b-module-4-pdf",
+    "https://vtucircle.com/bcs515b-module-5-pdf"
+   ]
   },
   "BCS515C": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS515C.pdf",
-   "circle": "https://vtucircle.com/unix-system-programming-bcs515c/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS515C.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1r1VuLJ8zXOr9UP_ZFh3LiKfT98QwDTth/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1pPYgZJqKFWEc2NcOLUT4G4Myz37_uMQ5/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/16Y1YFT2TXeg6dMN57ui_Kq3Jt-4HpiNn/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs515c-module-1-pdf",
+    "https://vtucircle.com/bcs515c-module-2-pdf",
+    "https://vtucircle.com/bcs515c-module-3-textbook",
+    "https://vtucircle.com/bcs515c-module-4-textbook",
+    "https://vtucircle.com/bcs515c-module-5-textbook"
+   ]
   },
   "BCS515D": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS515D.pdf",
-   "circle": "https://vtucircle.com/distributed-systems-bcs515d/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS515D.pdf",
+   "notes": [
+    "https://vtucircle.com/bcs515d-module-1-textbook/",
+    "https://vtucircle.com/bcs515d-module-2-textbook/",
+    "https://vtucircle.com/bcs515d-module-3-textbook/",
+    "https://vtucircle.com/bcs515d-module-4-textbook/",
+    "https://vtucircle.com/bcs515d-module-5-textbook/"
+   ]
   },
   "BCS601": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS601.pdf",
-   "circle": "https://vtucircle.com/cloud-computing-bcs601/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS601.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1AAWlqnGxSB5ORg5WQk0Mvi7c-0bX_DOs/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Edghm-cmoraHp2iRoG68eXnxzNFis1l9/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1QWtnqeBKy3ZQQ1ttd2_nN37-oE6CdiP9/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs601-module-1-pdf",
+    "https://vtucircle.com/bcs601-module-2-pdf",
+    "https://vtucircle.com/bcs601-module-3-pdf",
+    "https://vtucircle.com/bcs601-module-4-pdf",
+    "https://vtucircle.com/bcs601-module-5-pdf"
+   ]
   },
   "BCS602": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS602.pdf",
-   "circle": "https://vtucircle.com/machine-learning-bcs602/",
+   "model": "https://vtu.ac.in/pdf/QP/BCS602.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1RDsG9szc_fDlL23MWkdjiFgaV_sMI6nw/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/11udl0SiYYEkWXvuKAVWnEKoa1PKtWFfe/view"
+    },
+    {
+     "when": "June/July 2025 (supplementary)",
+     "url": "https://drive.google.com/file/d/1GGTK9BDYWQC8_bSuRKdxQ3JrbP6WcsmP/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs602-module-1-pdf",
+    "https://vtucircle.com/bcs602-module-2-written",
+    "https://vtucircle.com/bcs602-module-3-written",
+    "https://vtucircle.com/bcs602-module-4-written",
+    "https://vtucircle.com/bcs602-module-5-written"
+   ],
    "modules": [
     "types of learning and data preparation",
     "PCA, probability distributions and candidate elimination",
@@ -197,107 +1957,2050 @@
    ]
   },
   "BCS613A": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS613A.pdf",
-   "circle": "https://vtucircle.com/blockchain-technology-bcs613a/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS613A.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1HE8ylKSBt1xKNW_MeUY9WbRrQNsZseW5/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1e80LaCk-8fRFPY_xGFQFSvhDoczMbgpj/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17boP6nD5vtXis-gjLuR4SL0DO-rbQQx8/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs613a-module-1-pdf",
+    "https://vtucircle.com/bcs613a-module-2-pdf",
+    "https://vtucircle.com/bcs613a-module-3-pdf",
+    "https://vtucircle.com/bcs613a-module-4-pdf",
+    "https://vtucircle.com/bcs613a-module-5-pdf"
+   ]
   },
   "BCS613B": {
-   "circle": "https://vtucircle.com/computer-vision-bcs613b/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1HYcv2miOFBeGFOam9YQBjLaLuHv2nQ3b/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vfIM-XIRU4qUZLoPglYSamosxSVdc8H8/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1pnwL1wDabEZcam8oWTc9xn70VBqfGxDu/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs613b-module-1-textbook",
+    "https://vtucircle.com/bcs613b-module-2-textbook/",
+    "https://vtucircle.com/bcs613b-module-3-textbook/",
+    "https://vtucircle.com/bcs613b-module-4-textbook/",
+    "https://vtucircle.com/bcs613b-module-5-textbook/"
+   ]
   },
   "BCS613C": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS613C.pdf",
-   "circle": "https://vtucircle.com/compiler-design-bcs613c/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS613C.pdf",
+   "notes": [
+    "https://vtucircle.com/bcs613c-module-1-textbook",
+    "https://vtucircle.com/bcs613c-module-2-textbook",
+    "https://vtucircle.com/bcs613c-module-3-textbook",
+    "https://vtucircle.com/bcs613c-module-4-textbook",
+    "https://vtucircle.com/bcs613c-module-5-textbook"
+   ]
   },
   "BCS613D": {
-   "paper": "https://vtu.ac.in/pdf/QP/BCS613D.pdf",
-   "circle": "https://vtucircle.com/advanced-java-bcs613d/"
+   "model": "https://vtu.ac.in/pdf/QP/BCS613D.pdf",
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1A217fPMEwT_Ja8GX15vhUP_2YJfYVOVm/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1yNPm2er8IiwmZ7fsRjyQX-SDnWeGp7Jp/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ja8KZTTe-fKtzxp1VgAKMmvyf8xU-pO5/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs613d-module-1-pdf/",
+    "https://vtucircle.com/bcs613d-module-2-pdf/",
+    "https://vtucircle.com/bcs613d-module-3-pdf",
+    "https://vtucircle.com/bcs613d-module-4-pdf",
+    "https://vtucircle.com/bcs613d-module-5-pdf"
+   ]
   },
   "BCS701": {
-   "circle": "https://vtucircle.com/internet-of-things-bcs701/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/14B1f2I_Izo8f535TSXfwT5YfLvvUyX4J/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs701-module-1-pdf/",
+    "https://vtucircle.com/bcs701-module-2-pdf/",
+    "https://vtucircle.com/bcs701-module-3-pdf/",
+    "https://vtucircle.com/bcs701-module-4-pdf/",
+    "https://vtucircle.com/bcs701-module-5-pdf/"
+   ]
   },
   "BCS702": {
-   "circle": "https://vtucircle.com/parallel-computing-bcs702/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1b939hNXdlV7b5krIhpihdoBZQr4RsP9X/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/177kNnpg-64h_YeBtuPZbz6_pX4ocEML8/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs702-module-1-pdf/",
+    "https://vtucircle.com/bcs702-module-2-pdf/",
+    "https://vtucircle.com/bcs702-module-3-pdf/",
+    "https://vtucircle.com/bcs702-module-4-pdf/",
+    "https://vtucircle.com/bcs702-module-5-pdf/"
+   ]
   },
   "BCS703": {
-   "circle": "https://vtucircle.com/cryptography-and-network-security-bcs703/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1q0FvpYrrA0n4ea6tRoEsY3sH0nwEgbMw/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1eBLkg5j9ZCFq2PMsIsdF6ocEJB8Cm5zy/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs703-module-1-pdf/",
+    "https://vtucircle.com/bcs703-module-2-pdf/",
+    "https://vtucircle.com/bcs703-module-3-pdf/",
+    "https://vtucircle.com/bcs703-module-4-pdf/",
+    "https://vtucircle.com/bcs703-module-5-pdf/"
+   ]
   },
   "BCS714A": {
-   "circle": "https://vtucircle.com/deep-learning-bcs714a/"
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1qPvur1SqcXTvVXuL1Q4eZSQQ3rauPtyy/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs714a-module-1-pdf/",
+    "https://vtucircle.com/bcs714a-module-2-pdf/",
+    "https://vtucircle.com/bcs714a-module-3-pdf/",
+    "https://vtucircle.com/bcs714a-module-4-pdf/",
+    "https://vtucircle.com/bcs714a-module-5-pdf/"
+   ]
   },
   "BCS714B": {
-   "circle": "https://vtucircle.com/natural-language-processing-bcs714b/"
+   "notes": [
+    "https://vtucircle.com/bcs714b-module-1-pdf",
+    "https://vtucircle.com/bcs714b-module-2-pdf",
+    "https://vtucircle.com/bcs714b-module-3-pdf",
+    "https://vtucircle.com/bcs714b-module-4-pdf",
+    "https://vtucircle.com/bcs714b-module-5-pdf/"
+   ]
   },
   "BCS714D": {
-   "circle": "https://vtucircle.com/big-data-analytics-bcs714d/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/11HCKQg8tJWS8ncUYtQOG5J4aG2pKgPqS/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1jIiea0p2_r_P080sZKbdp4GnrqERGFQP/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bcs714d-module-1-pdf/",
+    "https://vtucircle.com/bcs714d-module-2-pdf/",
+    "https://vtucircle.com/bcs714d-module-3-pdf/",
+    "https://vtucircle.com/bcs714d-module-4-pdf/",
+    "https://vtucircle.com/bcs714d-module-5-pdf/"
+   ]
+  },
+  "BCSL305": {
+   "lab": "https://vtucircle.com/data-structure-laboratory-bcsl305/"
+  },
+  "BCSL404": {
+   "lab": "https://vtucircle.com/analysis-and-design-of-algorithms-lab-bcsl404/"
   },
   "BCSL456D": {
-   "circle": "https://vtucircle.com/technical-writing-using-latex-bcsl456d/"
+   "lab": "https://vtucircle.com/technical-writing-using-latex-bcsl456d/"
+  },
+  "BCSL504": {
+   "lab": "https://vtucircle.com/web-technology-lab-bcsl504/"
+  },
+  "BCSL606": {
+   "lab": "https://vtucircle.com/machine-learning-lab-bcsl606/"
   },
   "BCSL657B": {
-   "circle": "https://vtucircle.com/react-bcsl657b/"
+   "lab": "https://vtucircle.com/react-bcsl657b/"
   },
   "BCSL657D": {
-   "circle": "https://vtucircle.com/devops-bcsl657d/"
+   "lab": "https://vtucircle.com/devops-bcsl657d/"
+  },
+  "BCV301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/11s9qgsXC-1Gx0eBqguFstd7nLbCy5aix/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aHU89j5VnoguimzzAY0MFogMad7-GNi9/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1xflY5nFBMvb58mPRtEKkJv9QR74oQS5S/view"
+    }
+   ]
+  },
+  "BCV302": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1v9aUaLd2VnArpULmqxVKwaCFSfcwDzVg/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1MpEHKjNvisrMzoqMV-G9vHW2MpMj-khu/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1lZkd4QgiUBzGwlFrFcgy9kLap6VM_VdB/view"
+    }
+   ]
+  },
+  "BCV303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/158Cv_bNWHnaXh4JOuw3t4YVE2Mi1WGqL/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1l8gYrLuP2KB6V8Iax4FJIIFr3nxNk5IZ/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1R7HML4bTaBtISVutvENtVU4gjw0Sd-q7/view"
+    }
+   ]
+  },
+  "BCV304": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cRh-2e3jtfq8nOnTaVbQmVfy_rIVeUo3/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1r4rC8lR0Q_4pNwqClI99QvCXbNL8EbP-/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1eLKSFc9AX8jW0gudnz_7z3VXq9vE7O5v/view"
+    }
+   ]
+  },
+  "BCV306C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/19kv3r3i0brMV4AInmPRmkSf5cNljsYli/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1yEm0LJoYICqI4RYy9ScXaTJI2LEhIeXi/view"
+    },
+    {
+     "when": "Jan/Feb 2024",
+     "url": "https://drive.google.com/file/d/1Hujl_bHDGYi2hIV4QFXmfVple7AqWfwi/view"
+    }
+   ]
+  },
+  "BCV306D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/13Iw5HTUAM7NFd2JojaMq_nc6U28437NR/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1kagnOjXmoYrmTQHHYbGR39w6LXHzBP8E/view"
+    }
+   ]
+  },
+  "BCV401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PXkO14guxFTPnp7wN6Bej7iH7cirFwlt/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1FBp_1aVazG8Qlnvh9vcP3xYuSC5K_cv-/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1pCQrUPRB-TSC1qXqheXG3Gm0bHaLVZrr/view"
+    }
+   ]
+  },
+  "BCV402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1OuXep0GZv-qZQ0nED3vVK0PY_th64QYM/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1-LUcuGt0R2mnujSOLIkDd9G3715o7ivZ/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1WR9PVxkqx8Hh58zlgI_vi8JVUr6GZ7kV/view"
+    }
+   ]
+  },
+  "BCV403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1MfN5F4zYG5VpWZ_hIDAuiFdV9SWJhZ7m/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1NYlsQ4ZvS7nBjtAnDEFr1_l0Kts61i4s/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1TrPoIMdyjSV-5ARYGybnvPAr2kik4RIT/view"
+    }
+   ]
+  },
+  "BCV405C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1robal0hFkOTX0ocCheTTgAP3T6fOqo7h/view"
+    }
+   ]
+  },
+  "BCV405D": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/170IIdrVU7ysbj-KdKOX9s6rv12LmZcfq/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1mSgG2OJOvpUlb5QYR0pG8JGl45fDnwtN/view"
+    }
+   ]
+  },
+  "BCV456C": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1grYh0qjUbC1RWM8DCdKVVxBlOOIAdLTR/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1gvVa5rBQ30kKBjWo0_bHQVN63u-mt5SL/view"
+    }
+   ]
+  },
+  "BCV501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1tQ7nj_q-2McGudkqhL7R75blxTrBKP7n/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1tmA1BJI1IxzWdc968QSQrcForbDFnzHy/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1UE4bWxnnTsBUG4YfjkwDCqI70KkuMENA/view"
+    }
+   ]
+  },
+  "BCV502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1d5AR-SRAVYj65BzdQG39KS4QpQiLv__N/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1wgEUc-s8eAR8NFoKYRACz0dSQIic48ny/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1HnhYwW53regpIk0AJCnO4L2FazVl1Nxt/view"
+    }
+   ]
+  },
+  "BCV503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1d55cVbL3tiuj2AsAgLG-8-5bkF1N92F6/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/17nTclP3ytdsv4B0dY17Pe8ltrkrAzDq5/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1F2Vj_Y37RV7M3DnX8Eoyp-BTFniuY39p/view"
+    }
+   ]
+  },
+  "BCV515C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1bSoKI4y6o1nagMhBocb17Jmx3_eaIt9E/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1e698io2G2nvrBOS4Z2fsmTv1aaZ4y4D2/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Tv2BWL-ZYmjdV00ITO15uQfGVJmXZRSl/view"
+    }
+   ]
+  },
+  "BCV601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1JEF2V2FlzDPNR3QqL7baSLY8yiJon2Da/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1x8b5_fiiAVftWJAEiRK8ZwAm8Tob-gvZ/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/18ghAvsMDc_hl2MfAkawJH52wsLBscQN-/view"
+    }
+   ]
+  },
+  "BCV602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/17KR0ClD24m-99A8c9o9BBFBoszIMlGRP/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1zdR7glDG4KuT9whFSE3RJemBpfkldGSh/view"
+    }
+   ]
+  },
+  "BCV613A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1hOQL6vti7z8Azz90J6kGaDbVI4jDktFX/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1yiVm8_hmXc7-IrNFFtU7f26PqkscVBtx/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1UxYje3RretDt27B0avcm_I4j_OFuri_U/view"
+    }
+   ]
+  },
+  "BCV613C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Gw-IGAlhgJ6_JtjsNI7J8qnBDu64njgb/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1cj1ao6GtkegaUe04ikyUblYA1X2RlATl/view"
+    }
+   ]
+  },
+  "BCV613D": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1G5b19JpGx2Xrtw662gIY5dRkVlI0QlSG/view"
+    }
+   ]
+  },
+  "BCV657D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1TVTQO_WK8l0VenOqLLLYchqX7GGiHMpM/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1e47v1jYYZkXN0buBcfFTHRw1fwIKm-5W/view"
+    }
+   ]
+  },
+  "BCV701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KXMNSU7J6du4MLH2NReglbetGl9ZhvBY/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/17KbsH1o1CUym-Q8IenL3iA3P0Y8zQbpX/view"
+    }
+   ]
+  },
+  "BCV702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PMLjAV4WFeQiMCo5KGrn1Ct4pYYF4Hmt/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1qvCGNytqny3DGYD0tS4PUKeSmrGaMhMm/view"
+    }
+   ]
+  },
+  "BCV703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1rlygB8lImvqfhRWHUXmvFoKOWctSb-o1/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/157NdNKYAhuOQmzQnwaRk5cgzkHBvSnAy/view"
+    }
+   ]
+  },
+  "BCV714A": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1WGG9onlMea6D3cYA_3f3b-rrkitT74Z2/view"
+    }
+   ]
+  },
+  "BCY405D": {
+   "model": "https://vtu.ac.in/pdf/QP/BCY405D.pdf"
+  },
+  "BDS301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1iRQPeT_AXhVaYeFmucGqrbypNRX7h4sZ/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1GhCmRGYM4NQJg72eCw3GIVPnUwXqfQS8/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1XRdpXsndSxAItrdSx9jMEfm3R8QRNeqy/view"
+    }
+   ]
+  },
+  "BDS602": {
+   "notes": [
+    "https://vtucircle.com/bds602-module-1-textbook/",
+    "https://vtucircle.com/bds602-module-2-textbook/",
+    "https://vtucircle.com/bds602-module-3-textbook/",
+    "https://vtucircle.com/bds602-module-4-textbook/",
+    "https://vtucircle.com/bds602-module-5-textbook/"
+   ]
   },
   "BDS613B": {
-   "paper": "https://vtu.ac.in/pdf/QP/BDS613B.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BDS613B.pdf",
+   "notes": [
+    "https://vtucircle.com/bds613b-module-1-textbook/",
+    "https://vtucircle.com/bds613b-module-2-textbook/",
+    "https://vtucircle.com/bds613b-module-3-textbook/",
+    "https://vtucircle.com/bds613b-module-4-textbook/",
+    "https://vtucircle.com/bds613b-module-5-textbook/"
+   ]
+  },
+  "BDS701": {
+   "notes": [
+    "https://vtucircle.com/bds701-module-1-pdf/",
+    "https://vtucircle.com/bds701-module-2-pdf/",
+    "https://vtucircle.com/bds701-module-3-pdf/",
+    "https://vtucircle.com/bds701-module-4-pdf/",
+    "https://vtucircle.com/bds701-module-5-pdf/"
+   ]
+  },
+  "BEC302": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Me99TPlU8a05ZJcUvfmV5xlYRMmLsqVu/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/16nv3eTsJVnZz0ry_5EEY6KegLIVgontD/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1rsEa5D4SlRVHbUbFc31kMcfdOgxGNopJ/view"
+    }
+   ]
+  },
+  "BEC303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1AjQsZs86Un3JeRehhF_p6qTKKilBP27w/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Y29rl8jqFUKMLX-iBhBgzl1yz6iSKcsv/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/160Gb7FLw6xTt627qarU_wIYrEey1c-kZ/view"
+    }
+   ]
+  },
+  "BEC304": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1It7j6UdgzNvLrrvUFR76Axe3BxPtDhwM/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1vycncVtUEXBboKjd7UrKFhiyJZuILXzT/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/19Jt4am_jO0i7WJRxL8y4nspV68BMNLN9/view"
+    }
+   ]
+  },
+  "BEC306B": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1VvUmZviT2IsfPvtPSFvgXnhR_fVdQIRw/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1-BgQNjxXv1guK8D05b_hWQuPm8e22LIX/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1H3NWT8oU7PVbDIh8n5grHF07zyl04hN2/view"
+    }
+   ]
+  },
+  "BEC306C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/18alwC5HMGUlGf96m6RBR2OYDTVZHSXO0/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BB_IMjN1IKazksC7JTaBYifelc9qwYKS/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1F6CgQQeneg-EU4xkElgQq4SpNsxjm8Dr/view"
+    }
+   ]
+  },
+  "BEC401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1LEGuYixjOoBzVk-DAv1wECP1Pv7x7p26/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1bhNuwDLfj9zJ2Vn9LDzWhdR8IihWA82x/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/19EksfEnFx69GjNe5qUGQnpl3wGxyJasw/view"
+    }
+   ]
+  },
+  "BEC402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/14ClKYkkWq3VNCUomLwf8-W5i1AR3qmHN/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/17KysP_NV99g78uc8LIzG1XJPLs5ecpuy/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1yLuZNkujtoJ82aFHDoZq9mr3f2TJnAs6/view"
+    }
+   ]
+  },
+  "BEC403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1P3Yk2ACd-JZ5PtobaP4_kEkTZ7R7HzEm/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1CkqjkkmfpBslTIeN4JNn0Gldb5JXrxGy/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/11r_jGfxxWFINkznBSqMsYSk4dF2zJHOy/view"
+    }
+   ]
+  },
+  "BEC405A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1_QIhFLm_FH1G2gBrsV2hQODJXhaV0tSj/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1IoxokH6iSQib0KT-Y2OMPJhz2YyOXM7D/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1fnRyIYNPmOg7gDhowQUKWA4oitY0K-Y6/view"
+    }
+   ]
+  },
+  "BEC405D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/13XCQo1k32k9WvjIjPxWriVaWIbjCfmR-/view"
+    }
+   ]
+  },
+  "BEC501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Fxb7J10mPwYabi5kSCz5FKDh5qiedCuW/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/10cnmajv7EO1UMF36dMBUCCQAqIvWoLHj/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1S78g1iwG4SNNf4FFpZarlJnSUyg-lRAS/view"
+    }
+   ]
+  },
+  "BEC502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KlF7Mix9w6x718-8DENStuqfrVnRvFcG/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1GmOk9nUyqkWXSZwGFgeWHCB9qKkIg6Xr/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1OIXNbixnVvp0VbZO_SOi-3bHth3Btmju/view"
+    }
+   ]
+  },
+  "BEC503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/18p_sbAMPVZX-KXSHy_J5KPibduXFSq8y/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1nKDS3X_yauJAJJGxNJqDMrv83AYqKIBx/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aM90CjwOUXABbh-YYUCbwOXNtqBDX1Cc/view"
+    }
+   ]
+  },
+  "BEC515A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1us4WFXHd3QJn4m3pJVKBkB4B7w_4uZJL/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1qtp1UNnhrwNlz32M2UgM8-3bzlBGUe9w/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1q3-7VEuPbws-6uYrLbvvVi01Kf4RxtA-/view"
+    }
+   ]
+  },
+  "BEC515D": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1f20NNm-Jx53DoT4qCbjaoEcsjgutMmb9/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1o4dfyl3kQnpN9haaFpEbe7OF2V5Wqy4w/view"
+    }
+   ]
+  },
+  "BEC601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1WNfPX2VxnWKgafWR2mx-oY0lRDAmDPAX/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/199a9hgWR6ZIFiy5zD1h85yKzi65h4knx/view"
+    }
+   ]
+  },
+  "BEC602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1UQlzHoGpZyw9NyItai8cKDqKTjLT89Vt/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1fNRg9aUPk5_HHe3xI7loEXZR_96t899l/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1fkIwEERCdW73-EDgvQZuUpkg7CDDkNRb/view"
+    }
+   ]
+  },
+  "BEC613A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1TtgqX3yEuHihXrn74HwyFsBqjywsqoVf/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1JcCePjZ1KrGrDy54J-AZQ_hZRrT-Utle/view"
+    }
+   ]
+  },
+  "BEC613C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PNwT5YAThzBh0y4IabKEanqrMFOF4LHx/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1KLo-XNy2fAIQmaUcihxFk8MSTOyR-qZd/view"
+    }
+   ]
+  },
+  "BEC654A": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1UDtJZDcyUuhmYWHD-M6Hxaup2qoimdwt/view"
+    }
+   ]
+  },
+  "BEC654B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1L5V38TMgFpKetTZ5MmnuPsnzyCSOFD-o/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1b9SLqPfagX8I7iM_fLmwf5RIsfF95WiG/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1329AdTksxv1KgWN8yXieP3BURNMIt_mk/view"
+    }
+   ]
+  },
+  "BEC701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1K5vIMj9WEGuwCZe2UKwGjKnbPJZugVCE/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/13yHlHxlL-3ysZRpRuB7bFhAIYk9cOzfv/view"
+    }
+   ]
+  },
+  "BEC702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1eiH-2DfZwUFbGu9vd6QEYHIIiIXQH0VM/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1zqsC4sWEljHsmaw64yQwl98SZ1UHG82w/view"
+    }
+   ]
+  },
+  "BEC703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1ZBCAhPxJsRwVztKi5n4rXr37sAi2Y5Iq/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1FBPSzXBxGPPv3-eGcHEczQCH2pDtN5_g/view"
+    }
+   ]
+  },
+  "BEC714A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PK2nBt6J1uRT-EEmRvG1OzuQhsWsDB3U/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1UDoEH9gpobqKc-yKc-pTTFjfvnZZnRWD/view"
+    }
+   ]
+  },
+  "BEC714B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/14y7ZE2-hRtrvh-Z2_KDauDJ4iM1icBF8/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Yjdw-npME8ExmPmOFTw9YTHYBjrr0OuR/view"
+    }
+   ]
+  },
+  "BEE301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1p1-zQ7cjWAmATBhOGphn9DpoKDBZXVXJ/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1NSNdRiOj8DNp0M_oJ-LYHDr94wnOyqgm/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/14SVIyglJfSAotb4js9zRnn2-Awcdxad2/view"
+    }
+   ]
+  },
+  "BEE302": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1uuFDCPuvfPCdZ89IWpdAijvUg2vRjkad/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1zQyf3Qc-a5PTNxnDoQRvzBRod-cb-g8_/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1sf2g9JByJuGHKARiU05sLkD6wtr9uVVj/view"
+    }
+   ]
+  },
+  "BEE303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1zg34nVqpB64mMJ2l92DgXqfS6Nt_8YtK/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1tydQuMG9s7yGmOBFTO0_Sw5WnUZ-7wY3/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1C1f4g85WPU43N2-vQqUFKlYAwPlF44GI/view"
+    }
+   ]
+  },
+  "BEE304": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1I1sCTq_5VPMISuEYJGy1gSVxLwQHbYFA/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1w-Jf3f9SJtxnFEsuUr1vJMpP2JKB3b-G/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1wbsfVi5wOdrBU4eemtPJ-W99ljju3hBr/view"
+    }
+   ]
+  },
+  "BEE306A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1U9jLxnxnoX-4KtBkOtQgSHGoTDRb1o7d/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1Gg3nKc4sGDUyXloaEP2qEsZltCFfYuVi/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1sZ2e4Vr45whYbI6IFV1C3k2Xn-t5rQPV/view"
+    }
+   ]
+  },
+  "BEE401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1E1b9q4dbfTuukUbOG5tR23p3h-9f9HzS/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1NRyyHYHfrdgvyj0jVEynqOaVoDOnraaZ/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1cbk8MVzx2Z85jG_ZkO3eCQNYrrc1wTA4/view"
+    }
+   ]
+  },
+  "BEE402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1p2hdR6egMHj9scf1F2MBG-1vYmwFWwNq/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ELdLR-zNX7Y2idGwXMdb3g2GxZvu83Mp/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1ssiBROEHkeZjqlBgkUo_trlup1XYB2qX/view"
+    }
+   ]
+  },
+  "BEE403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1ostr-Nf9BWO_3OrPIeY_oz7b3Oq9_x1r/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1NulfU80c0GuKlIPSwlhXQjGuywzS7oAu/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1tkxwMz6SHzwnfEnGE9JR3HOV7Y5qY4rn/view"
+    }
+   ]
+  },
+  "BEE405A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1UagfztIfhMjHZicRDqFocswBnoNzOwd-/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1sfBXN0sreUo1m9o-pLt_QNu0jvJROuIh/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1P7pBSqdhoM-wHmGpT3eN2GXJI0BQ7XgK/view"
+    }
+   ]
+  },
+  "BEE501": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1q8TseskfB358oWDD0cONbUzjhmILYFhY/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/16MZppjt4XHubQ0lu3mZaxBzHDch2raq6/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ZVfl0ec0JV4hARuNnoZrtm-B24RDVwEm/view"
+    }
+   ]
+  },
+  "BEE502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1PlwphUHu67XwMZtuYup1N_74pZVMvPXI/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1tvzr6rW4odIqcEM9DbD4S0JpPl9OUCA9/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aa2Sg6JexZtYnpFAyQBto_DxsRXnd-Pb/view"
+    }
+   ]
+  },
+  "BEE503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1d2xsfrVO5nof8qyXloAs-5E1T4WW4K_Q/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1537jubXffSp0ZvoYAL2Hxh9JYy2UwsEC/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1XSMSzhD-gGNErB8x4zgtvrK5zvNqlyfZ/view"
+    }
+   ]
+  },
+  "BEE515C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1vkGtN-nLf4i0Ze1Mkp3W_FnujAQtBoGz/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1ul6lghaZKrQgJ7f4wZUSR7J1jorKCdEb/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1N-NeC5RREiRAh1-Kcstk3_QMCZlpnHdt/view"
+    }
+   ]
+  },
+  "BEE515D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1hglKf3W6deHMk_3eWvOKzK6n94znrXXh/view"
+    }
+   ]
+  },
+  "BEE601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1rTecYtIPfLVRTwMrQ6X3jabzrJme_cuu/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1D-M1u_Sw5OkrjVqtCfHiwWlEcr8I8VG0/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1q2qbTla5Qoi1NxdiNRil2sTchO2oh2CE/view"
+    }
+   ]
+  },
+  "BEE602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1SJH5U7m57-drCxdeRhej2DGgkvGjF531/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/141ibfBcEieDAqmY8vaICVThUJV6owJlg/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1iTB_XlQH7MSx_iRmN1Feex7RcSGq_QVk/view"
+    }
+   ]
+  },
+  "BEE613B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1O94XDDGxy7WCxyy0P5-19ImgwyoBWe9N/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1s9TCg0vGGeY0cZtGbiejzqKy_WLCHnIA/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1SZZCns3sFTxeoVKOtyGG5OMKR0m5jtaR/view"
+    }
+   ]
+  },
+  "BEE613C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1SrbzsRyXDfDR9PsCSu2Y4mJjTe4hRdZ1/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1kA32sVx-VaAqv5IrNXfMX3Zv4RLHsVrl/view"
+    }
+   ]
+  },
+  "BEE701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1BWoodOSNvEGaCNVGPtNu9n8DrTXuAE-Y/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/10-T8pMzp-HdOG9jop0_Te4lxbWv6aQaj/view"
+    }
+   ]
+  },
+  "BEE702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1aY4DbOHNUx5YDO753pDCcIVP_wujsKxa/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1VjLeVEwHKEMZTnx4W0eI225iqWusqekd/view"
+    }
+   ]
+  },
+  "BEE703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/17oHIPigq7d6d4sn-A3pnojXukpLHkPuX/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Cb7jYbKFEKF8tGTkpXvuQqo6PRi1BaVQ/view"
+    }
+   ]
+  },
+  "BEE714C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1l1o9yrRA3wlrbDy_WkbdWuC1MkbvTfus/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1L5h_5X5DKWeu5lWp9662TkKuRW4dpYn7/view"
+    }
+   ]
+  },
+  "BEEE103": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/185YgqqNv-k8_o6SNiOdv_TRfklQ-EgQj/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1dALQzj9IBUCxv7Du40ELd8ehYm9NIugQ/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1cfrul74wX5HrsTR0hWoyunjAsqI2E2px/view"
+    }
+   ]
+  },
+  "BEEE203": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/185YgqqNv-k8_o6SNiOdv_TRfklQ-EgQj/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1dALQzj9IBUCxv7Du40ELd8ehYm9NIugQ/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1cfrul74wX5HrsTR0hWoyunjAsqI2E2px/view"
+    }
+   ]
+  },
+  "BEMEM103": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/13HrR-T-X9eYFw80rq6Qodoa6U_ddAXOs/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1pIfrJ9ZTbExiR0AIG4AFbIDUGW3K8_fF/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1wktKgUoB_Gj-1Mo5T_57wC4ovk87I3xB/view"
+    }
+   ]
+  },
+  "BEMEM203": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/13HrR-T-X9eYFw80rq6Qodoa6U_ddAXOs/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1pIfrJ9ZTbExiR0AIG4AFbIDUGW3K8_fF/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1wktKgUoB_Gj-1Mo5T_57wC4ovk87I3xB/view"
+    }
+   ]
   },
   "BENGK106": {
-   "circle": "https://vtucircle.com/communicative-english-bengk106-206/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1UhjiuAkXr_T1Yji-BInFdC7vrBzftR5R/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1KWlsRKNg0mermeOISRVT2d8IbaKc2GOW/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1H-2MngMJCd0aGuznDZmV0-T6bHpiRbD3/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bengk106-206-module-1-pdf",
+    "https://vtucircle.com/bengk106-206-module-2-pdf",
+    "https://vtucircle.com/bengk106-206-module-3-pdf",
+    "https://vtucircle.com/bengk106-206-module-4-pdf",
+    "https://vtucircle.com/bengk106-206-module-5-pdf"
+   ]
   },
   "BENGK206": {
-   "circle": "https://vtucircle.com/communicative-english-bengk106-206/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1UhjiuAkXr_T1Yji-BInFdC7vrBzftR5R/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1KWlsRKNg0mermeOISRVT2d8IbaKc2GOW/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1H-2MngMJCd0aGuznDZmV0-T6bHpiRbD3/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bengk106-206-module-1-pdf",
+    "https://vtucircle.com/bengk106-206-module-2-pdf",
+    "https://vtucircle.com/bengk106-206-module-3-pdf",
+    "https://vtucircle.com/bengk106-206-module-4-pdf",
+    "https://vtucircle.com/bengk106-206-module-5-pdf"
+   ]
   },
   "BESCK104B": {
-   "paper": "https://vtu.ac.in/pdf/QP/BESCK104B.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BESCK104B.pdf"
   },
   "BESCK104C": {
-   "paper": "https://vtu.ac.in/pdf/QP/BESCK104C.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BESCK104C.pdf",
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BBF-DdwiEVH8_VBwFssjUgjS20J7eykX/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1iK3Jteb3aiPYgdJQqPjDl2Y32KnBewso/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1VrPTuwD2Ieg6Yk_lgkLZIQXvUH2c6rUY/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/besck104c-204c-module-1-pdf/",
+    "https://vtucircle.com/besck104c-204c-module-2-written/",
+    "https://vtucircle.com/besck104c-204c-module-3-written/",
+    "https://vtucircle.com/besck104c-204c-module-4-pdf/",
+    "https://vtucircle.com/besck104c-204c-module-5-pdf/"
+   ]
+  },
+  "BESCK104D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1ucU5cXWvFI6rkIg9nu8ktjz-6tNzTF5Z/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1m7GXcUDAF6ocpwRo45B7hAv7UtI-DPbE/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1FKtlqT7PjA4u9xgEtzdjAuVr7VPvuYwp/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/besck104d-204d-module-1-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-2-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-3-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-4-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-5-pdf/"
+   ]
+  },
+  "BESCK104E": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/15C8GzFtx5hy7OEmvPilqo_Mo1S4sYsAK/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1e-kykLfE0rnpUQ0PUwbQlKnuqQ-jcCcX/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1NW1WEZOZKaH3c5cG3Mx-XJQnai4yXN5q/view"
+    }
+   ]
+  },
+  "BESCK204B": {
+   "model": "https://vtu.ac.in/pdf/QP/BESCK104B.pdf"
+  },
+  "BESCK204C": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BBF-DdwiEVH8_VBwFssjUgjS20J7eykX/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1iK3Jteb3aiPYgdJQqPjDl2Y32KnBewso/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1VrPTuwD2Ieg6Yk_lgkLZIQXvUH2c6rUY/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/besck104c-204c-module-1-pdf/",
+    "https://vtucircle.com/besck104c-204c-module-2-written/",
+    "https://vtucircle.com/besck104c-204c-module-3-written/",
+    "https://vtucircle.com/besck104c-204c-module-4-pdf/",
+    "https://vtucircle.com/besck104c-204c-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BESCK104C.pdf"
+  },
+  "BESCK204D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1wuxbqua9xXC3kdea_ZnZi1_C0JE0678v/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1DC0rcMTf1AfDFdN5WrxWMPw760K8kbxQ/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1W6a5dh2yeZ1mfQFS-2iZ5OkP6SpFGh7x/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/besck104d-204d-module-1-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-2-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-3-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-4-pdf/",
+    "https://vtucircle.com/besck104d-204d-module-5-pdf/"
+   ]
+  },
+  "BESCK204E": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1YK-c-Y3G1cz0CRcMCBHBqL3VW24NAcdb/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1An2CehQrH7KNF5WTS-INhxwH-ImrbcFU/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1_xen0FfwF88TNXdJKnGacXXWvfpF1Sxk/view"
+    }
+   ]
   },
   "BESK508": {
-   "circle": "https://vtucircle.com/environmental-studies-besk508/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/163Mb6W0uAKqmWUPWL5MIqoH-yyK3_7Fg/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/besk508-module-1-mcq/",
+    "https://vtucircle.com/besk508-module-2-mcq/",
+    "https://vtucircle.com/besk508-module-3-mcq/",
+    "https://vtucircle.com/besk508-module-4-mcq/",
+    "https://vtucircle.com/besk508-module-5-mcq/"
+   ]
+  },
+  "BETCK105E": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1XMvnLnokY5dj5D3UWcxzoOTJwhkoe0KY/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1zrEDsJPbAZcuBNZGwLjN2qrKUyqBUsZS/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1uhEXB11d67Yp2APLN2Op5PyaMAISQ_jC/view"
+    }
+   ]
   },
   "BETCK105H": {
-   "paper": "https://vtu.ac.in/pdf/QP/BETCK105H.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BETCK105H.pdf",
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1cyLALOytl_-k1gaoOZPe-Xa8levQarhu/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1gxWrbha95zco7QhgeuE-VmSAjr4O6BQf/view"
+    },
+    {
+     "when": "Nov/Dec 2023",
+     "url": "https://drive.google.com/file/d/1hxYiWl6fFXDDl9IdNj1OVfcmHXwrET9j/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/betck105h-205h-module-1-written/",
+    "https://vtucircle.com/betck105h-205h-module-2-written/",
+    "https://vtucircle.com/betck105h-205h-module-3-written/",
+    "https://vtucircle.com/betck105h-205h-module-4-written/",
+    "https://vtucircle.com/betck105h-205h-module-5-pdf/"
+   ]
   },
   "BETCK105I": {
-   "paper": "https://vtu.ac.in/pdf/QP/BETCK105I.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BETCK105I.pdf",
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/11fbw9MXcIC3d_49axEXATDg45Y_JxIST/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1tpLbkt-RBV4PVcG5tE00_iWwaudk8Hik/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1dWboV7s0KoPYjwO6vRk6nztVccWCJkdr/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/betck105i-205i-module-1-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-2-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-3-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-4-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-5-pdf/"
+   ]
+  },
+  "BETCK205E": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1XMvnLnokY5dj5D3UWcxzoOTJwhkoe0KY/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1zrEDsJPbAZcuBNZGwLjN2qrKUyqBUsZS/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1uhEXB11d67Yp2APLN2Op5PyaMAISQ_jC/view"
+    }
+   ]
+  },
+  "BETCK205H": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1cyLALOytl_-k1gaoOZPe-Xa8levQarhu/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1gxWrbha95zco7QhgeuE-VmSAjr4O6BQf/view"
+    },
+    {
+     "when": "Nov/Dec 2023",
+     "url": "https://drive.google.com/file/d/1hxYiWl6fFXDDl9IdNj1OVfcmHXwrET9j/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/betck105h-205h-module-1-written/",
+    "https://vtucircle.com/betck105h-205h-module-2-written/",
+    "https://vtucircle.com/betck105h-205h-module-3-written/",
+    "https://vtucircle.com/betck105h-205h-module-4-written/",
+    "https://vtucircle.com/betck105h-205h-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BETCK105H.pdf"
+  },
+  "BETCK205I": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1Yb5COxAcU4xAOw7IuAGaz6snzQcDuFaJ/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/10wA0TAnfu5Ypa5-66s7kShLMA3qW_ByA/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1al8wDlk4tR3_AFpbO41fnnqU0Ry4trsg/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/betck105i-205i-module-1-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-2-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-3-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-4-pdf/",
+    "https://vtucircle.com/betck105i-205i-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BETCK105I.pdf"
+  },
+  "BIC401": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1dR0iTTy_aHSSfW_GE4rbgGHZs8m1xyDm/view"
+    }
+   ]
   },
   "BICOK107": {
-   "circle": "https://vtucircle.com/indian-constitution-bicok107-207/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/131hD-9Fpmek1S5myXbw-nc5yLoV43Yn7/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1bZlhMnADz8iG8gEGyTfuh1ACcj7d5h0v/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1jnj7PaGM8yaPt9inTEgozc4q62ZoOkD9/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bicok107-207-module-1-mcq",
+    "https://vtucircle.com/bicok107-207-module-2-mcq",
+    "https://vtucircle.com/bicok107-207-module-3-mcq",
+    "https://vtucircle.com/bicok107-207-module-4-mcq",
+    "https://vtucircle.com/bicok107-207-module-5-mcq"
+   ]
   },
   "BICOK207": {
-   "circle": "https://vtucircle.com/indian-constitution-bicok107-207/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/131hD-9Fpmek1S5myXbw-nc5yLoV43Yn7/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1bZlhMnADz8iG8gEGyTfuh1ACcj7d5h0v/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1jnj7PaGM8yaPt9inTEgozc4q62ZoOkD9/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bicok107-207-module-1-mcq",
+    "https://vtucircle.com/bicok107-207-module-2-mcq",
+    "https://vtucircle.com/bicok107-207-module-3-mcq",
+    "https://vtucircle.com/bicok107-207-module-4-mcq",
+    "https://vtucircle.com/bicok107-207-module-5-mcq"
+   ]
+  },
+  "BIDTK158": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1KENPWauMij720O1Q0S2tVOtsCon39DJJ/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/15V28YvyrVTZGMuG3MtjFzOvyktkunACb/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1BPnZxJrwQRSb1Rg3zIP6rXEuCAmwgk_H/view"
+    }
+   ]
+  },
+  "BIDTK258": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1KENPWauMij720O1Q0S2tVOtsCon39DJJ/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/15V28YvyrVTZGMuG3MtjFzOvyktkunACb/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1BPnZxJrwQRSb1Rg3zIP6rXEuCAmwgk_H/view"
+    }
+   ]
   },
   "BIS402": {
-   "circle": "https://vtucircle.com/advanced-java-bis402/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1dPGgyqcqwzJMx8nNXrGK_F6Wxejwxrd7/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1EyPQNgDrgs6i5IstcAMoaIhTwYLpqNGK/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1PykMCzHEqikz8GD_zQmobHzGlJxJQBxY/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bis402-module-1-pdf/",
+    "https://vtucircle.com/bis402-module-2-pdf/",
+    "https://vtucircle.com/bis402-module-3-written/",
+    "https://vtucircle.com/bis402-module-4-textbook/",
+    "https://vtucircle.com/bis402-module-5-textbook/"
+   ]
   },
   "BIS601": {
-   "circle": "https://vtucircle.com/full-stack-development-bis601/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1_YsqQryominr9zEHlvwZnBv0Re0CJUGM/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1AkC_qaWfGwOG6bwTixOLKz5dh3mNj6JD/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ziItiliV4wTGDSCnU3TE3iZgh4C9bf5B/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bis601-module-1-pdf",
+    "https://vtucircle.com/bis601-module-2-pdf",
+    "https://vtucircle.com/bis601-module-3-pdf",
+    "https://vtucircle.com/bis601-module-4-pdf",
+    "https://vtucircle.com/bis601-module-5-pdf"
+   ]
   },
   "BIS613B": {
-   "circle": "https://vtucircle.com/internet-of-things-bis613b/"
+   "notes": [
+    "https://vtucircle.com/bis613b-module-1-textbook",
+    "https://vtucircle.com/bis613b-module-2-textbook/",
+    "https://vtucircle.com/bis613b-module-3-textbook/",
+    "https://vtucircle.com/bis613b-module-4-textbook/",
+    "https://vtucircle.com/bis613b-module-5-textbook/"
+   ]
   },
   "BIS613D": {
-   "circle": "https://vtucircle.com/cloud-computing-and-security-bis613d/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1oKxETtYJDbYopASsCiMo4XKjn5jKxsWa/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1CyzNHOCi7tcN4LI0f-xlS2x5ryyIFiyh/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1aQKdJTs38m21bsrIrJ0D9cAEGrhfQdxK/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bis613d-module-1-pdf/",
+    "https://vtucircle.com/bis613d-module-2-pdf/",
+    "https://vtucircle.com/bis613d-module-3-pdf/",
+    "https://vtucircle.com/bis613d-module-4-pdf/",
+    "https://vtucircle.com/bis613d-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BIS613D.pdf"
   },
   "BIS701": {
-   "circle": "https://vtucircle.com/big-data-analytics-bis701/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1BYc6AO8yzpQwwdGuYsGq3N75CCnBM1r0/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bis701-module-1-pdf/",
+    "https://vtucircle.com/bis701-module-2-pdf/",
+    "https://vtucircle.com/bis701-module-3-pdf/",
+    "https://vtucircle.com/bis701-module-4-pdf/",
+    "https://vtucircle.com/bis701-module-5-pdf/"
+   ]
   },
   "BIS703": {
-   "circle": "https://vtucircle.com/information-and-network-security-bis703/"
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1pfT2AV-m-loYZzTCkME2aCuBM4Q2AmXQ/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vY98w14aXzjgRKGo-NgyQa6cAM3QHQHu/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bis703-module-1-pdf/",
+    "https://vtucircle.com/bis703-module-2-pdf/",
+    "https://vtucircle.com/bis703-module-3-pdf/",
+    "https://vtucircle.com/bis703-module-4-pdf/",
+    "https://vtucircle.com/bis703-module-5-pdf/"
+   ]
   },
   "BIS714B": {
-   "circle": "https://vtucircle.com/software-quality-assurance-bis714b/"
+   "notes": [
+    "https://vtucircle.com/bis714b-module-1-textbook/",
+    "https://vtucircle.com/bis714b-module-2-textbook/",
+    "https://vtucircle.com/bis714b-module-3-textbook/",
+    "https://vtucircle.com/bis714b-module-4-textbook/",
+    "https://vtucircle.com/bis714b-module-5-textbook/"
+   ]
   },
   "BIS714C": {
-   "circle": "https://vtucircle.com/embedded-systems-bis714c/"
+   "notes": [
+    "https://vtucircle.com/bis714c-module-1-textbook/",
+    "https://vtucircle.com/bis714c-module-2-textbook/",
+    "https://vtucircle.com/bis714c-module-3-textbook/",
+    "https://vtucircle.com/bis714c-module-4-textbook/",
+    "https://vtucircle.com/bis714c-module-5-textbook/"
+   ]
   },
   "BISL657A": {
-   "circle": "https://vtucircle.com/tosca-automated-software-testing-bisl657a/"
+   "lab": "https://vtucircle.com/tosca-automated-software-testing-bisl657a/"
+  },
+  "BKBKK107": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1oK9AIieLESAyHpbZIFq1EKkn3PzZel_S/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1KXpNmRCZiLKyhWsodDXn8SJmrQ6G7kSa/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1V2YdkHUOUvI-91K292m1YVmdG9C8Zteg/view"
+    }
+   ]
+  },
+  "BKBKK207": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1oK9AIieLESAyHpbZIFq1EKkn3PzZel_S/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1KXpNmRCZiLKyhWsodDXn8SJmrQ6G7kSa/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1V2YdkHUOUvI-91K292m1YVmdG9C8Zteg/view"
+    }
+   ]
+  },
+  "BKSKK107": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1HSCRPELaCfcOGxpY0QigS4IeFDcp0Nly/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1j4YTh9EhwjfO0-30cBHBpV_4QrAqxsen/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1LMmYlPWxTuYFtV1_qDnJx4AW3tAG3k5v/view"
+    }
+   ]
+  },
+  "BKSKK207": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1HSCRPELaCfcOGxpY0QigS4IeFDcp0Nly/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1j4YTh9EhwjfO0-30cBHBpV_4QrAqxsen/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1LMmYlPWxTuYFtV1_qDnJx4AW3tAG3k5v/view"
+    }
+   ]
+  },
+  "BMATE101": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1cvai-abdXI96k6X334wfdu_u9QMCqK93/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1k75AJS0ZAjowNh2c8YRtvQazPsoQ60wz/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1Y1VHew4cXYuBbE-sXkusnhVo0xYvngy-/view"
+    }
+   ]
+  },
+  "BMATE201": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1tmdTQP63F4PtasvAL1i__8tt0zW4Gp4p/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BoEYPFtz8T0G7U75DD3Kx0gG4yFv7NEn/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/12jpq_8XpPLUFkXPCxnXZ3ZYPl0LuFPAb/view"
+    }
+   ]
+  },
+  "BMATM101": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/16Gnocc8mVkxXgjflPR01YmT46MLfCBGj/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1grPTonq_JaB2w-cKY5Zm3yYKppO1lWeT/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1eEH-4QPzcDCNVB7gDE-apgEZGycxDrJO/view"
+    }
+   ]
+  },
+  "BMATM201": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1xXfdVYAPBe9hxeiXIxPkot5DyP3bGZo0/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1gSCqsZ8h0jvFiJuTdlQR7lGwVjpXyrkf/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1fB2UTsgp-lHSq5U6Wxl1aK97dgMp6Syl/view"
+    }
+   ]
   },
   "BMATS101": {
-   "paper": "https://vtu.ac.in/pdf/QP/BMATS101.pdf",
-   "circle": "https://vtucircle.com/mathematics-i-for-cse-stream-bmats101/",
+   "model": "https://vtu.ac.in/pdf/QP/BMATS101.pdf",
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1yWsLmU9VYhpcu16mEsRrzwZn7hpUKn4s/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1xkmCOUPoXuhcbFmN4EsXaGKgPuC8Ax0e/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1AHS4E-HEpW7tp26kGQxqg2GtvBmfTzyX/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bmats101-module-1-written/",
+    "https://vtucircle.com/bmats101-module-2-written/",
+    "https://vtucircle.com/bmats101-module-3-written/",
+    "https://vtucircle.com/bmats101-module-4-written/",
+    "https://vtucircle.com/bmats101-module-5-written/"
+   ],
    "modules": [
     "polar curves, pedal equations and radius of curvature",
     "Maclaurin series, limits and extreme values",
@@ -307,8 +4010,28 @@
    ]
   },
   "BMATS201": {
-   "paper": "https://vtu.ac.in/pdf/QP/BMATS201.pdf",
-   "circle": "https://vtucircle.com/mathematics-ii-for-cse-stream-bmats201/",
+   "model": "https://vtu.ac.in/pdf/QP/BMATS201.pdf",
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1mH61lzah8MzvtZzYcAwNl0MXWVzJ1wv0/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1ueXcW3WnlMHJn39oiI6AjfsKXW5jdmEH/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1BgLKvRc4XeesCcvfF5uNThAnfKAzeQQe/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bmats201-module-1-written",
+    "https://vtucircle.com/bmats201-module-2-written",
+    "https://vtucircle.com/bmats201-module-3-written",
+    "https://vtucircle.com/bmats201-module-4-written",
+    "https://vtucircle.com/bmats201-module-5-written"
+   ],
    "modules": [
     "double and triple integrals, change of order, polar form",
     "gradient, divergence, curl and directional derivatives",
@@ -317,24 +4040,730 @@
     "Taylor, modified Euler and Runge-Kutta methods"
    ]
   },
+  "BME301": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Q3vC4RTypvXg2B7ga8diukrl8FLX8cPo/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1Xl_mjlEwO3ZmbuMYizB7zDLQOOZkH0Xx/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1IsznTWrjlyh53e7SRBFrb3plE6jAQQVn/view"
+    }
+   ]
+  },
+  "BME302": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1fH25moPJFC86YUR_qKOYWd6rA0W3OfJo/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1n6nKrGzxT9wGlQJSuf4PfPNGnRtRgubC/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1JgdHkq9PDjf5pbEMttwaP0J_g_dtQP7g/view"
+    }
+   ]
+  },
+  "BME303": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1rYZk4xBBCKo1j_7Ry_CZM_5jPOQg61bM/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/12UCcMKwBBFxByw5sYxIXuzvKMe8qmSTw/view"
+    },
+    {
+     "when": "Jan/Feb 2025",
+     "url": "https://drive.google.com/file/d/1fq9ECMg2_pzVHB1N8RAdX8GkWeMBm7AV/view"
+    }
+   ]
+  },
+  "BME304": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1sUEP9w1LrznniTbQfS5lmqg7nnaFlmNX/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1-Kzp1P4NvcT7V3FUGE_J-TCQ5f3tjO_l/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1GsgQaGHPMpjqUNkiunEHCvS1I5z5JuZp/view"
+    }
+   ]
+  },
+  "BME306A": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1VNg7fCPKSQtr_LRmWw1HxfqOsvic-nOj/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1wzFQCxb6YnzGwiwprR3ZA0kLSOylmtgp/view"
+    }
+   ]
+  },
+  "BME306B": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1e8xuVxTciJxyKPZlhzfedJr_-JnNo_wQ/view"
+    }
+   ]
+  },
+  "BME306D": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1yWqZc_65EIDeU-v1D8AXM1YCTX3XlfBn/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1Sa1GobIp_BjE-ipopU-r-_8q0VGo1xuE/view"
+    }
+   ]
+  },
+  "BME401": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cSMjw3B6BeaD0llKOPiHIlNBrJbWjoeV/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1CGmDSilXtMIBXW44hijPA8JtPcNfzWgI/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1M3ls1anu6NBuvHWtAdmqOq6kVRQwGkWX/view"
+    }
+   ]
+  },
+  "BME402": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1MkV21oNtsBPqWnNStRmX1-dMPxJPMkSj/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1uC2PrxxNogqRd_bs_aAwlyQZijbk0EmR/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/15tcEjWKy0SomqONwtrBgxrmpefKjseMs/view"
+    }
+   ]
+  },
+  "BME403": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1xruD0dcBSuhEGy3Z1l7-nWEKuvgQ0aaS/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1-e3jYDipTjTTAD_u2dWdgw_4a8xUo8gT/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1ocf-kw9ad-OOlDaRuKtc8E5svcjdlrfI/view"
+    }
+   ]
+  },
+  "BME405A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1KvBo2bYeFQb2rS7QTq7cTh4mozJIXgrb/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1O_RPjJFS1vKbza0JFvf4w5Exai2FxYok/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/18_jKk2UTBZdic2IhWrVt1y8vbaPmA5cF/view"
+    }
+   ]
+  },
+  "BME405D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Dyy7IzTGa3CiesaTEo4M-c1pTqwuj3cz/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1EkfauW2Zs6KXMcNuQm5i6C1rpm7AP6SH/view"
+    }
+   ]
+  },
+  "BME456B": {
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1WchSDEmSA4ur8k1n4J_Tx2nRzE13HW9M/view"
+    }
+   ]
+  },
+  "BME501": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vagQoZC7FJcXFpMJHHJ__AeM4JFQpzYh/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17e_hz4Kr46UYfAlWg-lFpNLsC3SN1SBX/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1JWe8CxwCFiMnZSYvZQP-MdL87EEudxMZ/view"
+    }
+   ]
+  },
+  "BME502": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1THpiQB7hi1MLvTKfyv3Pg0h_3XmHFXpr/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/14ZtsNXL13kF2MnGNIoPvaZ--TCZzBCLC/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1W3dvnxbrXLwojMwcTQGYdXJmrbXTrvPK/view"
+    }
+   ]
+  },
+  "BME503": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1zo7t6lpb6ZwOUum7Tej2Ubm7SAGdpBNI/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1n3y89sCO5X9UGp1ycEaO5H74MnJ2Yi2v/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1x4zn_jUsPEmBNgPRgl9N6OXgKYsriMX5/view"
+    }
+   ]
+  },
+  "BME515A": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1hYHG-gnQeV9Nkc5U58KagJkINkfkqInk/view"
+    }
+   ]
+  },
+  "BME515C": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1jYD5b_T3nk5GCP-hwNhBRMsE8-jnX7Bi/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1ObpqKAC1I4XsqvDtbbfeCKyYqryI0QYi/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1y0D4U0O5TIVbwy2vIhqhH4hMswIDUH9a/view"
+    }
+   ]
+  },
+  "BME515D": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1-1j6p-yYyFSn4yusKsbf4HedvsRcZglS/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1wvfszXNp9-V1NbWWlKtGKyXaqM5T7Fuc/view"
+    }
+   ]
+  },
+  "BME601": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1rkS40zC8EMfX1WUlYIcgoj9Phx_-4A41/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1uq-d1funhD66P1OWw0ToZ24SbQJ1EmpN/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1UxBgu3z3QAvyDwcqprT8J1pMtrhLa5IK/view"
+    }
+   ]
+  },
+  "BME602": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1vnSyobduVF111xC5XTC6Uij9altBssAv/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1SLKO5VAKdTRv0r8yNmD1S3sBVkEeiS6X/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1pLMlxIlePweTI7JmD7F8NCPYf8Ye3EKO/view"
+    }
+   ]
+  },
+  "BME613A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1Cx3czqF1We4T4vWVM1AnISKkIOUczKc-/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/13d7lcxqD5fYDORBW5AzdMN_VEaDXyXkl/view"
+    }
+   ]
+  },
+  "BME613D": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1X5eN-UVTlDyFIEmSLWO53_4m-CxfhTqn/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1a2JX097SRieRulcbq_V0p7xVN6kd64r_/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/15pmcoS04zFNG81SkZnBhE2Ow5Ye7rbiH/view"
+    }
+   ]
+  },
+  "BME701": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1cl-UGR7Cv3sUUCAmhXrJITB-XVRcyc9E/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1L9iP8Ea10EGRw713L3LT5bVz4ATft3xb/view"
+    }
+   ]
+  },
+  "BME702": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1zXABwnr_h9maTpLzEs7w0M8and0iGrAm/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1eLHZak53lCmDvo3gdzqDAB52aqz5AKpg/view"
+    }
+   ]
+  },
+  "BME703": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1uwFIXMhngoUZ4A_zRjB-1Auc4IPPhax2/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/16nhl3YCvbTuXhjjYdqsnebxnAWAlxxgO/view"
+    }
+   ]
+  },
+  "BME714A": {
+   "past": [
+    {
+     "when": "June/July 2026",
+     "url": "https://drive.google.com/file/d/1XrgRZSTMUL4aiMrKqBo219rOikDaXLz6/view"
+    },
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1NRxiPC5hySBsSUs8rifR3vpRjJe5VM61/view"
+    }
+   ]
+  },
+  "BMR301": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1k4w0p1QY_0h4HgfrlZdUHe6Mq73eN0XS/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1eWl8anwgtptug11wxmaPhbgo1qB5uh1e/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1Dlg8pMHOmAt7zKwtaC2HqxP62p_KOzgx/view"
+    }
+   ]
+  },
+  "BMR302": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/125uYqdIbMITQYol_xCPAk-o0I-yGi5xu/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1XSd-GpAVVFAoWWXx5Fg7ofgTvPP3-Wbe/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1fc7NrSDO6crAugiRqn7guFaejMdeAMRH/view"
+    }
+   ]
+  },
+  "BMR303": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1wn5dMYvKAaS0rthSfEdFRfi7C3cDQGg1/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1_1g-fxb-o8b9wW0wAMREoa9MmF1OXttc/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1LA_WCTAGBJKBmmLR1ksWIS0l5UDJFh8Z/view"
+    }
+   ]
+  },
+  "BMR304": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1mKxl-T20Pgr0y0yr0FRx1hgI9CGSTHJL/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1fENgfmA_nGxlu9dwrnyh5AxLO8rIZKg0/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1jD4iMTMUPTYvXa0jjntWcaZ22sAXhgtx/view"
+    }
+   ]
+  },
+  "BMR306A": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1ofJHBmNI2qKQ6dEwxwJb_-dAXFca9sz6/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1jgTyhSQuX8Flsa3DKVop_ls7xBk6Ie53/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1Mn2MX6TiWC0trDPU9JWUr38zTXCkVoDf/view"
+    }
+   ]
+  },
+  "BMR358C": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1Vb0kxY2C2SfoGCbZObpzdG2PIAQ6r3qe/view"
+    }
+   ]
+  },
+  "BMR401": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1eAnKNTxHNp9GVGvoab06pVxVQIfvCIsg/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1ZmzGhbJ2f-BOqXq9iqb44HhzneCmPE8R/view"
+    }
+   ]
+  },
+  "BMR402": {
+   "past": [
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/10ZcKeAxchtggcWcCFGBkVysS6HVqXTDs/view"
+    }
+   ]
+  },
+  "BMR403": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1kF3ThGP3SAlGc2x6vVG-LtK3WpHUiivr/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/17QIXNmA0-6AO1JJ2Ww6lQArIjRyWLGSp/view"
+    }
+   ]
+  },
+  "BMR405D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1DiB8DJIkAK8Y-4PXVkhjrKe0UECW70FG/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1yMKKl-d8r7OoYOAfBCgYeg9xq4-mcpE0/view"
+    }
+   ]
+  },
+  "BMR502": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1SJEBYGoJx-jpLW86-xa1bSGevUDzrncf/view"
+    }
+   ]
+  },
+  "BMR503": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1n3y89sCO5X9UGp1ycEaO5H74MnJ2Yi2v/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1x4zn_jUsPEmBNgPRgl9N6OXgKYsriMX5/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1sWwYBrCXs5DM5O4wyIlAUXNMniX2zijS/view"
+    }
+   ]
+  },
+  "BMR515D": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1O6Ij3NhN_wap9GuH4uGgQj2yc3HDqnGv/view"
+    }
+   ]
+  },
+  "BMT501": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vagQoZC7FJcXFpMJHHJ__AeM4JFQpzYh/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17e_hz4Kr46UYfAlWg-lFpNLsC3SN1SBX/view"
+    }
+   ]
+  },
   "BPEK359": {
-   "paper": "https://vtu.ac.in/pdf/QP/BPEK359.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BPEK359.pdf"
+  },
+  "BPHYE102": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/14FEJLBYUAgVjOBWksqSLGL0v9oGx1e9n/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1fs3mfSTZXVw7Cfppecm_SgD1SbmMCi1j/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1muyS5je5HRLRCnw5DJCYV5Efoniv_aas/view"
+    }
+   ]
+  },
+  "BPHYE202": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/14FEJLBYUAgVjOBWksqSLGL0v9oGx1e9n/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1fs3mfSTZXVw7Cfppecm_SgD1SbmMCi1j/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1muyS5je5HRLRCnw5DJCYV5Efoniv_aas/view"
+    }
+   ]
   },
   "BPHYS102": {
-   "circle": "https://vtucircle.com/physics-for-cse-stream-bphys102-202/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1L21P2JTYiXRrPm7tvTiA4ozCIKnJTn4V/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1T1mpVH_kXDSm7UQSfO89ndKJqq6jCejn/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1pbyqIM_pEnl_09fa0sa9xXpvEkbeLhx6/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bphys102-202-module-1-pdf",
+    "https://vtucircle.com/bphys102-202-module-2-pdf",
+    "https://vtucircle.com/bphys102-202-module-3-pdf",
+    "https://vtucircle.com/bphys102-202-module-4-pdf",
+    "https://vtucircle.com/bphys102-202-module-5-pdf"
+   ]
   },
   "BPHYS202": {
-   "circle": "https://vtucircle.com/physics-for-cse-stream-bphys102-202/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1L21P2JTYiXRrPm7tvTiA4ozCIKnJTn4V/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1T1mpVH_kXDSm7UQSfO89ndKJqq6jCejn/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1pbyqIM_pEnl_09fa0sa9xXpvEkbeLhx6/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bphys102-202-module-1-pdf",
+    "https://vtucircle.com/bphys102-202-module-2-pdf",
+    "https://vtucircle.com/bphys102-202-module-3-pdf",
+    "https://vtucircle.com/bphys102-202-module-4-pdf",
+    "https://vtucircle.com/bphys102-202-module-5-pdf"
+   ]
   },
   "BPLCK105A": {
-   "paper": "https://vtu.ac.in/pdf/QP/BPLCK105A.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BPLCK105A.pdf"
   },
   "BPLCK105B": {
-   "paper": "https://vtu.ac.in/pdf/QP/BPLCK105B.pdf"
+   "model": "https://vtu.ac.in/pdf/QP/BPLCK105B.pdf",
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1jvJRGkYOphwebQ3yWh8vDHlLeWvNVSid/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/19t_OZosCv_w-b98h3kzxkiPBo5Lip-HV/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/12zaC5n0F1q3q6o4Xw0OGPQpliC2M4lrb/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bplck105b-205b-module-1-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-2-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-3-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-4-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-5-pdf/"
+   ]
+  },
+  "BPLCK105C": {
+   "notes": [
+    "https://vtucircle.com/bplck105c-bplck205c-module-1-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-2-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-3-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-4-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-5-textbook/"
+   ]
+  },
+  "BPLCK205A": {
+   "model": "https://vtu.ac.in/pdf/QP/BPLCK105A.pdf"
+  },
+  "BPLCK205B": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1InMTFjW3TkSd5IeLIlgtRKVL7x32JFus/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/13w9TmnzAa4PlWIZpP8jbVFdLSJcvbvzr/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1eqiikzSOFoExw-cMhoCTQXZXg2MjgFDY/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bplck105b-205b-module-1-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-2-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-3-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-4-pdf/",
+    "https://vtucircle.com/bplck105b-205b-module-5-pdf/"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BPLCK105B.pdf"
+  },
+  "BPLCK205C": {
+   "notes": [
+    "https://vtucircle.com/bplck105c-bplck205c-module-1-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-2-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-3-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-4-textbook/",
+    "https://vtucircle.com/bplck105c-bplck205c-module-5-textbook/"
+   ]
   },
   "BPOPS103": {
-   "paper": "https://vtu.ac.in/pdf/QP/BPOPS103.pdf",
-   "circle": "https://vtucircle.com/principles-of-programming-using-c-bpops103-203/",
+   "model": "https://vtu.ac.in/pdf/QP/BPOPS103.pdf",
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1DLEMbY544LAFzX1DhLFsV-c97ZqaQBHA/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1l1hurcMX1sNDZ2neKBfDI6ISHojXhP6P/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1_tiBLBp0krahIE0PZCKVfY9COmedV-7b/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bpops103-203-module-1-pdf",
+    "https://vtucircle.com/bpops103-203-module-2-pdf",
+    "https://vtucircle.com/bpops103-203-module-3-pdf",
+    "https://vtucircle.com/bpops103-203-module-4-pdf",
+    "https://vtucircle.com/bpops103-203-module-5-pdf"
+   ],
    "modules": [
     "variables, operators and flowcharts",
     "if, switch and quadratic roots",
@@ -344,18 +4773,157 @@
    ]
   },
   "BPOPS203": {
-   "circle": "https://vtucircle.com/principles-of-programming-using-c-bpops103-203/"
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1DLEMbY544LAFzX1DhLFsV-c97ZqaQBHA/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1l1hurcMX1sNDZ2neKBfDI6ISHojXhP6P/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1_tiBLBp0krahIE0PZCKVfY9COmedV-7b/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/bpops103-203-module-1-pdf",
+    "https://vtucircle.com/bpops103-203-module-2-pdf",
+    "https://vtucircle.com/bpops103-203-module-3-pdf",
+    "https://vtucircle.com/bpops103-203-module-4-pdf",
+    "https://vtucircle.com/bpops103-203-module-5-pdf"
+   ],
+   "model": "https://vtu.ac.in/pdf/QP/BPOPS103.pdf"
+  },
+  "BPWSK106": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BrKHFrqxxy6UHVbIcbvXxhGexOspIsx_/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1RkEjsO9eIWHlgUceA3xpgSKFb7GCd0c8/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1YG9Wo9eBvuqZ-3IXGbI0pSBY-PMsgC-E/view"
+    }
+   ]
+  },
+  "BPWSK206": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1BrKHFrqxxy6UHVbIcbvXxhGexOspIsx_/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1RkEjsO9eIWHlgUceA3xpgSKFb7GCd0c8/view"
+    },
+    {
+     "when": "June/July 2024 (supplementary)",
+     "url": "https://drive.google.com/file/d/1YG9Wo9eBvuqZ-3IXGbI0pSBY-PMsgC-E/view"
+    }
+   ]
   },
   "BRMK557": {
-   "paper": "https://vtu.ac.in/pdf/QP/BRMK557.pdf",
-   "circle": "https://vtucircle.com/research-methodology-and-ipr-brmk557/"
+   "model": "https://vtu.ac.in/pdf/QP/BRMK557.pdf",
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1sD6EpGZrZQcEKACIM9ZSX7fW9_PnUzw2/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1GIAiqsa9dowzq67L4rfJXfC5a7uWuy-l/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/brmk557-module-1-pdf/",
+    "https://vtucircle.com/brmk557-module-2-pdf/",
+    "https://vtucircle.com/brmk557-module-3-pdf/",
+    "https://vtucircle.com/brmk557-module-4-pdf/",
+    "https://vtucircle.com/brmk557-module-5-pdf/"
+   ]
+  },
+  "BSA501": {
+   "past": [
+    {
+     "when": "Dec 2025/Jan 2026",
+     "url": "https://drive.google.com/file/d/1vagQoZC7FJcXFpMJHHJ__AeM4JFQpzYh/view"
+    },
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/17e_hz4Kr46UYfAlWg-lFpNLsC3SN1SBX/view"
+    }
+   ]
   },
   "BSCK307": {
-   "circle": "https://vtucircle.com/social-connect-and-responsibility-bsck307/"
+   "notes": [
+    "https://vtucircle.com/bsck307-module-1-report/",
+    "https://vtucircle.com/bsck307-module-2-report/",
+    "https://vtucircle.com/bsck307-module-3-report/",
+    "https://vtucircle.com/bsck307-module-4-report/",
+    "https://vtucircle.com/bsck307-module-5-report/"
+   ]
+  },
+  "BSFHK158": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1xu95f9epLO332EDZtIiFpOwcXVMzsiWo/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1Lt2pmnSQNUsxWRdDSRt47ejUJ1OQhsju/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1j4TDoLexu4q5lI1G2-L0ZN1-r6HkInXa/view"
+    }
+   ]
+  },
+  "BSFHK258": {
+   "past": [
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1xu95f9epLO332EDZtIiFpOwcXVMzsiWo/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1Lt2pmnSQNUsxWRdDSRt47ejUJ1OQhsju/view"
+    },
+    {
+     "when": "Dec 2023/Jan 2024",
+     "url": "https://drive.google.com/file/d/1j4TDoLexu4q5lI1G2-L0ZN1-r6HkInXa/view"
+    }
+   ]
   },
   "BUHK408": {
-   "paper": "https://vtu.ac.in/pdf/QP/BUHK408.pdf",
-   "circle": "https://vtucircle.com/universal-human-values-buhk408/"
+   "model": "https://vtu.ac.in/pdf/QP/BUHK408.pdf",
+   "past": [
+    {
+     "when": "June/July 2025",
+     "url": "https://drive.google.com/file/d/1PUa-EWUT5ROGRPaLFDLQ7KVawUQEolqO/view"
+    },
+    {
+     "when": "Dec 2024/Jan 2025",
+     "url": "https://drive.google.com/file/d/1pgv6gYTTM9mFU5QUOydPyUYfd7s3TpX2/view"
+    },
+    {
+     "when": "June/July 2024",
+     "url": "https://drive.google.com/file/d/1coLNhzYDVbdaKeI5T0c3qQPwfP5Xhufu/view"
+    }
+   ],
+   "notes": [
+    "https://vtucircle.com/buhk408-module-1-pdf/",
+    "https://vtucircle.com/buhk408-module-2-pdf/",
+    "https://vtucircle.com/buhk408-module-3-pdf/",
+    "https://vtucircle.com/buhk408-module-4-pdf/",
+    "https://vtucircle.com/buhk408-module-5-pdf/"
+   ]
   }
  }
 }
