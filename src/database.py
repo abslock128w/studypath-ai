@@ -41,7 +41,7 @@ from sqlalchemy.schema import CreateIndex, CreateTable
 
 logger = logging.getLogger("studypath.database")
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 PERFORMANCE_CLASSES = ["Low", "Average", "Good", "Excellent"]
 USER_ROLES = ("teacher", "admin", "mentor", "student")
 RAW_INPUT_FIELDS = [
@@ -333,6 +333,17 @@ assignment_status = Table(
     Column("assignment_id", Integer, ForeignKey("assignments.id", ondelete="CASCADE"), primary_key=True),
     Column("student_id", Integer, ForeignKey("students.id", ondelete="CASCADE"), primary_key=True),
     Column("done_at", DateTime, nullable=False),
+)
+
+# What only the student knows (their own answers, for their plan). One row each.
+student_checkins = Table(
+    "student_checkins", metadata,
+    Column("student_id", Integer, ForeignKey("students.id", ondelete="CASCADE"), primary_key=True),
+    Column("attendance", Float, nullable=False),
+    Column("study_hours", Float, nullable=False),
+    Column("assignment_score", Float, nullable=False),
+    Column("learning_style", String(16), nullable=False),
+    Column("updated_at", DateTime, nullable=False),
 )
 
 

@@ -1,17 +1,18 @@
 """The student's own API (/api/me...). A student only ever sees their own data:
 every query starts from the student row linked to the signed-in account."""
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 from sqlalchemy import select
 
 import database
 from backend import access
 from backend import classrooms as classroom_service
 from backend import journeys as service
+from backend import plans
 from backend.errors import ApiError
 from backend.extensions import db
 from backend.routes.common import catalogue, read_limit, signed_in_with_csrf, write_limit
-from backend.validation import read_json_object
+from backend.validation import read_json_object, validate_checkin
 
 bp = Blueprint("student", __name__, url_prefix="/api/me")
 bp.before_request(signed_in_with_csrf)
@@ -37,6 +38,40 @@ def my_journeys():
         # Weak areas without a journey get the built-in one first.
         service.ensure_auto_journeys(connection, student, classroom, catalogue())
         return jsonify({"journeys": service.student_journeys(connection, student)})
+
+
+@bp.get("/plan")
+@read_limit
+def my_plan():
+    user = access.require_student()
+    with database.write(db()) as connection:
+        student, classroom = access.student_of_user(connection, user)
+        # The plan points at journeys, so the built-in ones must exist first.
+        service.ensure_auto_journeys(connection, student, classroom, catalogue())
+        record = plans.collect(connection, student, classroom)
+    # The model runs after the database work, so no connection waits for it.
+    return jsonify(plans.answer(record, current_app.extensions["model_service"]))
+
+
+@bp.put("/checkin")
+@write_limit
+def save_checkin():
+    user = access.require_student()
+    values = validate_checkin(read_json_object())
+    with database.write(db()) as connection:
+        student, _classroom = access.student_of_user(connection, user)
+        plans.save_checkin(connection, student, values)
+    return jsonify({"checkin": values})
+
+
+@bp.delete("/checkin")
+@write_limit
+def delete_checkin():
+    user = access.require_student()
+    with database.write(db()) as connection:
+        student, _classroom = access.student_of_user(connection, user)
+        connection.execute(T.student_checkins.delete().where(T.student_checkins.c.student_id == student["id"]))
+    return jsonify({"ok": True})
 
 
 @bp.post("/steps/<int:step_id>/open")

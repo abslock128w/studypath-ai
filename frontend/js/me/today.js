@@ -41,6 +41,7 @@ export function renderToday(ctx) {
       const hasMarks = Array.isArray(profile.semesters) && profile.semesters.length > 0;
       const line = el('p', { class: 'td__statement' }, statement(profile.headline || (hasMarks ? '' : 'No marks yet.')));
       said.replaceChildren(el('p', { class: 'mono td__said-kicker', text: 'Where you are' }), line);
+      if (hasMarks) said.append(sectionLink('Open your personal plan', 'plan'));
       if (motionOK) staggerIn(said.children, { y: 18, delay: 0.3 });
       return build(profile, ctx);
     },

@@ -1,0 +1,1153 @@
+/* The personal path (/me#plan): a flight through the student's record, then the problem sets,
+   the rules and the sources. The scene itself is drawn by js/gl/path-scene.js. */
+
+/* The flight has its own canvas: the page backdrop rests while it is on screen. */
+body.in-flight .app-backdrop {
+  display: none;
+}
+
+/* The flight is as wide as the window, including the strip under a scrollbar. */
+.shell__main:has(.fly) {
+  overflow-x: clip;
+}
+
+/* ---------- The flight ---------- */
+
+.fly {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.fly:not(.is-flat) {
+  margin-top: calc(-1 * (var(--shell-h) + clamp(20px, 4vw, 56px)));
+}
+
+.fly__stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.fly__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fly__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--bg), transparent 16%, transparent 86%, var(--bg)),
+    linear-gradient(to right, rgba(7, 8, 10, 0.72), transparent 52%);
+  pointer-events: none;
+}
+
+.fly__tags {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s;
+}
+
+.is-idle .fly__tags,
+.is-generating .fly__tags {
+  opacity: 0;
+}
+
+.fly-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  max-width: 190px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
+  opacity: 0;
+  transition: opacity 0.35s;
+  will-change: transform;
+}
+
+.fly-tag.is-on {
+  opacity: 1;
+}
+
+.fly-tag b {
+  font-size: 1.02rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fly-tag span {
+  overflow: hidden;
+  max-width: 190px;
+  text-overflow: ellipsis;
+  color: #cfd3dc;
+}
+
+.fly-tag[data-tone="low"] b { color: var(--low); }
+.fly-tag[data-tone="average"] b { color: var(--average); }
+.fly-tag[data-tone="good"] b { color: var(--good); }
+.fly-tag[data-tone="excellent"] b { color: var(--excellent); }
+
+/* The number in the middle of a gate. */
+.fly-gate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* A pool of shade, so that nothing in the tunnel runs through the number. */
+.fly-gate::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -34% -46%;
+  background: radial-gradient(closest-side, rgba(7, 8, 10, 0.86) 30%, rgba(7, 8, 10, 0.5) 62%, transparent);
+}
+
+.fly-gate b {
+  font-size: 9.4rem;
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 0.84;
+  font-variant-numeric: tabular-nums;
+}
+
+.fly-gate span {
+  color: var(--muted);
+}
+
+.fly-gate b {
+  text-shadow: 0 0 46px rgba(7, 8, 10, 0.9);
+  transition: color 0.35s;
+}
+
+.fly-gate.is-done b {
+  color: var(--accent);
+}
+
+.fly-gate.is-done p {
+  opacity: 0;
+}
+
+.fly-gate p {
+  transition: opacity 0.25s;
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.fly-gate em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.fly-gate.is-plain svg {
+  width: 110px;
+  height: 110px;
+  color: var(--accent);
+}
+
+/* ---------- Chapters ---------- */
+
+.fly__chapters {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.ch {
+  display: flex;
+  align-items: center;
+  min-height: 140svh;
+  padding: 90px var(--pad);
+}
+
+.ch__in {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  width: min(100%, 35rem);
+  pointer-events: auto;
+}
+
+.ch h1,
+.ch h2 {
+  outline: none;
+}
+
+.ch h2 {
+  font-size: clamp(2.1rem, 1.1rem + 2.9vw, 4.3rem);
+  font-weight: 800;
+  font-stretch: 74%;
+  line-height: 0.96;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.ch h2 em {
+  display: block;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.ch__meta {
+  color: var(--app-hint);
+}
+
+.ch__meta b {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.ch__text {
+  max-width: 52ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+.ch__note {
+  padding: 12px 18px;
+  border: 1px solid rgba(200, 255, 77, 0.4);
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+/* The words arrive one after another, and leave together. */
+.fly:not(.is-flat) .ch:not(.ch--intro) .ch__in > * {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  filter: blur(8px);
+  transition: opacity 0.4s, transform 0.5s, filter 0.4s;
+}
+
+.fly:not(.is-flat) .ch:not(.ch--intro).is-active .ch__in > *,
+.fly:not(.is-flat) .ch:not(.ch--intro) .ch__in:focus-within > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.7s, transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s;
+}
+
+.fly .ch.is-active .ch__in > :nth-child(2) { transition-delay: 0.07s; }
+.fly .ch.is-active .ch__in > :nth-child(3) { transition-delay: 0.14s; }
+.fly .ch.is-active .ch__in > :nth-child(4) { transition-delay: 0.21s; }
+.fly .ch.is-active .ch__in > :nth-child(5) { transition-delay: 0.28s; }
+.fly .ch.is-active .ch__in > :nth-child(n + 6) { transition-delay: 0.35s; }
+
+/* The end of the tunnel: the lights write the number, the words stand under it. */
+.ch--finale {
+  align-items: end;
+  justify-content: center;
+  min-height: 100svh;
+  margin-top: 45svh;
+  padding-bottom: 17svh;
+  text-align: center;
+}
+
+.ch--finale .ch__in {
+  justify-items: center;
+  width: min(100%, 46rem);
+}
+
+/* A semester: one short caption, low on the left, so the towers have the screen. */
+.ch--semester {
+  align-items: end;
+  min-height: 92svh;
+  padding-bottom: 17svh;
+}
+
+.ch--semester .ch__in {
+  gap: 8px;
+  width: min(100%, 23rem);
+}
+
+.ch--semester h2 {
+  font-size: clamp(3.6rem, 2rem + 6vw, 8rem);
+  line-height: 0.84;
+}
+
+.ch--semester p:last-child {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---------- The opening ---------- */
+
+.ch--intro {
+  justify-content: center;
+  min-height: 100svh;
+  text-align: center;
+}
+
+.ch--intro .ch__in {
+  position: relative;
+  justify-items: center;
+  gap: 30px;
+  width: min(100%, 62rem);
+}
+
+/* Quiet ground behind the words, so the towers never fight them. */
+.fly:not(.is-flat) .ch--intro .ch__in::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6% -14%;
+  background: radial-gradient(closest-side, rgba(7, 8, 10, 0.74), rgba(7, 8, 10, 0.5) 60%, transparent);
+  pointer-events: none;
+}
+
+.is-generating .ch--intro .ch__in::before {
+  opacity: 0.4;
+}
+
+.fly-title h1 {
+  font-size: clamp(3.1rem, 1.2rem + 8.4vw, 10.5rem);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+}
+
+.fly-title h1 em {
+  display: block;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.fly-kicker {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.fly-idle,
+.fly-ready {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.fly-idle p {
+  max-width: 44ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.fly-start {
+  min-height: 62px;
+  padding-inline: 34px;
+  font-size: 1.12rem;
+  animation: fly-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes fly-breathe {
+  50% {
+    box-shadow: 0 0 0 12px rgba(200, 255, 77, 0.09), 0 0 70px rgba(200, 255, 77, 0.34);
+  }
+}
+
+.fly:not(.is-idle) .fly-idle,
+.is-idle .fly-ready,
+.is-generating .fly-ready,
+.is-idle .fly-show,
+.fly:not(.is-generating) .fly-show {
+  display: none;
+}
+
+.fly-title {
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.is-generating .fly-title {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.is-generating .fly-show {
+  position: absolute;
+  inset: 0;
+}
+
+.fly-said {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  opacity: 0;
+  text-shadow: 0 0 34px var(--bg), 0 0 10px var(--bg);
+}
+
+.fly-said .display {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 1.2rem + 4.6vw, 6rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.fly-said .mono {
+  color: var(--accent);
+}
+
+.fly-skip {
+  position: fixed;
+  right: var(--pad);
+  bottom: 34px;
+  min-height: 44px;
+}
+
+.fly-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px clamp(28px, 5vw, 84px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fly-facts li {
+  display: grid;
+  gap: 8px;
+}
+
+.fly-facts b {
+  font-size: clamp(2.2rem, 1.4rem + 2.4vw, 4rem);
+  line-height: 0.9;
+}
+
+.fly-facts span {
+  color: var(--muted);
+}
+
+.fly-ready__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+
+.fly-ready__row .text-link {
+  min-height: 44px;
+}
+
+.fly-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.fly-cue i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  animation: fly-cue 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes fly-cue {
+  0% { transform: scaleY(0); }
+  60%, 100% { transform: scaleY(1); }
+}
+
+/* ---------- What was found ---------- */
+
+.fly-list,
+.fly-queue {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fly-list li {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.fly-list b {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--low);
+}
+
+.fly-list .is-now b {
+  font-size: 1.4rem;
+  color: var(--good);
+}
+
+.fly-list small {
+  display: block;
+  margin-top: 4px;
+  color: var(--app-hint);
+}
+
+.fly-queue li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  padding: 16px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.fly-queue__at {
+  padding-top: 4px;
+  color: var(--low);
+}
+
+.fly-queue h3 {
+  margin-bottom: 5px;
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+
+.fly-queue p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.fly-queue p b {
+  color: var(--text);
+}
+
+.fly-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+
+.fly-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 0.88rem;
+  color: var(--good);
+}
+
+.fly-links a[data-kind="paper"] {
+  color: var(--accent);
+}
+
+.fly-links svg {
+  width: 13px;
+  height: 13px;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Where am I ---------- */
+
+.fly-rail {
+  position: sticky;
+  z-index: 3;
+  top: calc(100svh - 62px);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  margin: 0 var(--pad) -44px;
+  transition: opacity 0.4s;
+}
+
+/* Words that scroll up from below fade in above the rail instead of running through it. */
+.fly-rail::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -46px calc(var(--pad) * -1) -18px;
+  background: linear-gradient(transparent, var(--bg) 62%);
+  pointer-events: none;
+}
+
+.is-idle .fly-rail,
+.is-generating .fly-rail {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.fly-rail__item {
+  display: grid;
+  gap: 9px;
+  align-content: center;
+  width: min(9.5rem, 15vw);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--app-hint);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fly-rail__item i {
+  height: 2px;
+  background: var(--line-strong);
+  transition: background 0.4s, transform 0.4s;
+}
+
+.fly-rail__item.is-past i {
+  background: var(--text);
+}
+
+.fly-rail__item:hover,
+.fly-rail__item[aria-current] {
+  color: var(--accent);
+}
+
+.fly-rail__item:hover i,
+.fly-rail__item[aria-current] i {
+  background: var(--accent);
+  transform: scaleY(2);
+}
+
+/* ---------- A step ---------- */
+
+/* Room for descenders inside the mask. */
+.pl-w {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+  vertical-align: top;
+}
+
+.pl-w > span {
+  display: inline-block;
+}
+
+.pl-why {
+  display: grid;
+  gap: 6px;
+  max-width: 56ch;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 16, 20, 0.86);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pl-why__label {
+  color: var(--good);
+}
+
+.pl-step__open {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- Without WebGL or motion: the same chapters as a plain page ---------- */
+
+.fly.is-flat .fly__chapters {
+  margin-top: 0;
+}
+
+.fly.is-flat .ch {
+  min-height: 0;
+  padding-block: clamp(28px, 4vw, 56px);
+}
+
+.fly.is-flat .ch__in {
+  width: min(100%, 46rem);
+}
+
+.fly.is-flat .ch--intro {
+  justify-content: start;
+  padding-top: 0;
+  text-align: left;
+}
+
+.fly.is-flat .ch--intro .ch__in,
+.fly.is-flat .fly-ready {
+  justify-items: start;
+}
+
+.fly.is-flat .fly-facts {
+  justify-content: start;
+}
+
+.pl-step__metric {
+  color: var(--accent);
+}
+
+/* ---------- Problem sets ---------- */
+
+.pr,
+.pl-rules {
+  padding-top: clamp(80px, 10vw, 170px);
+}
+
+.pr__text {
+  max-width: 60ch;
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pr-domain {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 96px);
+  margin-top: clamp(44px, 5vw, 80px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.pr-head {
+  position: sticky;
+  top: calc(var(--shell-h) + 28px);
+  align-self: start;
+}
+
+.pr-head h3 {
+  font-size: clamp(2.4rem, 1.3rem + 3vw, 4.8rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.92;
+}
+
+.pr-dose {
+  max-width: 30ch;
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pr-dose b {
+  font-size: 1.7rem;
+  color: var(--accent);
+}
+
+.pr-sources {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-source {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+}
+
+.pr-source > i {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--hue);
+}
+
+.pr-source h4 {
+  font-size: 1.04rem;
+  font-weight: 650;
+}
+
+.pr-source .mono:not(.fly-links) {
+  margin-top: 4px;
+  color: var(--app-hint);
+}
+
+.pr [data-hue="a"] { --hue: var(--low); }
+.pr [data-hue="b"] { --hue: var(--average); }
+.pr [data-hue="c"] { --hue: var(--accent); }
+.pr [data-hue="d"] { --hue: var(--good); }
+
+.pr-board {
+  display: grid;
+  gap: clamp(30px, 3.4vw, 52px);
+}
+
+.pr-week {
+  display: grid;
+  gap: 16px;
+}
+
+.pr-week h4 {
+  font-size: 1.5rem;
+  font-weight: 750;
+}
+
+.pr-week h4 em {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.pr-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pr-dots i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--hue);
+  transition: opacity 0.25s;
+}
+
+.pr-board[data-only="a"] .pr-dots i:not([data-hue="a"]),
+.pr-board[data-only="b"] .pr-dots i:not([data-hue="b"]),
+.pr-board[data-only="c"] .pr-dots i:not([data-hue="c"]),
+.pr-board[data-only="d"] .pr-dots i:not([data-hue="d"]) {
+  opacity: 0.12;
+}
+
+.pr-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-sets li {
+  padding-top: 10px;
+  border-top: 2px solid var(--hue);
+}
+
+.pr-sets b {
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-topics {
+  margin-top: 5px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---------- The rules ---------- */
+
+.pl-rules__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 34px clamp(24px, 4vw, 64px);
+  margin: 34px 0 0;
+}
+
+.pl-rules__list > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.pl-rules__list dt {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.pl-rules__list dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pl-rules__list a {
+  color: var(--accent);
+}
+
+/* ---------- Where it comes from ---------- */
+
+.pl-sources {
+  padding-top: clamp(48px, 7vw, 110px);
+}
+
+.pl-sources__text {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.pl-sources__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--gap);
+  margin-top: 28px;
+}
+
+.pl-model,
+.pl-answers {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.pl-model__band {
+  font-size: clamp(3.4rem, 2rem + 5vw, 7rem);
+  line-height: 0.85;
+}
+
+.pl-model__sure,
+.pl-answers__text {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.pl-model__why {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-model__why li {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+.pl-answers__list {
+  display: grid;
+  margin: 0;
+}
+
+.pl-answers__list div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pl-answers__list dt {
+  color: var(--app-hint);
+}
+
+.pl-answers__list dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pl-answers__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.pl-answers__foot .text-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pl-fine {
+  color: var(--app-hint);
+}
+
+/* ---------- The four questions ---------- */
+
+.pl-form {
+  display: grid;
+  gap: 26px;
+}
+
+.pl-form > .btn {
+  justify-self: start;
+}
+
+.pl-range__top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pl-range__out {
+  min-width: 4ch;
+  font-size: 2rem;
+  line-height: 0.9;
+  text-align: right;
+  text-transform: none;
+  color: var(--accent);
+}
+
+.pl-range__in {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, var(--accent) var(--at), var(--line-strong) var(--at)) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+
+.pl-range__in::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  -webkit-appearance: none;
+  border: 5px solid var(--surface-solid);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.pl-range__in::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 5px solid var(--surface-solid);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.pl-style {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pl-style legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.pl-style__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pl-style__grid label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.pl-style__grid label:has(:checked) {
+  border-color: var(--accent);
+  background: rgba(200, 255, 77, 0.08);
+}
+
+.pl-style__grid input {
+  accent-color: var(--accent);
+}
+
+/* ---------- Narrow screens: the scene sits on top, the words pass under it ---------- */
+
+@media (max-width: 860px) {
+  .fly__shade {
+    background: linear-gradient(to bottom, var(--bg), transparent 14%, transparent 40%, rgba(7, 8, 10, 0.82) 62%, var(--bg));
+  }
+
+  .ch {
+    align-items: end;
+    min-height: 165svh;
+    padding-block: 60svh 14svh;
+  }
+
+  .ch--intro {
+    align-items: center;
+    min-height: 100svh;
+    padding-block: 90px 110px;
+  }
+
+  .ch--semester {
+    min-height: 88svh;
+    padding-block: 90px 17svh;
+  }
+
+  .ch__in {
+    gap: 14px;
+  }
+
+  /* The words slide over the scene on their own ground. */
+  .fly:not(.is-flat) .ch:not(.ch--intro) .ch__in {
+    width: auto;
+    margin-inline: calc(-1 * var(--pad));
+    padding: 64px var(--pad) 28px;
+    background: linear-gradient(to bottom, transparent, var(--bg) 58px);
+  }
+
+  .fly:not(.is-flat) .ch--semester .ch__in {
+    flex: 1;
+  }
+
+  .ch--finale {
+    min-height: 100svh;
+    margin-top: 30svh;
+    padding-block: 90px 13svh;
+  }
+
+  .fly:not(.is-flat) .ch--finale .ch__in {
+    flex: 1;
+  }
+
+  .fly-gate b {
+    font-size: 6.4rem;
+  }
+
+  .fly-rail {
+    display: none;
+  }
+
+  .fly-skip {
+    bottom: 100px;
+  }
+
+  .pr-domain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-head {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-start,
+  .fly-cue i {
+    animation: none;
+  }
+}

@@ -1,4 +1,4 @@
-// The student app (/me): Today, Marks, Focus, Journey, Assignments and Account in one page.
+// The student app (/me): Today, Plan, Marks, Focus, Journey, Assignments and Account in one page.
 // Sections live in the URL hash; each one is built fresh when it is opened, from data the store
 // has already fetched (so switching is instant after the first visit).
 
@@ -6,6 +6,7 @@ import { requireRole } from '../core/session.js';
 import { mountShell, bootPage } from '../app/ui.js';
 import { store } from './store.js';
 import { renderToday } from './today.js';
+import { renderPlan } from './plan.js';
 import { renderMarks } from './marks.js';
 import { renderFocus } from './focus.js';
 import { renderJourney } from './journey.js';
@@ -14,6 +15,7 @@ import { renderAccount } from './account.js';
 
 const SECTIONS = {
   today: renderToday,
+  plan: renderPlan,
   marks: renderMarks,
   focus: renderFocus,
   journey: renderJourney,
@@ -23,6 +25,7 @@ const SECTIONS = {
 
 const NAV = [
   { id: 'today', label: 'Today', icon: 'home' },
+  { id: 'plan', label: 'Plan', icon: 'calendar' },
   { id: 'marks', label: 'Marks', icon: 'chart' },
   { id: 'focus', label: 'Focus', icon: 'spark' },
   { id: 'journey', label: 'Journey', icon: 'path' },

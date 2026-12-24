@@ -120,6 +120,15 @@ def validate_student(data):
         raise ApiError(400, "validation_error", str(error)) from None
 
 
+CHECKIN_FIELDS = ("attendance", "study_hours", "assignment_score", "learning_style")
+
+
+def validate_checkin(data):
+    """The four habits a student tells us about, under the same rules as the predictor."""
+    student = validate_student({**_VALID_PROBE, **{field: data.get(field) for field in CHECKIN_FIELDS}})
+    return {field: student[field] for field in CHECKIN_FIELDS}
+
+
 def query_int(name, default, minimum, maximum):
     """Read an integer query parameter, clamped to [minimum, maximum]."""
     raw = request.args.get(name)

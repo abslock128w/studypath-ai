@@ -214,6 +214,7 @@ def _delete_classroom_rows(connection, classroom_id):
     connection.execute(T.assignments.delete().where(T.assignments.c.classroom_id == classroom_id))
     connection.execute(T.files.delete().where(T.files.c.classroom_id == classroom_id))
     connection.execute(T.marks.delete().where(T.marks.c.student_id.in_(student_ids)))
+    connection.execute(T.student_checkins.delete().where(T.student_checkins.c.student_id.in_(student_ids)))
     connection.execute(T.students.delete().where(T.students.c.classroom_id == classroom_id))
     connection.execute(T.classroom_mentors.delete().where(T.classroom_mentors.c.classroom_id == classroom_id))
     connection.execute(T.classrooms.delete().where(T.classrooms.c.id == classroom_id))
@@ -265,6 +266,8 @@ def marks_by_student(connection, student_ids, index, scheme):
             "areas": subject["areas"],
             "credits": subject["credits"],
             "cie": _number(row["cie"]),
+            "cie_max": subject["cie_max"],
+            "see_max": subject["see_max"],
             "see": None if provisional or not subject["see_max"] else _number(row["see"]),
             "total": total,
             "result": outcome,
@@ -536,7 +539,8 @@ def import_roster(connection, classroom, rows, max_students):
 def delete_student(connection, student):
     """Remove a student, everything recorded for them, and their login."""
     student_id = student["id"]
-    for table in (T.step_progress, T.journey_assignments, T.assignment_status, T.assignment_targets, T.marks):
+    for table in (T.step_progress, T.journey_assignments, T.assignment_status, T.assignment_targets, T.marks,
+                  T.student_checkins):
         connection.execute(table.delete().where(table.c.student_id == student_id))
     connection.execute(T.students.delete().where(T.students.c.id == student_id))
     database.delete_users(connection, [student["user_id"]])

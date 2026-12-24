@@ -1,0 +1,361 @@
+{
+ "about": "Study links and module topics for the 2022 scheme, CSE stream. `paper` is VTU's own model question paper. `modules` are the topics that paper tests, module 1 to 5, in our own words. `circle` and `sync` are third-party study sites. A subject that is not listed has no confirmed link: the site then says so and nothing is made up.",
+ "checked": "2026-12-24",
+ "sync": {
+  "4": "https://vtusync.in/4th-semester-2022-scheme-cse/",
+  "5": "https://vtusync.in/5th-semester-2022-scheme-cse/"
+ },
+ "subjects": {
+  "BAD601": {
+   "paper": "https://vtu.ac.in/pdf/QP/BAD601.pdf"
+  },
+  "BAD714D": {
+   "circle": "https://vtucircle.com/social-network-analysis-bad714d/"
+  },
+  "BADL657B": {
+   "circle": "https://vtucircle.com/ui-ux-badl657b/"
+  },
+  "BAI405D": {
+   "paper": "https://vtu.ac.in/pdf/QP/BAI405D.pdf"
+  },
+  "BAI515A": {
+   "circle": "https://vtucircle.com/computer-graphics-bai515a/"
+  },
+  "BAIL657C": {
+   "circle": "https://vtucircle.com/generative-ai-bail657c/"
+  },
+  "BBOC407": {
+   "circle": "https://vtucircle.com/biology-for-engineers-bboc407/"
+  },
+  "BCEDK103": {
+   "circle": "https://vtucircle.com/computer-aided-engineering-drawing-bcedk103-203/"
+  },
+  "BCEDK203": {
+   "circle": "https://vtucircle.com/computer-aided-engineering-drawing-bcedk103-203/"
+  },
+  "BCGL657A": {
+   "circle": "https://vtucircle.com/mobile-application-development-with-flutter-bcgl657a/"
+  },
+  "BCHES102": {
+   "circle": "https://vtucircle.com/chemistry-for-cse-stream-bches102-202/"
+  },
+  "BCHES202": {
+   "circle": "https://vtucircle.com/chemistry-for-cse-stream-bches102-202/"
+  },
+  "BCS301": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS301.pdf",
+   "circle": "https://vtucircle.com/mathematics-for-computer-science-bcs301/",
+   "modules": [
+    "probability functions, binomial and Poisson",
+    "joint distributions, covariance and Markov chains",
+    "hypothesis tests for proportions",
+    "chi-square, t-tests and the central limit theorem",
+    "analysis of variance, one-way and two-way"
+   ]
+  },
+  "BCS302": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS302.pdf",
+   "circle": "https://vtucircle.com/digital-design-and-computer-organization-bcs302/"
+  },
+  "BCS303": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS303.pdf",
+   "circle": "https://vtucircle.com/operating-systems-bcs303/",
+   "modules": [
+    "OS structure, system calls and virtual machines",
+    "process states, threads and CPU scheduling",
+    "Banker's algorithm, deadlock and Peterson's solution",
+    "paging, TLB and page replacement",
+    "files, directories and disk scheduling"
+   ]
+  },
+  "BCS304": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS304.pdf",
+   "circle": "https://vtucircle.com/data-structures-and-applications-bcs304/",
+   "modules": [
+    "stacks, strings, KMP and postfix evaluation",
+    "queues, circular queues and polynomial lists",
+    "linked lists, tree traversals and sparse matrices",
+    "search trees, DFS, selection trees and disjoint sets",
+    "hashing, leftist trees and priority queues"
+   ]
+  },
+  "BCS306A": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS306A.pdf",
+   "circle": "https://vtucircle.com/object-oriented-programming-with-java-bcs306a/"
+  },
+  "BCS306B": {
+   "circle": "https://vtucircle.com/opps-with-c-bcs306b/"
+  },
+  "BCS358A": {
+   "circle": "https://vtucircle.com/data-analytics-with-excel-bcs358a/"
+  },
+  "BCS358C": {
+   "circle": "https://vtucircle.com/project-management-with-git-bcs358c/"
+  },
+  "BCS401": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS401.pdf",
+   "circle": "https://vtucircle.com/analysis-and-design-of-algorithms-bcs401/",
+   "modules": [
+    "asymptotic notation and efficiency of algorithms",
+    "merge, quick and insertion sort, Strassen",
+    "AVL trees, heaps and Horspool matching",
+    "Kruskal, Huffman, Dijkstra and Warshall",
+    "backtracking, branch and bound, P and NP"
+   ]
+  },
+  "BCS402": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS402.pdf",
+   "circle": "https://vtucircle.com/microcontrollers-bcs402/"
+  },
+  "BCS403": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS403.pdf",
+   "circle": "https://vtucircle.com/database-management-system-bcs403/",
+   "modules": [
+    "database architecture and data models",
+    "relational algebra, integrity and ER mapping",
+    "SQL and functional dependencies",
+    "transactions, ACID and triggers",
+    "two-phase locking, schedules and NoSQL"
+   ]
+  },
+  "BCS405A": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS405A.pdf",
+   "circle": "https://vtucircle.com/discrete-mathematical-structures-bcs405a/",
+   "modules": [
+    "propositional logic, tautologies and quantifiers",
+    "induction, counting and binomial coefficients",
+    "functions and the pigeonhole principle",
+    "inclusion-exclusion, rook polynomials and recurrences",
+    "groups, subgroups and Lagrange's theorem"
+   ]
+  },
+  "BCS405B": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS405B.pdf",
+   "circle": "https://vtucircle.com/graph-theory-bcs405b/"
+  },
+  "BCS405C": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS405C.pdf"
+  },
+  "BCS405D": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS405D.pdf",
+   "circle": "https://vtucircle.com/linear-algebra-bcs405d/"
+  },
+  "BCS501": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS501.pdf",
+   "circle": "https://vtucircle.com/software-engineering-and-project-management-bcs501/"
+  },
+  "BCS502": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS502.pdf",
+   "circle": "https://vtucircle.com/computer-networks-bcs502/",
+   "modules": [
+    "topologies, TCP/IP and OSI models",
+    "CRC, framing, ALOHA and CSMA/CD",
+    "addressing, subnetting and routing algorithms",
+    "TCP connections, sliding window and congestion control",
+    "HTTP and application-layer protocols"
+   ]
+  },
+  "BCS503": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS503.pdf",
+   "circle": "https://vtucircle.com/theory-of-computation-bcs503/",
+   "modules": [
+    "DFA design and NFA to DFA",
+    "regular expressions, minimisation and pumping lemma",
+    "grammars, ambiguity and pushdown automata",
+    "Chomsky and Greibach normal forms",
+    "Turing machines"
+   ]
+  },
+  "BCS508": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS508.pdf"
+  },
+  "BCS515B": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS515B.pdf",
+   "circle": "https://vtucircle.com/artificial-intelligence-bcs515b/"
+  },
+  "BCS515C": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS515C.pdf",
+   "circle": "https://vtucircle.com/unix-system-programming-bcs515c/"
+  },
+  "BCS515D": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS515D.pdf",
+   "circle": "https://vtucircle.com/distributed-systems-bcs515d/"
+  },
+  "BCS601": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS601.pdf",
+   "circle": "https://vtucircle.com/cloud-computing-bcs601/"
+  },
+  "BCS602": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS602.pdf",
+   "circle": "https://vtucircle.com/machine-learning-bcs602/",
+   "modules": [
+    "types of learning and data preparation",
+    "PCA, probability distributions and candidate elimination",
+    "weighted KNN, regression and ID3 trees",
+    "Bayes theorem, naive Bayes and neural networks",
+    "k-means, CLIQUE and reinforcement learning"
+   ]
+  },
+  "BCS613A": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS613A.pdf",
+   "circle": "https://vtucircle.com/blockchain-technology-bcs613a/"
+  },
+  "BCS613B": {
+   "circle": "https://vtucircle.com/computer-vision-bcs613b/"
+  },
+  "BCS613C": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS613C.pdf",
+   "circle": "https://vtucircle.com/compiler-design-bcs613c/"
+  },
+  "BCS613D": {
+   "paper": "https://vtu.ac.in/pdf/QP/BCS613D.pdf",
+   "circle": "https://vtucircle.com/advanced-java-bcs613d/"
+  },
+  "BCS701": {
+   "circle": "https://vtucircle.com/internet-of-things-bcs701/"
+  },
+  "BCS702": {
+   "circle": "https://vtucircle.com/parallel-computing-bcs702/"
+  },
+  "BCS703": {
+   "circle": "https://vtucircle.com/cryptography-and-network-security-bcs703/"
+  },
+  "BCS714A": {
+   "circle": "https://vtucircle.com/deep-learning-bcs714a/"
+  },
+  "BCS714B": {
+   "circle": "https://vtucircle.com/natural-language-processing-bcs714b/"
+  },
+  "BCS714D": {
+   "circle": "https://vtucircle.com/big-data-analytics-bcs714d/"
+  },
+  "BCSL456D": {
+   "circle": "https://vtucircle.com/technical-writing-using-latex-bcsl456d/"
+  },
+  "BCSL657B": {
+   "circle": "https://vtucircle.com/react-bcsl657b/"
+  },
+  "BCSL657D": {
+   "circle": "https://vtucircle.com/devops-bcsl657d/"
+  },
+  "BDS613B": {
+   "paper": "https://vtu.ac.in/pdf/QP/BDS613B.pdf"
+  },
+  "BENGK106": {
+   "circle": "https://vtucircle.com/communicative-english-bengk106-206/"
+  },
+  "BENGK206": {
+   "circle": "https://vtucircle.com/communicative-english-bengk106-206/"
+  },
+  "BESCK104B": {
+   "paper": "https://vtu.ac.in/pdf/QP/BESCK104B.pdf"
+  },
+  "BESCK104C": {
+   "paper": "https://vtu.ac.in/pdf/QP/BESCK104C.pdf"
+  },
+  "BESK508": {
+   "circle": "https://vtucircle.com/environmental-studies-besk508/"
+  },
+  "BETCK105H": {
+   "paper": "https://vtu.ac.in/pdf/QP/BETCK105H.pdf"
+  },
+  "BETCK105I": {
+   "paper": "https://vtu.ac.in/pdf/QP/BETCK105I.pdf"
+  },
+  "BICOK107": {
+   "circle": "https://vtucircle.com/indian-constitution-bicok107-207/"
+  },
+  "BICOK207": {
+   "circle": "https://vtucircle.com/indian-constitution-bicok107-207/"
+  },
+  "BIS402": {
+   "circle": "https://vtucircle.com/advanced-java-bis402/"
+  },
+  "BIS601": {
+   "circle": "https://vtucircle.com/full-stack-development-bis601/"
+  },
+  "BIS613B": {
+   "circle": "https://vtucircle.com/internet-of-things-bis613b/"
+  },
+  "BIS613D": {
+   "circle": "https://vtucircle.com/cloud-computing-and-security-bis613d/"
+  },
+  "BIS701": {
+   "circle": "https://vtucircle.com/big-data-analytics-bis701/"
+  },
+  "BIS703": {
+   "circle": "https://vtucircle.com/information-and-network-security-bis703/"
+  },
+  "BIS714B": {
+   "circle": "https://vtucircle.com/software-quality-assurance-bis714b/"
+  },
+  "BIS714C": {
+   "circle": "https://vtucircle.com/embedded-systems-bis714c/"
+  },
+  "BISL657A": {
+   "circle": "https://vtucircle.com/tosca-automated-software-testing-bisl657a/"
+  },
+  "BMATS101": {
+   "paper": "https://vtu.ac.in/pdf/QP/BMATS101.pdf",
+   "circle": "https://vtucircle.com/mathematics-i-for-cse-stream-bmats101/",
+   "modules": [
+    "polar curves, pedal equations and radius of curvature",
+    "Maclaurin series, limits and extreme values",
+    "first-order differential equations and orthogonal trajectories",
+    "congruences, remainders and last digits",
+    "rank, Gauss-Jordan, Gauss-Seidel and largest eigenvalue"
+   ]
+  },
+  "BMATS201": {
+   "paper": "https://vtu.ac.in/pdf/QP/BMATS201.pdf",
+   "circle": "https://vtucircle.com/mathematics-ii-for-cse-stream-bmats201/",
+   "modules": [
+    "double and triple integrals, change of order, polar form",
+    "gradient, divergence, curl and directional derivatives",
+    "vector spaces, basis, kernel and range",
+    "roots of equations, interpolation and numerical integration",
+    "Taylor, modified Euler and Runge-Kutta methods"
+   ]
+  },
+  "BPEK359": {
+   "paper": "https://vtu.ac.in/pdf/QP/BPEK359.pdf"
+  },
+  "BPHYS102": {
+   "circle": "https://vtucircle.com/physics-for-cse-stream-bphys102-202/"
+  },
+  "BPHYS202": {
+   "circle": "https://vtucircle.com/physics-for-cse-stream-bphys102-202/"
+  },
+  "BPLCK105A": {
+   "paper": "https://vtu.ac.in/pdf/QP/BPLCK105A.pdf"
+  },
+  "BPLCK105B": {
+   "paper": "https://vtu.ac.in/pdf/QP/BPLCK105B.pdf"
+  },
+  "BPOPS103": {
+   "paper": "https://vtu.ac.in/pdf/QP/BPOPS103.pdf",
+   "circle": "https://vtucircle.com/principles-of-programming-using-c-bpops103-203/",
+   "modules": [
+    "variables, operators and flowcharts",
+    "if, switch and quadratic roots",
+    "functions, recursion and matrices",
+    "strings and pointers",
+    "structures and files"
+   ]
+  },
+  "BPOPS203": {
+   "circle": "https://vtucircle.com/principles-of-programming-using-c-bpops103-203/"
+  },
+  "BRMK557": {
+   "paper": "https://vtu.ac.in/pdf/QP/BRMK557.pdf",
+   "circle": "https://vtucircle.com/research-methodology-and-ipr-brmk557/"
+  },
+  "BSCK307": {
+   "circle": "https://vtucircle.com/social-connect-and-responsibility-bsck307/"
+  },
+  "BUHK408": {
+   "paper": "https://vtu.ac.in/pdf/QP/BUHK408.pdf",
+   "circle": "https://vtucircle.com/universal-human-values-buhk408/"
+  }
+ }
+}

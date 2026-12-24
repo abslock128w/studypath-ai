@@ -4,7 +4,7 @@
 ``{"title", "detail", "category", "horizon"}`` ordered as a timeline
 (This week -> Weeks 1-2 -> Weeks 3-4 -> Ongoing). Every step quotes the
 student's own numbers and a concrete target. The rules follow common Indian
-engineering-college practice: 75% attendance eligibility, internal assessment
+engineering-college practice: 85% attendance with 75% as the lowest VTU can condone, internal assessment
 (CIE) marks, and supplementary exams for backlogs. They are advice for a
 mentor conversation, not an automatic verdict.
 
@@ -105,7 +105,8 @@ def build_learning_plan(prediction, reasons, student):
         per_40 = math.ceil(40 * (ATTENDANCE_MINIMUM - attendance) / (100 - ATTENDANCE_MINIMUM))
         steps.append(_step(
             f"Get attendance from {attendance:.0f}% back above {ATTENDANCE_MINIMUM}%",
-            f"Below {ATTENDANCE_MINIMUM}% you risk not being allowed to write the end-semester exam. Attend every "
+            f"VTU asks for 85% in each course and can condone a shortage only down to {ATTENDANCE_MINIMUM}%. Below that "
+            f"you are not allowed to write the end-semester exam in the course. Attend every "
             f"class from today: for every 40 classes held so far you need about {per_40} more classes without a "
             f"single absence to reach {ATTENDANCE_MINIMUM}%. Meet your class advisor this week to confirm the exact "
             f"shortage and whether any condonation applies.",
@@ -114,7 +115,7 @@ def build_learning_plan(prediction, reasons, student):
     elif attendance < 85 and "attendance" in flagged:
         steps.append(_step(
             f"Build an attendance buffer above 85% (now {attendance:.0f}%)",
-            f"You are above the {ATTENDANCE_MINIMUM}% line but with little margin; one illness can push you under. "
+            f"VTU asks for 85% in each course; between {ATTENDANCE_MINIMUM}% and 85% you depend on the shortage being condoned. "
             "Do not miss any class for the next four weeks and copy notes for any missed lecture the same day.",
             "attendance", "Ongoing", 30 + boost("attendance"),
         ))

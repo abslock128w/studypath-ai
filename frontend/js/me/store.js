@@ -40,6 +40,7 @@ function load(key, path, { fresh = false } = {}) {
 export const store = {
   profile: (options) => load('profile', '/api/me', options),
   journeys: (options) => load('journeys', '/api/me/journeys', options),
+  plan: (options) => load('plan', '/api/me/plan', options),
   assignments: (options) => load('assignments', '/api/me/assignments', options),
 
   /** Subject maxima (cie_max, see_max) by code, from the catalogue of the student's scheme and branch. */
@@ -62,6 +63,7 @@ export const store = {
 
   /** Replace one journey (the answer of POST /steps/:id/complete). */
   putJourney(journey) {
+    cache.delete('plan'); // the plan names the current step: work it out again next time
     const data = cache.get('journeys');
     if (!data || !journey) return;
     const journeys = data.journeys.map((j) => (j.id === journey.id ? journey : j));
@@ -71,6 +73,7 @@ export const store = {
 
   /** Replace one assignment. */
   putAssignment(assignment) {
+    cache.delete('plan');
     const data = cache.get('assignments');
     if (!data || !assignment) return;
     this.set('assignments', { ...data, assignments: data.assignments.map((a) => (a.id === assignment.id ? assignment : a)) });

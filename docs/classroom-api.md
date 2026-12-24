@@ -127,6 +127,8 @@ a VTU USN (digit, 2 letters, 2 digits, 2-3 letters, 3 digits, any case). Field e
 - `journey_steps(id, journey_id, position, title, description, kind, resource_url, resource_label, file_id NULL)`
 - `journey_assignments(journey_id, student_id, assigned_by, assigned_at)` primary key both
 - `step_progress(step_id, student_id, opened_at, completed_at)` primary key both
+- `student_checkins(student_id, attendance, study_hours, assignment_score, learning_style, updated_at)`: the four
+  answers a student gives for their plan; deleted with the student; teachers have no route that reads them
 - `assignments(id, classroom_id, title, description, subject_code NULL, link NULL, file_id NULL, due_date NULL, audience ['class'|'mentees'|'students'], created_by, created_at)`
 - `assignment_targets(assignment_id, student_id)` for audience `students` and `mentees` (fixed when posted)
 - `assignment_status(assignment_id, student_id, done_at)`
@@ -416,6 +418,19 @@ only their own mentees.
 ### Student
 
 - `GET /api/me` -> `Profile`
+- `GET /api/me/plan` -> the personal path, worked out on every request from the student's own marks, the class's
+  pass rules, this semester's subjects, journeys, assignments and check-in (`src/student_plan.py`,
+  `src/practice.py`; fixed rules, no language model):
+  - `steps`: at most 7, each `{kind, horizon, title, detail, because, metric, link}`; the last is a checkpoint
+  - `backlogs`: subjects not cleared, in the order to take them, with `route` `exam` (internals carried forward),
+    `internal` (still fixable this semester) or `repeat` (register again), the exam mark needed and study links
+  - `practice`: up to two weak domains, each with a daily amount and four weekly sets drawn from past subjects in
+    the domain and this semester's subjects in the same domain; week 4 is mixed
+  - `history`, `domains`, `semesters`, `average`, `subjects`, `scheme`, `checkin`, and `prediction` (the SVM's band
+    and reasons; null until the student has marks and has answered the check-in)
+  Study links come from `data/study_bank.json`: official VTU model papers, VTU Circle and VTU Sync pages.
+- `PUT /api/me/checkin` `{attendance, study_hours, assignment_score, learning_style}` saves the four answers (same
+  limits as `/predict`); `DELETE /api/me/checkin` removes them
 - `GET /api/me/journeys` -> `{journeys: [Journey]}` in assignment order. Before answering, any area with
   `level: "weak"` that has no journey of that area assigned gets the classroom's built-in journey for that area
   (`source: "auto"`, one per classroom and area, shared by every student who needs it). Staff unassigning it
