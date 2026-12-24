@@ -139,3 +139,17 @@ def test_entry_point_keeps_a_trusted_host_list_from_the_dashboard(tmp_path):
     # Not on Vercel (or no host names known): any host, as before.
     assert run_entry_point(tmp_path, {"VERCEL_URL": "x.vercel.app"}, settings=("TRUSTED_HOSTS",)) == [None]
     assert run_entry_point(tmp_path, {"VERCEL": "1"}, settings=("TRUSTED_HOSTS",)) == [None]
+
+
+def test_public_folder_in_git_matches_the_frontend():
+    """A deployment from GitHub uses public/ as committed. Run scripts/vercel_build.py after frontend changes."""
+    script = load_build_script()
+    expected = {relative.as_posix(): source for source, relative in script.static_files()}
+    public = ROOT / "public"
+    present = {path.relative_to(public).as_posix() for path in public.rglob("*") if path.is_file()}
+    assert present == set(expected)
+    stale = [name for name, source in expected.items() if source.read_bytes() != (public / name).read_bytes()]
+    assert not stale
+    assert any(name.endswith(".mp4") for name in present)
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    assert "frontend/assets/film/**" in config["functions"]["wsgi.py"]["excludeFiles"]

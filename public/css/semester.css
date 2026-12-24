@@ -1,0 +1,388 @@
+/* One student, sixteen weeks (sections/semester.js), the opening film and the kinetic type. */
+
+.semester {
+  position: relative;
+  height: 860vh;
+  background: linear-gradient(to bottom, rgba(7, 8, 10, 0), var(--bg) 90vh);
+}
+
+.semester__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(90% 80% at 68% 50%, #0d1016, var(--bg) 70%);
+}
+
+/* The scene arrives through a soft edge instead of a hard line. */
+.semester::before {
+  content: "";
+  position: absolute;
+  inset: -40vh 0 auto;
+  height: 40vh;
+  background: linear-gradient(to bottom, rgba(7, 8, 10, 0), var(--bg));
+  pointer-events: none;
+}
+
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the line dims before it reaches the copy on the left */
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 24%, #000 47%);
+}
+
+.semester__acts {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  width: min(38vw, 600px);
+}
+
+.act {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+
+.act.is-active {
+  visibility: visible;
+}
+
+.act__no {
+  margin-bottom: clamp(14px, 1.6vw, 26px);
+  color: var(--accent);
+}
+
+.act__title {
+  margin-left: -0.03em;
+  font-size: min(clamp(2.2rem, 0.8rem + 6vw, 7rem), 14svh);
+  word-spacing: 0.07em;
+  perspective: 900px;
+}
+
+/* room inside each line's mask for the tails of the italic letters */
+.act__title .sl {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.act__text {
+  max-width: 34ch;
+  margin-top: clamp(18px, 2vw, 34px);
+  font-size: var(--fs-lede);
+  line-height: 1.32;
+  color: var(--muted);
+}
+
+.semester__tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: rgba(11, 13, 16, 0.86);
+  font-size: clamp(0.8rem, 0.72rem + 0.3vw, 1rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.tag b { font-weight: 600; }
+
+.tag i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+}
+
+.tag--reason { --c: var(--average); }
+.tag--low { --c: var(--low); }
+.tag--good { --c: var(--good); }
+
+.tag--band {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+.tag--band i { display: none; }
+.tag--band b { font-weight: 500; }
+
+/* The student's numbers, always in the same corner so the change is easy to follow. */
+.vitals {
+  --c: var(--good);
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(28px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  gap: 0 clamp(22px, 2.6vw, 44px);
+  opacity: 0;
+}
+
+.vitals[data-outcome="Low"] { --c: var(--low); }
+.vitals[data-outcome="Average"] { --c: var(--average); }
+.vitals[data-outcome="Excellent"] { --c: var(--excellent); }
+
+.vitals__week {
+  font-size: clamp(4rem, 9vw, 9.5rem);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.vitals__week small {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.vitals dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 5px 20px;
+  margin: 0;
+}
+
+.vitals dt { color: var(--muted); }
+
+.vitals dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vitals__outcome {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 7px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.vitals__outcome b {
+  color: var(--c);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transition: color 0.5s;
+}
+
+.semester__note {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(18px, 3.2vh, 34px);
+  max-width: 52ch;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .semester { height: 700vh; }
+  .thread { mask-image: linear-gradient(to bottom, #000 46%, rgba(0, 0, 0, 0.12) 62%); }
+
+  .semester__acts {
+    top: auto;
+    bottom: clamp(236px, 33vh, 330px);
+    width: calc(100% - var(--pad) * 2);
+  }
+
+  .act {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+
+  .act__no { margin-bottom: 10px; }
+  .act__title { font-size: clamp(2.2rem, 10.4vw, 4.6rem); }
+
+  .act__text {
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+
+  .vitals {
+    left: var(--pad);
+    bottom: 74px;
+    justify-content: space-between;
+  }
+
+  .vitals__week { font-size: 4.6rem; }
+  .semester__note { bottom: 16px; font-size: 0.74rem; }
+}
+
+/* Reduced motion: the same story as a plain, readable list. */
+.semester.is-static {
+  height: auto;
+  padding: var(--section) var(--pad);
+}
+
+.semester.is-static .semester__pin { position: static; height: auto; background: none; }
+.semester.is-static .thread,
+.semester.is-static .vitals,
+.semester.is-static .semester__tags { display: none; }
+
+.semester.is-static .semester__acts {
+  position: static;
+  display: grid;
+  gap: 72px;
+  width: auto;
+}
+
+.semester.is-static .act { position: static; transform: none; visibility: visible; }
+.semester.is-static .semester__note { position: static; margin-top: 56px; }
+
+/* ---------- Kinetic type ---------- */
+
+.k {
+  display: inline-block;
+  font-stretch: calc(var(--k-base, 66%) + var(--w, 0) * 1%);
+}
+
+.kw { white-space: pre; }
+.hero__title { --k-base: var(--hero-stretch, 66%); }
+
+/* ---------- The film ---------- */
+
+.btn--film i {
+  display: inline-grid;
+  place-items: center;
+  width: 0;
+  height: 0;
+  border-left: 11px solid currentColor;
+  border-block: 7px solid transparent;
+}
+
+/* The opening screen. Full bleed where the window is close to 16:9, whole frame everywhere else. */
+.opener {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #020203;
+}
+
+.opener__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #020203;
+}
+
+.opener__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+@media (min-aspect-ratio: 17/10) and (max-aspect-ratio: 2/1) {
+  .opener__frame video { object-fit: cover; }
+}
+
+.opener__bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-h);
+  padding: 0 var(--pad);
+}
+
+.opener__actions { display: flex; gap: 10px; }
+
+.opener__play {
+  position: absolute;
+  left: 50%;
+  top: 76%; /* below the logo the film rests on */
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: scale 0.4s var(--ease-out);
+}
+
+.opener__play[hidden] { display: none; }
+.opener__play:hover { scale: 1.08; }
+
+.opener__play i {
+  margin-left: 8px;
+  border-left: 30px solid var(--accent-ink);
+  border-block: 18px solid transparent;
+}
+
+.opener__cue {
+  position: absolute;
+  inset: auto 0 14px;
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.opener__cue span + span { display: none; }
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .opener__cue span { display: none; }
+  .opener__cue span + span { display: inline; }
+}
+
+@media (max-width: 420px) {
+  .opener__bar .nav__word { display: none; }
+}
+
+.opener__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* The film has its own bar, so the site's chrome waits until it has scrolled away. */
+.in-film .nav,
+.in-film .rail { visibility: hidden; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

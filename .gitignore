@@ -20,7 +20,6 @@ instance/
 *.db-shm
 
 # hosting
-public/
 .vercel/
 
 # Screenshot collections made for the project report (large, local only)

@@ -1,9 +1,11 @@
 """Copy the static frontend files into public/ for hosting on Vercel.
 
 Vercel serves everything in public/ straight from its CDN, without starting the
-Python function. The folder has to be uploaded ready-made, so this runs on your
-machine just before a deployment (scripts/deploy_vercel.sh does both). Without
-public/ the site still works: Flask serves the same files, only slower.
+Python function. The folder has to be there before the build starts, so it is
+kept in Git: run this after every change in frontend/ and commit both (a test
+compares them). That way a deployment from GitHub and scripts/deploy_vercel.sh
+serve the same files. The film depends on it: a function's reply is limited to
+4.5 MB.
 
 The HTML pages are left out on purpose: they are served by Flask, which adds
 the security headers (CSP and friends). Only the standard library is used.

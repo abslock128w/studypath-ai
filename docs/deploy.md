@@ -73,9 +73,13 @@ scripts/deploy_vercel.sh --prod
 
 Without `--prod` the same command makes a private preview that only you can open.
 
-The script first rebuilds `public/` and then uploads. `public/` has to be uploaded ready-made: Vercel
-does not pick up files that a build command creates there. If it is missing the site still works, because
-Flask serves the same files itself, only slower.
+The script first rebuilds `public/` and then uploads. `public/` has to be there before the build starts:
+Vercel does not pick up files that a build command creates there. It is therefore kept in Git; run
+`python3 scripts/vercel_build.py` after a change in `frontend/` and commit both (a test compares them).
+
+To deploy from GitHub instead, connect the repository under Project, Settings, Git, with `main` as the
+production branch. Accounts, classes and marks live in the database, not in the repository, so the project
+must keep its `DATABASE_URL` and `SECRET_KEY`. A new project starts with an empty database.
 
 ## Settings
 

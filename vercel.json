@@ -4,7 +4,7 @@
   "functions": {
     "wsgi.py": {
       "maxDuration": 60,
-      "excludeFiles": "{tests/**,notebooks/**,reports/**,docs/**,studypath-ai/**,public/**,frontend/dev/**}"
+      "excludeFiles": "{tests/**,notebooks/**,reports/**,docs/**,studypath-ai/**,public/**,frontend/dev/**,frontend/assets/film/**}"
     }
   },
   "headers": [

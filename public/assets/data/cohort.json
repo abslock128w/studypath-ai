@@ -1,0 +1,31 @@
+{
+  "count": 10000,
+  "stride": 7,
+  "fields": [
+    "attendance",
+    "previous_marks",
+    "study_hours_x10",
+    "assignment_score",
+    "internal_score",
+    "backlogs",
+    "class_index"
+  ],
+  "classes": [
+    "Low",
+    "Average",
+    "Good",
+    "Excellent"
+  ],
+  "class_counts": {
+    "Low": 3894,
+    "Average": 3524,
+    "Good": 2145,
+    "Excellent": 437
+  },
+  "model_name": "SVM (RBF)",
+  "model_version": "3.1",
+  "model_trained_at": "2026-12-08T06:18:12+00:00",
+  "skipped_rows": 0,
+  "source_file": "project_batch_students_10000.csv",
+  "note": "Predictions of the deployed model (no backend guardrails applied). The source file is a synthetic demo grid with independent, uniformly drawn inputs."
+}
